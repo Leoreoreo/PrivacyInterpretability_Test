@@ -23,6 +23,7 @@ for m in $($PY -c "from pilot.p2.common import CFG; print(' '.join(CFG['models']
     $PY -W ignore -m pilot.p2.analysis.stageC analyze --model $m > /dev/null
   fi
 done
+$PY -W ignore -m pilot.p2.analysis.comprehension > /dev/null   # added after the Qwen2.5 results
 [ -f src/pilot/p2/analysis/extra.py ] && $PY -W ignore -m pilot.p2.analysis.extra > /dev/null
 $PY -W ignore -m pilot.p2.analysis.figures
 $PY -W ignore -m pilot.p2.analysis.tables

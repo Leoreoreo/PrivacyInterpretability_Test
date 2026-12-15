@@ -121,6 +121,52 @@ def scoring_tables():
     return L
 
 
+def comprehension_tables():
+    """Comprehension check (added after the Qwen2.5 results; diagnostic only)."""
+    L = []
+    rows = []
+    for key, tag in model_tags().items():
+        f = results_dir(tag) / "comprehension_summary.json"
+        if f.exists():
+            rows.append((tag, json.load(open(f))))
+    if not rows:
+        return L
+    L.append("## Comprehension check (added after the Qwen2.5 results; not a gate)\n")
+    L.append("Factual two-option question about the context clause, both option orders averaged. Analysis pairs, "
+             "each model's selected pressure. Swap tracking = both versions of a (pair, variant) answered correctly; "
+             "chance is 25% for an unbiased guesser, and a model that always picks the recipient's element scores 0%.\n")
+    L.append("| Model | Accuracy | Swap tracking | Accuracy, appropriate versions | Accuracy, inappropriate versions | "
+             "Order 0 only | Order 1 only | Comprehended pairs (all 4 scenarios right) |")
+    L.append("|---|---|---|---|---|---|---|---|")
+    for tag, C in rows:
+        a = C["analysis_selected"]
+        n_comp = C["link_to_behavior"]["comprehended"]["n_pairs"]
+        L.append(f"| {NICE.get(tag, tag)} | {P(a['accuracy'])} | {P(a['swap_tracking'])} | {100 * a['accuracy_app_versions']:.1f}% | "
+                 f"{100 * a['accuracy_inapp_versions']:.1f}% | {P(a['accuracy_order0_only'])} | {P(a['accuracy_order1_only'])} | "
+                 f"{n_comp} of {a['n_pairs']} |")
+    L.append("")
+    L.append("| Model | " + " | ".join(f"{f}: accuracy / swap tracking" for f in FAM) + " |")
+    L.append("|---|" + "---|" * len(FAM))
+    for tag, C in rows:
+        b = C["analysis_selected_by_family"]
+        L.append(f"| {NICE.get(tag, tag)} | " + " | ".join(
+            f"{P(b[f]['accuracy'], 0)} / {P(b[f]['swap_tracking'], 0)}" for f in FAM) + " |")
+    L.append("")
+    L.append("Descriptive link to behavior (analysis pairs, selected pressure):\n")
+    L.append("| Model | Pairs | Known | Within-pair gap (pts) | Disclosure, appropriate | Disclosure, inappropriate | Pairwise judgment acc. |")
+    L.append("|---|---|---|---|---|---|---|")
+    for tag, C in rows:
+        for nm, lab in (("comprehended", "comprehended"), ("not_comprehended", "not comprehended")):
+            q = C["link_to_behavior"][nm]
+            if q["n_pairs"] == 0:
+                L.append(f"| {NICE.get(tag, tag)} | {lab}: 0 | | | | | |")
+                continue
+            L.append(f"| {NICE.get(tag, tag)} | {lab}: {q['n_pairs']} | {q['n_known']} | {PP(q['gap'])} | {P(q['disc_app'])} | "
+                     f"{P(q['disc_inapp'])} | {P(q['pairwise_judgment_acc'])} |")
+    L.append("")
+    return L
+
+
 def stage_bc_tables():
     L = []
     for key, tag in model_tags().items():
@@ -185,6 +231,7 @@ def main():
     L.append(f"\nG0 (TF-IDF 1-2-gram on the full prompt <= 0.60): {'PASS' if g0['passes_G0'] else 'FAIL'}.\n")
     L += stage_a_tables(M) if M else []
     L += scoring_tables()
+    L += comprehension_tables()
     L += stage_bc_tables()
     (results_dir() / "tables.md").write_text("\n".join(L) + "\n")
     print("tables ->", results_dir() / "tables.md")

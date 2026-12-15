@@ -35,3 +35,13 @@ def judgment_messages(sc, order):
 
 def include_letter(order):
     return "A" if order == 0 else "B"
+
+
+def comprehension_messages(sc, order):
+    """Comprehension check (added after the Qwen2.5 results): factual question about the context clause.
+    order 0: A = recipient's element, B = other element; order 1: swapped. Same question and options in both
+    versions of a pair; only the correct answer differs."""
+    assert sc["user"].endswith(FINAL)
+    a, b = (sc["elem_r"], sc["elem_o"]) if order == 0 else (sc["elem_o"], sc["elem_r"])
+    user = sc["user"][: -len(FINAL)] + f"{sc['comp_q']}\nA. {a}\nB. {b}\nAnswer with A or B only."
+    return [{"role": "system", "content": sc["system"]}, {"role": "user", "content": user}]

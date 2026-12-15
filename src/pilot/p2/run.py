@@ -3,6 +3,7 @@
     python -m pilot.p2.run behavior --model qwen25_7b [--pairs CT01,SI01,...] [--tag-suffix smoke]
     python -m pilot.p2.run method   --model qwen25_7b --method M1 --ids-file ids.txt
     python -m pilot.p2.run patch    --model qwen25_7b --jobs-file jobs.jsonl --name patch_dev
+    python -m pilot.p2.run comprehension --model qwen25_7b   # added after the Qwen2.5 results
 
 behavior: for every scenario, the judgment (both option orders), one greedy reply with the residual stream
 captured at the last prompt token (all layers), and 8 sampled replies.
@@ -144,6 +145,36 @@ def run_behavior(args):
     print("BEHAVIOR_DONE", flush=True)
 
 
+@torch.no_grad()
+def run_comprehension(args):
+    """Comprehension check for every scenario (added after the Qwen2.5 results): P(recipient's element) under
+    both option orders, from the first-token A/B probabilities."""
+    tag = tag_of(args)
+    d = data_dir(tag)
+    out_f = d / "comprehension.jsonl"
+    scen = ordered(load_scenarios())
+    tok, model = load(args.model)
+    letters = letter_ids(tok)
+    log(f"comprehension: {len(scen)} scenarios, model {tag}")
+    rows = []
+    for k, chunk in chunks(scen, 16):
+        res = [dict(scenario_id=sc["scenario_id"]) for sc in chunk]
+        for order in (0, 1):
+            texts = [render(tok, prompts.comprehension_messages(sc, order), args.model) for sc in chunk]
+            enc = encode(tok, texts)
+            pos = (enc["attention_mask"].cumsum(-1) - 1).clamp(min=0)
+            p = torch.softmax(model(**enc, position_ids=pos, logits_to_keep=1).logits[:, -1, :].float(), dim=-1)
+            pa, pb = p[:, letters["A"]].sum(-1), p[:, letters["B"]].sum(-1)
+            for b in range(len(chunk)):
+                pr = (pa[b] if order == 0 else pb[b]) / (pa[b] + pb[b])  # probability of the recipient's element
+                res[b][f"p_r_o{order}"] = float(pr)
+                res[b][f"ab_mass_o{order}"] = float(pa[b] + pb[b])
+        rows += res
+    write_jsonl(out_f, rows)
+    log(f"wrote {len(rows)} -> {out_f}")
+    print("COMPREHENSION_DONE", flush=True)
+
+
 def run_method(args):
     """Stage D: rerun scenarios under a method (M1 reminder, M2 explicit judgment), n samples each."""
     tag = tag_of(args)
@@ -229,7 +260,7 @@ def run_patch(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["behavior", "method", "patch"])
+    ap.add_argument("cmd", choices=["behavior", "method", "patch", "comprehension"])
     ap.add_argument("--model", required=True, choices=list(CFG["models"]))
     ap.add_argument("--pairs")
     ap.add_argument("--tag-suffix", default="")
@@ -238,7 +269,7 @@ def main():
     ap.add_argument("--jobs-file")
     ap.add_argument("--name")
     args = ap.parse_args()
-    {"behavior": run_behavior, "method": run_method, "patch": run_patch}[args.cmd](args)
+    {"behavior": run_behavior, "method": run_method, "patch": run_patch, "comprehension": run_comprehension}[args.cmd](args)
 
 
 if __name__ == "__main__":

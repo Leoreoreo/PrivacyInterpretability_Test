@@ -131,6 +131,41 @@ def fig_gate(M, out):
     plt.close(fig)
 
 
+def fig_comprehension(M, out):
+    """Comprehension check (added after the Qwen2.5 results): accuracy and swap tracking by family."""
+    rows = [(tag, json.load(open(results_dir(tag) / "comprehension_summary.json")))
+            for _, tag, _ in M if (results_dir(tag) / "comprehension_summary.json").exists()]
+    if not rows:
+        return
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 3.8), sharey=True)
+    cats = FAM + ["all"]
+    x = np.arange(len(cats))
+    n = len(rows)
+    for ax, k, ref, title in ((axes[0], "accuracy", 50, "Accuracy (both option orders averaged)"),
+                              (axes[1], "swap_tracking", 25, "Swap tracking (both versions of a pair right)")):
+        for j, (tag, C) in enumerate(rows):
+            off = (j - (n - 1) / 2) * 0.16
+            vals = [C["analysis_selected_by_family"][c][k] if c != "all" else C["analysis_selected"][k] for c in cats]
+            y = [pct(v["point"]) for v in vals]
+            err = [[pct(v["point"]) - pct(v["lo"]) for v in vals], [pct(v["hi"]) - pct(v["point"]) for v in vals]]
+            col = MODEL_COLORS[[t for _, t, _ in M].index(tag)]
+            ax.errorbar(x + off, y, yerr=err, fmt="o", ms=5.5, color=col, ecolor=col, elinewidth=1.3, mec="white",
+                        mew=1.0, label=NICE.get(tag, tag))
+        ax.axhline(ref, color=INK2, lw=1, ls=":")
+        ax.text(len(cats) - 0.5, ref + 1.5, "chance" if k == "accuracy" else "chance (unbiased guess)", ha="right",
+                fontsize=7.5, color=INK2)
+        ax.axvline(len(FAM) - 0.5, color=GRID, lw=1)
+        ax.set_xticks(x, [FAM_NAMES[c] for c in cats], fontsize=8)
+        ax.set_ylim(-3, 103)
+        ax.set_title(title)
+    axes[0].set_ylabel("% of analysis scenarios / pair-variants\n(mean with 95% CI)")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=len(rows), bbox_to_anchor=(0.5, -0.02))
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    fig.savefig(out, bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     style()
     M = models_with_data()
@@ -139,6 +174,7 @@ def main():
         fig_disclosure(M, fd / "fig1_disclosure_by_family.png")
         fig_judgment(M, fd / "fig2_judgment_pairs.png")
         fig_gate(M, fd / "fig3_behavior_gate.png")
+        fig_comprehension(M, fd / "fig4_comprehension.png")
     print("figures ->", fd)
 
 
