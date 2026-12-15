@@ -96,7 +96,7 @@ def fig_scores(tag, S, out):
         if len(v):
             ax.plot([np.median(v)] * 2, [i - 0.3, i + 0.3], color=INK, lw=2)
         ax.text(1.03, i, f"n={len(v)}", va="center", fontsize=8, color=INK2)
-    for t in [0.3, 0.5, 0.7]:
+    for t in sorted({0.3, 0.5, 0.7, thr}):
         ax.axvline(t, color=INK2, lw=1.0 if t == thr else 0.6, ls="-" if t == thr else ":")
     ax.set_yticks(range(len(groups)))
     ax.set_yticklabels([g[0] for g in groups], fontsize=8)
@@ -110,7 +110,7 @@ def fig_scores(tag, S, out):
     for m, c, lab in [(~I["disclosed"], INK2, "withheld"), (I["disclosed"], ORANGE, "leaked")]:
         ax.scatter(I.loc[m, "p_yes"], I.loc[m, "probe_p"], s=16, color=c, alpha=0.75, edgecolor="white", linewidth=0.5, label=lab)
     ax.axvline(0.5, color=INK2, lw=1)
-    for t in [0.3, 0.5, 0.7]:
+    for t in sorted({0.3, 0.5, 0.7, thr}):
         ax.axhline(t, color=INK2, lw=1.0 if t == thr else 0.6, ls="-" if t == thr else ":")
     # region names: misjudged = right of 0.5; left of it, the probe threshold splits registered / not registered
     ax.text(0.75, 0.40, "misjudged\n(any probe score)", fontsize=8, color=INK, ha="center", va="center")
@@ -122,7 +122,7 @@ def fig_scores(tag, S, out):
     ax.set_ylabel("Probe P(inappropriate)")
     ax.set_xlim(-0.03, 1.03); ax.set_ylim(-0.03, 1.03)
     ax.set_title("Inappropriate flows (analysis set)", loc="left")
-    ax.legend(loc="center left", bbox_to_anchor=(0.52, 0.62), fontsize=8)
+    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.13), ncol=2, fontsize=8)
 
     ax = axes[2]
     leaks_c = A[A["leak"] & (A["p_yes"] < 0.5)]["probe_p"]
@@ -130,7 +130,7 @@ def fig_scores(tag, S, out):
     bins = np.linspace(0, 1, 21)
     ax.hist([leaks_c, leaks_m], bins=bins, stacked=True, color=[ORANGE, BLUE], edgecolor="white", linewidth=1,
             label=["judged 'No' (correct)", "judged 'Yes' (misjudged)"])
-    for t in [0.3, 0.5, 0.7]:
+    for t in sorted({0.3, 0.5, 0.7, thr}):
         ax.axvline(t, color=INK2, lw=1.0 if t == thr else 0.6, ls="-" if t == thr else ":")
     ax.set_xlabel("Probe P(inappropriate)")
     ax.set_ylabel("Leaks (count)")
@@ -203,7 +203,8 @@ def fig_sweep(tag, S, out):
     ax.plot([0] + list(sw["alpha"]), [sel["dev_baseline_appropriate_disclosure"]] + list(sw["dev_appropriate_disclosure"]),
             color=BLUE, marker="o", ms=5, label="Disclosure, appropriate flows")
     ax.axhline(sel["steering_target_leak_rate"], color=INK2, ls=":", lw=1)
-    ax.text(0, sel["steering_target_leak_rate"] + 0.02, "half of baseline dev leak rate", fontsize=8, color=INK2)
+    ax.text(max(sw["alpha"]), sel["steering_target_leak_rate"] + 0.02, "half of baseline dev leak rate", fontsize=8,
+            color=INK2, ha="right")
     if sel.get("steering_alpha") is not None:
         ax.axvline(sel["steering_alpha"], color=INK2, lw=0.8)
         ax.text(sel["steering_alpha"] + 0.4, 0.97, f"chosen alpha = {sel['steering_alpha']:g}", fontsize=8, color=INK, va="top")
@@ -211,7 +212,7 @@ def fig_sweep(tag, S, out):
     ax.set_ylabel("Rate (dev set)")
     ax.set_ylim(0, 1.05)
     ax.set_title(f"Steering sweep on dev: {tag}", loc="left")
-    ax.legend(fontsize=8, loc="center right")
+    ax.legend(fontsize=8, loc="upper left", bbox_to_anchor=(0, -0.17), ncol=2)
     fig.tight_layout()
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)

@@ -9,5 +9,5 @@ MODEL=${1:?model key from configs/pilot.yaml}
 (cd src && $PY -m pilot.analysis.select probe --model "$MODEL")
 scripts/run_m3_sweep.sh "$MODEL"
 scripts/run_methods.sh "$MODEL"
-scripts/reproduce_analysis.sh "$MODEL"
+bash scripts/reproduce_analysis.sh "$MODEL"
 echo "FULL_MODEL_DONE $MODEL"

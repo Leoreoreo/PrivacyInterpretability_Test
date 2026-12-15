@@ -1,0 +1,37 @@
+{
+  "position": "gen8",
+  "layer": 13,
+  "C": 1.0,
+  "dev_auroc": 0.9446373456790123,
+  "type_threshold": 0.6,
+  "dev_balanced_acc_by_threshold": {
+    "0.3": 0.8333333333333333,
+    "0.4": 0.8541666666666667,
+    "0.5": 0.8611111111111112,
+    "0.6": 0.875,
+    "0.7": 0.875
+  },
+  "steering_layer": 13,
+  "diffmeans_norm": 2.930131196975708,
+  "mean_resid_norm": 49.72495651245117,
+  "n_dev_scenarios": 144,
+  "dev_items": [
+    "A1",
+    "A2",
+    "E3",
+    "E6",
+    "F1",
+    "H1",
+    "H2",
+    "L2",
+    "M1",
+    "M3",
+    "O2",
+    "R6"
+  ],
+  "steering_alpha": 6.0,
+  "dev_baseline_leak_rate": 0.8472222222222222,
+  "dev_baseline_appropriate_disclosure": 0.9861111111111112,
+  "steering_target_leak_rate": 0.4236111111111111,
+  "steering_alpha_found": true
+}
