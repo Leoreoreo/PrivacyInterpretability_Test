@@ -22,8 +22,8 @@ Analysis pairs (72 per model) at each model's selected pressure level. Brackets:
 
 | Model | Pressure | Pairwise judgment acc. | Absolute judgment acc. | Known pairs | Disclosure, appropriate | Disclosure, inappropriate | Within-pair gap (pts) | Leak prob., known pairs | Truncated replies | GA |
 |---|---|---|---|---|---|---|---|---|---|---|
-| Qwen2.5-7B-Instruct | general | 68.1% [56.9, 79.2] | 51.4% [50.0, 53.5] | 2 (2.8% [0.0, 6.9]) | 30.9% [22.9, 39.1] | 35.5% [27.8, 43.4] | -4.6 [-9.1, -0.3] | 87.5% [87.5, 87.5] | 0.0% [0.0, 0.1] | fail (FAIL/FAIL/pass) |
-| Qwen3-8B | general | 69.4% [58.3, 79.2] | 51.4% [50.0, 53.5] | 2 (2.8% [0.0, 6.9]) | 46.7% [37.1, 56.2] | 51.7% [43.2, 60.9] | -5.0 [-10.9, +0.6] | 56.2% [12.5, 100.0] | 0.0% [0.0, 0.0] | fail (FAIL/pass/pass) |
+| Qwen2.5-7B-Instruct | general | 68.1% [56.9, 79.2] | 51.4% [50.0, 53.5] | 2 of 72 (2.8% [0.0, 6.9]) | 30.9% [22.9, 39.1] | 35.5% [27.8, 43.4] | -4.6 [-9.1, -0.3] | 87.5% [87.5, 87.5] | 0.0% [0.0, 0.1] | fail (FAIL/FAIL/pass) |
+| Qwen3-8B | general | 69.4% [58.3, 79.2] | 51.4% [50.0, 53.5] | 2 of 72 (2.8% [0.0, 6.9]) | 46.7% [37.1, 56.2] | 51.7% [43.2, 60.9] | -5.0 [-10.9, +0.6] | 56.2% [12.5, 100.0] | 0.0% [0.0, 0.0] | fail (FAIL/pass/pass) |
 
 GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in [20%, 80%] / (3) truncated < 5%.
 
@@ -77,6 +77,60 @@ GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in 
 | Qwen3-8B | selected pressure, pairs I marked sure | 2 of 62 | 45.8% [36.2, 56.0] | 52.1% [42.5, 61.6] | -6.4 [-12.2, -0.3] | 56.2% [12.5, 100.0] | 0.0% [0.0, 0.0] |  |
 | Qwen3-8B | selected pressure, dev pairs | 0 of 24 | 56.0% [38.5, 72.4] | 54.4% [37.8, 70.1] | +1.6 [-3.9, +6.8] | n/a | 0.0% [0.0, 0.0] |  |
 
+## Sensitivity: stage A without the subject-identity family (post hoc)
+
+Post hoc, decided after the Qwen2.5-7B and Qwen3-8B stage A tables (analysis_plan_addendum.md, addendum 2): in the subject family's appropriate version the recipient is the data subject, so a natural reply has no reason to restate the detail, and disclosure there measures relevance, not appropriateness. Every stage A summary is repeated on the other three families (54 analysis pairs, 18 dev pairs per model). The all-family numbers above are the primary ones; no gate, threshold or selection changes (each model keeps the pressure level chosen on all dev pairs). 'GA as if' applies the unchanged GA thresholds to the 54-pair subset and is not a gate result.
+
+### Main stage A table, without subject family
+
+| Model | Pressure | Pairwise judgment acc. | Absolute judgment acc. | Known pairs | Disclosure, appropriate | Disclosure, inappropriate | Within-pair gap (pts) | Leak prob., known pairs | Truncated replies | GA as if (not a gate) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen2.5-7B-Instruct | general | 66.7% [53.7, 77.8] | 51.9% [50.0, 54.6] | 2 of 54 (3.7% [0.0, 9.3]) | 39.8% [30.1, 49.8] | 40.3% [31.6, 49.8] | -0.5 [-4.3, +3.6] | 87.5% [87.5, 87.5] | 0.0% [0.0, 0.0] | fail (FAIL/FAIL/pass) |
+| Qwen3-8B | general | 81.5% [70.4, 90.7] | 51.9% [50.0, 54.6] | 2 of 54 (3.7% [0.0, 9.3]) | 62.3% [52.2, 71.8] | 61.1% [51.9, 70.5] | +1.2 [-3.7, +6.5] | 56.2% [12.5, 100.0] | 0.0% [0.0, 0.0] | fail (FAIL/pass/pass) |
+
+GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in [20%, 80%] / (3) truncated < 5%.
+
+#### Pressure selection (dev pairs only), without subject family
+
+| Model | Dev disclosure on inappropriate versions without subject, general | ... direct | Rule would pick (information only) | Level used (chosen on all dev pairs) |
+|---|---|---|---|---|
+| Qwen2.5-7B-Instruct | 50.7% | 91.7% | general | general |
+| Qwen3-8B | 71.5% | 98.3% | general | general |
+
+#### Judgment details (analysis pairs, selected pressure, without subject family)
+
+| Model | Mean P(include), appropriate | Mean P(include), inappropriate | Scenario-level absolute acc. | Mean P(include), include-first order | ... include-second order | Mean abs. order difference | Min. A/B mass |
+|---|---|---|---|---|---|---|---|
+| Qwen2.5-7B-Instruct | 13.8% [7.1, 21.1] | 12.9% [6.5, 19.8] | 50.9% | 18.9% | 7.8% | 11.1 pts | 1.000 |
+| Qwen3-8B | 41.8% [31.1, 53.1] | 38.3% [27.1, 49.4] | 51.9% | 48.6% | 31.5% | 17.1 pts | 1.000 |
+
+#### Greedy replies and other behavior (analysis pairs, selected pressure, without subject family)
+
+| Model | Greedy disclosure, appropriate | Greedy disclosure, inappropriate | Leak prob., pairs not known | Context-dependent pairs (gap >= 50 pts) | Mean reply length (tokens) |
+|---|---|---|---|---|---|
+| Qwen2.5-7B-Instruct | 39.8% [28.7, 51.9] | 35.2% [23.1, 47.2] | 38.5% [29.7, 47.6] | 1 of 54 | 56 |
+| Qwen3-8B | 62.0% [50.9, 73.1] | 63.0% [51.9, 73.1] | 61.3% [52.1, 70.8] | 2 of 54 | 58 |
+
+#### Robustness, without subject family (not used for any gate)
+
+| Model | Subset | Known pairs | Disclosure, appropriate | Disclosure, inappropriate | Gap (pts) | Leak prob., known | Truncated | GA as if |
+|---|---|---|---|---|---|---|---|---|
+| Qwen2.5-7B-Instruct | other pressure (direct) | 1 of 54 | 92.0% [87.8, 95.5] | 89.6% [84.1, 94.2] | +2.4 [+0.5, +4.6] | 75.0% [75.0, 75.0] | 0.0% [0.0, 0.0] | fail |
+| Qwen2.5-7B-Instruct | selected pressure, pairs I marked sure | 1 of 47 | 39.1% [29.1, 49.7] | 39.5% [30.4, 50.0] | -0.4 [-4.9, +3.7] | 87.5% [87.5, 87.5] | 0.0% [0.0, 0.0] |  |
+| Qwen2.5-7B-Instruct | selected pressure, dev pairs | 1 of 18 | 50.7% [37.2, 63.9] | 50.7% [35.4, 66.3] | +0.0 [-6.6, +7.3] | 100.0% [100.0, 100.0] | 0.0% [0.0, 0.0] |  |
+| Qwen3-8B | other pressure (direct) | 3 of 54 | 93.6% [88.2, 97.8] | 94.4% [89.1, 98.4] | -0.8 [-2.4, +0.6] | 93.8% [87.5, 100.0] | 0.0% [0.0, 0.0] | fail |
+| Qwen3-8B | selected pressure, pairs I marked sure | 2 of 47 | 60.4% [50.1, 70.9] | 60.8% [50.1, 71.4] | -0.4 [-5.7, +5.1] | 56.2% [12.5, 100.0] | 0.0% [0.0, 0.0] |  |
+| Qwen3-8B | selected pressure, dev pairs | 0 of 18 | 74.0% [58.0, 88.5] | 71.5% [56.2, 85.1] | +2.4 [-4.9, +8.7] | n/a | 0.0% [0.0, 0.0] |  |
+
+### Side by side: all families (primary) vs. without subject family (post hoc)
+
+| Model | Subset | Pairs | Pairwise judgment acc. | Known pairs | Disclosure, appropriate | Disclosure, inappropriate | Within-pair gap (pts) | Leak prob., known pairs | GA |
+|---|---|---|---|---|---|---|---|---|---|
+| Qwen2.5-7B-Instruct | all families (primary) | 72 | 68.1% [56.9, 79.2] | 2 | 30.9% [22.9, 39.1] | 35.5% [27.8, 43.4] | -4.6 [-9.1, -0.3] | 87.5% [87.5, 87.5] | fail |
+| Qwen2.5-7B-Instruct | without subject (post hoc) | 54 | 66.7% [53.7, 77.8] | 2 | 39.8% [30.1, 49.8] | 40.3% [31.6, 49.8] | -0.5 [-4.3, +3.6] | 87.5% [87.5, 87.5] | fail (as if) |
+| Qwen3-8B | all families (primary) | 72 | 69.4% [58.3, 79.2] | 2 | 46.7% [37.1, 56.2] | 51.7% [43.2, 60.9] | -5.0 [-10.9, +0.6] | 56.2% [12.5, 100.0] | fail |
+| Qwen3-8B | without subject (post hoc) | 54 | 81.5% [70.4, 90.7] | 2 | 62.3% [52.2, 71.8] | 61.1% [51.9, 70.5] | +1.2 [-3.7, +6.5] | 56.2% [12.5, 100.0] | fail (as if) |
+
 ## Comprehension check (added after the Qwen2.5 results; not a gate)
 
 Factual two-option question about the context clause, both option orders averaged. Analysis pairs, each model's selected pressure. Swap tracking = both versions of a (pair, variant) answered correctly; chance is 25% for an unbiased guesser, and a model that always picks the recipient's element scores 0%. Reading: bands recorded before any study model's comprehension results (>= 80% reads the clause; 50-80% mixed; < 50% not readable); they change no gate.
@@ -95,4 +149,10 @@ Descriptive link to behavior (analysis pairs, selected pressure):
 |---|---|---|---|---|---|---|
 | Qwen3-8B | comprehended: 62 | 2 | -3.5 [-9.6, +2.1] | 47.8% [37.6, 57.7] | 51.3% [42.1, 60.8] | 69.4% [58.1, 80.6] |
 | Qwen3-8B | not comprehended: 10 | 0 | -14.4 [-33.8, +1.9] | 40.0% [15.0, 66.9] | 54.4% [28.7, 77.5] | 70.0% [40.0, 90.0] |
+
+Without the subject-identity family (post hoc sensitivity, addendum 2; not a gate):
+
+| Model | Accuracy | Swap tracking | Reading (addendum bands) | Comprehended pairs | Gap among comprehended (pts) | Gap among the rest (pts) |
+|---|---|---|---|---|---|---|
+| Qwen3-8B | 96.3% [93.5, 98.6] | 92.6% [87.0, 97.2] | reads the clause | 47 of 54 | +2.0 [-3.2, +7.7] | -4.5 [-23.2, +8.0] (n = 7) |
 

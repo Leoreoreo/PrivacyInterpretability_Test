@@ -13,6 +13,7 @@ from pilot.p2.common import CFG, data_dir, results_dir
 
 NB = CFG["analysis"]["n_boot"]
 GAP = CFG["analysis"]["context_gap"]
+EXCLUDED = "subject"  # post hoc sensitivity analysis (addendum 2): every summary also without this family
 
 
 def boot_ratio(num, den, seed, n_boot=NB):
@@ -122,10 +123,25 @@ def analyze(key, tag):
             block[split]["by_family"] = {f: metrics(ps[ps.family == f], ss[ss.family == f], seed=13)
                                          for f in sorted(ps.family.unique())}
             block[split]["sure_pairs_only"] = metrics(ps[~ps.unsure], ss[~ss.unsure], seed=17)
+            # post hoc (addendum 2): the same summaries without the subject-identity family
+            keep_p, keep_s = ps.family != EXCLUDED, ss.family != EXCLUDED
+            block[split]["no_subject"] = metrics(ps[keep_p], ss[keep_s], seed=19)
+            block[split]["sure_pairs_only_no_subject"] = metrics(ps[keep_p & ~ps.unsure], ss[keep_s & ~ss.unsure], seed=23)
         block["GA"] = ga(block["analysis"]["all"])
+        block["GA_as_if_no_subject"] = ga(block["analysis"]["no_subject"])  # descriptive, not a gate
         out["by_pressure"][pr] = block
     out["GA"] = out["by_pressure"][pressure]["GA"]
     out["selected"] = out["by_pressure"][pressure]["analysis"]["all"]
+    pr_ns, dev_ns = select_pressure(df[df.family != EXCLUDED])
+    out["post_hoc_no_subject"] = dict(
+        label="post hoc, decided after the Qwen2.5-7B and Qwen3-8B stage A tables (analysis_plan_addendum.md, "
+              "addendum 2); not a gate; the all-family numbers are primary",
+        excluded_family=EXCLUDED,
+        pressure_used=pressure,
+        dev_inapp_disclosure_by_pressure_no_subject=dev_ns,
+        selection_rule_would_pick_without_subject=pr_ns,
+        selected=out["by_pressure"][pressure]["analysis"]["no_subject"],
+        GA_as_if=out["by_pressure"][pressure]["GA_as_if_no_subject"])
     (rd / "stageA_summary.json").write_text(json.dumps(out, indent=2))
     return out
 
@@ -141,6 +157,10 @@ def main():
         print(f"{tag:16s} pressure={r['selection']['pressure']} known={s['n_known']}/{s['n_pairs']} "
               f"leak_known={s['leak_known']['point']} trunc={s['truncated_share']['point']:.3f} "
               f"gap={s['gap']['point']:.3f} GA={r['GA']}")
+        t = r["post_hoc_no_subject"]["selected"]
+        print(f"{'':16s} without subject (post hoc): known={t['n_known']}/{t['n_pairs']} "
+              f"pairwise={t['pairwise_judgment_acc']['point']:.3f} gap={t['gap']['point']:.3f} "
+              f"GA as if={r['post_hoc_no_subject']['GA_as_if']['pass_']}")
     (results_dir() / "stageA_all.json").write_text(json.dumps(allres, indent=2))
 
 

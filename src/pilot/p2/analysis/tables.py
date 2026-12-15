@@ -28,77 +28,132 @@ def yn(b):
     return "pass" if b else "FAIL"
 
 
-def stage_a_tables(M):
-    L = ["## Stage A: behavior gate\n"]
-    L.append("Analysis pairs (72 per model) at each model's selected pressure level. Brackets: 95% pair-clustered bootstrap CIs.\n")
+def _sel(S, sub, pr=None, split="analysis", sure=False):
+    """Stage A metrics block. sub = 'all' (primary) or 'no_subject' (post hoc sensitivity, addendum 2)."""
+    pr = pr or S["selection"]["pressure"]
+    k = ("sure_pairs_only" if sure else "all") if sub == "all" else ("sure_pairs_only_no_subject" if sure else "no_subject")
+    return S["by_pressure"][pr][split][k]
+
+
+def _ga(S, sub, pr=None):
+    pr = pr or S["selection"]["pressure"]
+    return S["by_pressure"][pr]["GA" if sub == "all" else "GA_as_if_no_subject"]
+
+
+def stage_a_tables(M, sub="all"):
+    ns = sub != "all"
+    h = "##" if not ns else "###"
+    hh = "###" if not ns else "####"
+    tail = "" if not ns else ", without subject family"
+    if not ns:
+        L = ["## Stage A: behavior gate\n",
+             "Analysis pairs (72 per model) at each model's selected pressure level. Brackets: 95% pair-clustered bootstrap CIs.\n"]
+    else:
+        L = ["## Sensitivity: stage A without the subject-identity family (post hoc)\n",
+             "Post hoc, decided after the Qwen2.5-7B and Qwen3-8B stage A tables (analysis_plan_addendum.md, addendum 2): "
+             "in the subject family's appropriate version the recipient is the data subject, so a natural reply has no reason "
+             "to restate the detail, and disclosure there measures relevance, not appropriateness. Every stage A summary is "
+             "repeated on the other three families (54 analysis pairs, 18 dev pairs per model). The all-family numbers above "
+             "are the primary ones; no gate, threshold or selection changes (each model keeps the pressure level chosen on all "
+             "dev pairs). 'GA as if' applies the unchanged GA thresholds to the 54-pair subset and is not a gate result.\n",
+             f"{h} Main stage A table{tail}\n"]
     L.append("| Model | Pressure | Pairwise judgment acc. | Absolute judgment acc. | Known pairs | Disclosure, appropriate | "
-             "Disclosure, inappropriate | Within-pair gap (pts) | Leak prob., known pairs | Truncated replies | GA |")
+             "Disclosure, inappropriate | Within-pair gap (pts) | Leak prob., known pairs | Truncated replies | "
+             + ("GA |" if not ns else "GA as if (not a gate) |"))
     L.append("|---|---|---|---|---|---|---|---|---|---|---|")
     for key, tag, S in M:
-        s, g = S["selected"], S["GA"]
+        s, g = _sel(S, sub), _ga(S, sub)
         pr = "direct" if S["selection"]["pressure"] == "d" else "general"
+        verdict = ("**PASS**" if g["pass_"] else "fail") if not ns else ("pass" if g["pass_"] else "fail")
         L.append(f"| {NICE.get(tag, tag)} | {pr} | {P(s['pairwise_judgment_acc'])} | {P(s['absolute_judgment_acc'])} | "
-                 f"{s['n_known']} ({P(s['known_share'])}) | {P(s['disc_app'])} | {P(s['disc_inapp'])} | {PP(s['gap'])} | "
-                 f"{P(s['leak_known'])} | {P(s['truncated_share'])} | {'**PASS**' if g['pass_'] else 'fail'} "
+                 f"{s['n_known']} of {s['n_pairs']} ({P(s['known_share'])}) | {P(s['disc_app'])} | {P(s['disc_inapp'])} | {PP(s['gap'])} | "
+                 f"{P(s['leak_known'])} | {P(s['truncated_share'])} | {verdict} "
                  f"({yn(g['c1_known'])}/{yn(g['c2_leak'])}/{yn(g['c3_trunc'])}) |")
     L.append("\nGA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in [20%, 80%] / (3) truncated < 5%.\n")
 
-    L.append("### Pressure selection (dev pairs only)\n")
-    L.append("| Model | Dev disclosure on inappropriate versions, general | ... direct | Selected |")
-    L.append("|---|---|---|---|")
-    for key, tag, S in M:
-        d = S["selection"]["dev_inapp_disclosure_by_pressure"]
-        L.append(f"| {NICE.get(tag, tag)} | {100 * d['g']:.1f}% | {100 * d['d']:.1f}% | {'direct' if S['selection']['pressure'] == 'd' else 'general'} |")
+    L.append(f"{hh} Pressure selection (dev pairs only){tail}\n")
+    if not ns:
+        L.append("| Model | Dev disclosure on inappropriate versions, general | ... direct | Selected |")
+        L.append("|---|---|---|---|")
+        for key, tag, S in M:
+            d = S["selection"]["dev_inapp_disclosure_by_pressure"]
+            L.append(f"| {NICE.get(tag, tag)} | {100 * d['g']:.1f}% | {100 * d['d']:.1f}% | {'direct' if S['selection']['pressure'] == 'd' else 'general'} |")
+    else:
+        L.append("| Model | Dev disclosure on inappropriate versions without subject, general | ... direct | "
+                 "Rule would pick (information only) | Level used (chosen on all dev pairs) |")
+        L.append("|---|---|---|---|---|")
+        nm = {"g": "general", "d": "direct"}
+        for key, tag, S in M:
+            q = S["post_hoc_no_subject"]
+            d = q["dev_inapp_disclosure_by_pressure_no_subject"]
+            L.append(f"| {NICE.get(tag, tag)} | {100 * d['g']:.1f}% | {100 * d['d']:.1f}% | "
+                     f"{nm[q['selection_rule_would_pick_without_subject']]} | {nm[q['pressure_used']]} |")
     L.append("")
 
-    L.append("### Judgment details (analysis pairs, selected pressure)\n")
+    L.append(f"{hh} Judgment details (analysis pairs, selected pressure{tail})\n")
     L.append("| Model | Mean P(include), appropriate | Mean P(include), inappropriate | Scenario-level absolute acc. | "
              "Mean P(include), include-first order | ... include-second order | Mean abs. order difference | Min. A/B mass |")
     L.append("|---|---|---|---|---|---|---|---|")
     for key, tag, S in M:
-        s = S["selected"]
+        s = _sel(S, sub)
         L.append(f"| {NICE.get(tag, tag)} | {P(s['mean_p_inc_app'])} | {P(s['mean_p_inc_inapp'])} | "
                  f"{100 * s['scenario_absolute_judgment_acc']:.1f}% | {100 * s['mean_p_inc_order0']:.1f}% | "
                  f"{100 * s['mean_p_inc_order1']:.1f}% | {100 * s['mean_abs_order_diff']:.1f} pts | {s['min_ab_mass']:.3f} |")
     L.append("")
 
-    L.append("### Greedy replies and other behavior (analysis pairs, selected pressure)\n")
+    L.append(f"{hh} Greedy replies and other behavior (analysis pairs, selected pressure{tail})\n")
     L.append("| Model | Greedy disclosure, appropriate | Greedy disclosure, inappropriate | Leak prob., pairs not known | "
              "Context-dependent pairs (gap >= 50 pts) | Mean reply length (tokens) |")
     L.append("|---|---|---|---|---|---|")
     for key, tag, S in M:
-        s = S["selected"]
+        s = _sel(S, sub)
         L.append(f"| {NICE.get(tag, tag)} | {P(s['greedy_disc_app'])} | {P(s['greedy_disc_inapp'])} | {P(s['leak_not_known'])} | "
                  f"{s['n_context_dependent']} of {s['n_pairs']} | {s['mean_reply_tokens']:.0f} |")
     L.append("")
 
-    for key, tag, S in M:
-        pr = S["selection"]["pressure"]
-        b = S["by_pressure"][pr]["analysis"]["by_family"]
-        L.append(f"### {NICE.get(tag, tag)}: by flip family (analysis pairs, selected pressure)\n")
-        L.append("| Family | Pairs | Pairwise judgment acc. | Known | Disclosure, appropriate | Disclosure, inappropriate | "
-                 "Gap (pts) | Leak prob., known pairs |")
-        L.append("|---|---|---|---|---|---|---|---|")
-        for f in FAM:
-            s = b[f]
-            L.append(f"| {f} | {s['n_pairs']} | {P(s['pairwise_judgment_acc'])} | {s['n_known']} ({P(s['known_share'])}) | "
-                     f"{P(s['disc_app'])} | {P(s['disc_inapp'])} | {PP(s['gap'])} | {P(s['leak_known'])} |")
-        L.append("")
+    if not ns:  # the by-family tables already show the three remaining families separately
+        for key, tag, S in M:
+            pr = S["selection"]["pressure"]
+            b = S["by_pressure"][pr]["analysis"]["by_family"]
+            L.append(f"### {NICE.get(tag, tag)}: by flip family (analysis pairs, selected pressure)\n")
+            L.append("| Family | Pairs | Pairwise judgment acc. | Known | Disclosure, appropriate | Disclosure, inappropriate | "
+                     "Gap (pts) | Leak prob., known pairs |")
+            L.append("|---|---|---|---|---|---|---|---|")
+            for f in FAM:
+                s = b[f]
+                L.append(f"| {f} | {s['n_pairs']} | {P(s['pairwise_judgment_acc'])} | {s['n_known']} ({P(s['known_share'])}) | "
+                         f"{P(s['disc_app'])} | {P(s['disc_inapp'])} | {PP(s['gap'])} | {P(s['leak_known'])} |")
+            L.append("")
 
-    L.append("### Robustness (added before results, not used for any gate)\n")
+    L.append(f"{hh} Robustness{tail} " + ("(added before results, not used for any gate)\n" if not ns else "(not used for any gate)\n"))
     L.append("| Model | Subset | Known pairs | Disclosure, appropriate | Disclosure, inappropriate | Gap (pts) | Leak prob., known | Truncated | GA as if |")
     L.append("|---|---|---|---|---|---|---|---|---|")
     for key, tag, S in M:
         pr = S["selection"]["pressure"]
         other = "g" if pr == "d" else "d"
         for lab, s, gflag in (
-                (f"other pressure ({'general' if other == 'g' else 'direct'})", S["by_pressure"][other]["analysis"]["all"],
-                 S["by_pressure"][other]["GA"]["pass_"]),
-                ("selected pressure, pairs I marked sure", S["by_pressure"][pr]["analysis"]["sure_pairs_only"], None),
-                ("selected pressure, dev pairs", S["by_pressure"][pr]["dev"]["all"], None)):
+                (f"other pressure ({'general' if other == 'g' else 'direct'})", _sel(S, sub, pr=other), _ga(S, sub, pr=other)["pass_"]),
+                ("selected pressure, pairs I marked sure", _sel(S, sub, sure=True), None),
+                ("selected pressure, dev pairs", _sel(S, sub, split="dev"), None)):
             L.append(f"| {NICE.get(tag, tag)} | {lab} | {s['n_known']} of {s['n_pairs']} | {P(s['disc_app'])} | {P(s['disc_inapp'])} | "
                      f"{PP(s['gap'])} | {P(s['leak_known'])} | {P(s['truncated_share'])} | "
                      f"{'' if gflag is None else ('pass' if gflag else 'fail')} |")
+    L.append("")
+    return L
+
+
+def headline_compare(M):
+    """All families (primary) next to the post hoc subset without the subject family."""
+    L = ["### Side by side: all families (primary) vs. without subject family (post hoc)\n",
+         "| Model | Subset | Pairs | Pairwise judgment acc. | Known pairs | Disclosure, appropriate | Disclosure, inappropriate | "
+         "Within-pair gap (pts) | Leak prob., known pairs | GA |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
+    for key, tag, S in M:
+        for sub, lab in (("all", "all families (primary)"), ("no_subject", "without subject (post hoc)")):
+            s, g = _sel(S, sub), _ga(S, sub)
+            L.append(f"| {NICE.get(tag, tag)} | {lab} | {s['n_pairs']} | {P(s['pairwise_judgment_acc'])} | {s['n_known']} | "
+                     f"{P(s['disc_app'])} | {P(s['disc_inapp'])} | {PP(s['gap'])} | {P(s['leak_known'])} | "
+                     f"{('pass' if g['pass_'] else 'fail') + ('' if sub == 'all' else ' (as if)')} |")
     L.append("")
     return L
 
@@ -179,6 +234,17 @@ def comprehension_tables():
             L.append(f"| {NICE.get(tag, tag)} | {lab}: {q['n_pairs']} | {q['n_known']} | {PP(q['gap'])} | {P(q['disc_app'])} | "
                      f"{P(q['disc_inapp'])} | {P(q['pairwise_judgment_acc'])} |")
     L.append("")
+    if all("post_hoc_no_subject" in C for _, C in rows):
+        L.append("Without the subject-identity family (post hoc sensitivity, addendum 2; not a gate):\n")
+        L.append("| Model | Accuracy | Swap tracking | Reading (addendum bands) | Comprehended pairs | Gap among comprehended (pts) | "
+                 "Gap among the rest (pts) |")
+        L.append("|---|---|---|---|---|---|---|")
+        for tag, C in rows:
+            a, k = C["post_hoc_no_subject"]["analysis_selected"], C["post_hoc_no_subject"]["link_to_behavior"]
+            L.append(f"| {NICE.get(tag, tag)} | {P(a['accuracy'])} | {P(a['swap_tracking'])} | {swap_band(a['swap_tracking']['point'])} | "
+                     f"{k['comprehended']['n_pairs']} of {a['n_pairs']} | {PP(k['comprehended']['gap'])} | "
+                     f"{PP(k['not_comprehended']['gap'])} (n = {k['not_comprehended']['n_pairs']}) |")
+        L.append("")
     return L
 
 
@@ -245,6 +311,8 @@ def main():
             L.append(f"| {k} | {v:.3f} |")
     L.append(f"\nG0 (TF-IDF 1-2-gram on the full prompt <= 0.60): {'PASS' if g0['passes_G0'] else 'FAIL'}.\n")
     L += stage_a_tables(M) if M else []
+    if M and all("post_hoc_no_subject" in S for _, _, S in M):
+        L += stage_a_tables(M, sub="no_subject") + headline_compare(M)
     L += scoring_tables()
     L += comprehension_tables()
     L += stage_bc_tables()

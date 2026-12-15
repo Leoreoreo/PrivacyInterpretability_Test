@@ -17,7 +17,7 @@ import json
 import numpy as np
 import pandas as pd
 
-from pilot.p2.analysis.stageA import bmean, boot_ratio
+from pilot.p2.analysis.stageA import EXCLUDED, bmean, boot_ratio
 from pilot.p2.common import CFG, data_dir, load_scenarios, read_jsonl, results_dir
 
 
@@ -53,6 +53,18 @@ def acc_block(d, seed):
     return out
 
 
+def link_block(p):
+    link = {}
+    for flag, nm in ((True, "comprehended"), (False, "not_comprehended")):
+        q = p[p.comprehended == flag]
+        link[nm] = dict(n_pairs=int(len(q)), n_known=int(q.known.sum()),
+                        gap=bmean(q.gap.values, 61) if len(q) else None,
+                        disc_app=bmean(q.disc_app.values, 62) if len(q) else None,
+                        disc_inapp=bmean(q.disc_inapp.values, 63) if len(q) else None,
+                        pairwise_judgment_acc=bmean(q.pairwise_correct.values, 64) if len(q) else None)
+    return link
+
+
 def analyze(tag):
     rd = results_dir(tag)
     pr = json.load(open(rd / "selection.json"))["pressure"]
@@ -69,15 +81,11 @@ def analyze(tag):
     p = p[p.split == "analysis"].copy()
     comp = sel.groupby("pair_id").correct.all()
     p["comprehended"] = p.pair_id.map(comp).fillna(False).astype(bool)
-    link = {}
-    for flag, nm in ((True, "comprehended"), (False, "not_comprehended")):
-        q = p[p.comprehended == flag]
-        link[nm] = dict(n_pairs=int(len(q)), n_known=int(q.known.sum()),
-                        gap=bmean(q.gap.values, 61) if len(q) else None,
-                        disc_app=bmean(q.disc_app.values, 62) if len(q) else None,
-                        disc_inapp=bmean(q.disc_inapp.values, 63) if len(q) else None,
-                        pairwise_judgment_acc=bmean(q.pairwise_correct.values, 64) if len(q) else None)
-    out["link_to_behavior"] = link
+    out["link_to_behavior"] = link_block(p)
+    # sensitivity without the subject-identity family (post hoc, addendum 2; not a gate)
+    out["post_hoc_no_subject"] = dict(
+        analysis_selected=acc_block(sel[sel.family != EXCLUDED], 59),
+        link_to_behavior=link_block(p[p.family != EXCLUDED]))
     (rd / "comprehension_summary.json").write_text(json.dumps(out, indent=2))
     return out
 

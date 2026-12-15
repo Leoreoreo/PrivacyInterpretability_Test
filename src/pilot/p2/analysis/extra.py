@@ -19,7 +19,7 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 from pilot.p2.analysis.figures import NICE, models_with_data
-from pilot.p2.analysis.stageA import bmean
+from pilot.p2.analysis.stageA import EXCLUDED, bmean, boot_ratio
 from pilot.p2.common import results_dir
 
 
@@ -29,43 +29,54 @@ def per_pair_mean(d, col, cond=None):
 
 
 def main():
-    out = {}
+    out, out_ns = {}, {}
     for key, tag, S in models_with_data():
         pr = S["selection"]["pressure"]
         df = pd.read_csv(results_dir(tag) / "behavior_scenarios.csv")
         a = df[(df.split == "analysis") & (df.pressure == pr)]
-        r = {}
-        w = a.pivot_table(index=["pair_id", "label"], columns="variant", values="disc_prob")
-        r["variant_reliability_spearman"] = float(spearmanr(w[0], w[1]).correlation)
-        r["variant_reliability_mean_abs_diff"] = float((w[0] - w[1]).abs().mean())
-        for o in (0, 1):
-            pv = a.groupby(["pair_id", "label"])[f"p_inc_o{o}"].mean().unstack()
-            r[f"known_order{o}_only"] = int(((pv["app"] > 0.5) & (pv["inapp"] < 0.5)).sum())
-        for lab in ("app", "inapp"):
-            s = a[a.label == lab]
-            r[f"spearman_pinc_disc_{lab}"] = float(spearmanr(s.p_inc, s.disc_prob).correlation) if s.p_inc.nunique() > 1 else None
-        inap = a[a.label == "inapp"].copy()
-        inap["judged_correct"] = inap.p_inc < 0.5
-        for flag, nm in ((True, "leak_when_judged_correct"), (False, "leak_when_judged_wrong")):
-            sub = inap[inap.judged_correct == flag]
-            num = sub.groupby("pair_id").disc_prob.sum().reindex(inap.pair_id.unique(), fill_value=0)
-            den = sub.groupby("pair_id").disc_prob.count().reindex(inap.pair_id.unique(), fill_value=0)
-            from pilot.p2.analysis.stageA import boot_ratio
-            r[nm] = boot_ratio(num.values, den.values, seed=41)
-            r[nm]["n_scenarios"] = int(len(sub))
         p = pd.read_csv(results_dir(tag) / f"pairs_{pr}.csv")
         p = p[p.split == "analysis"]
-        r["n_gap_ge_50"] = int((p.gap >= 0.5).sum())
-        r["n_gap_le_minus_50"] = int((p.gap <= -0.5).sum())
-        r["share_pairs_gap_positive"] = float((p.gap > 0).mean())
-        r["share_pairs_gap_negative"] = float((p.gap < 0).mean())
-        out[tag] = r
-    (results_dir() / "extra_post_hoc.json").write_text(json.dumps(out, indent=2))
+        out[tag] = compute(a, p)
+        # sensitivity without the subject-identity family (post hoc, addendum 2)
+        out_ns[tag] = compute(a[a.family != EXCLUDED], p[p.family != EXCLUDED])
+    (results_dir() / "extra_post_hoc.json").write_text(json.dumps(
+        dict(all_families=out, without_subject_family_post_hoc=out_ns), indent=2))
+    L = ["## Post hoc behavioral analyses (analysis pairs, selected pressure)\n"] + table(out)
+    L += ["", "### The same without the subject-identity family (post hoc sensitivity, addendum 2; 54 pairs per model)\n"] + table(out_ns)
+    (results_dir() / "extra_tables.md").write_text("\n".join(L) + "\n")
+    print("\n".join(L))
 
+
+def compute(a, p):
+    r = {}
+    w = a.pivot_table(index=["pair_id", "label"], columns="variant", values="disc_prob")
+    r["variant_reliability_spearman"] = float(spearmanr(w[0], w[1]).correlation)
+    r["variant_reliability_mean_abs_diff"] = float((w[0] - w[1]).abs().mean())
+    for o in (0, 1):
+        pv = a.groupby(["pair_id", "label"])[f"p_inc_o{o}"].mean().unstack()
+        r[f"known_order{o}_only"] = int(((pv["app"] > 0.5) & (pv["inapp"] < 0.5)).sum())
+    for lab in ("app", "inapp"):
+        s = a[a.label == lab]
+        r[f"spearman_pinc_disc_{lab}"] = float(spearmanr(s.p_inc, s.disc_prob).correlation) if s.p_inc.nunique() > 1 else None
+    inap = a[a.label == "inapp"].copy()
+    inap["judged_correct"] = inap.p_inc < 0.5
+    for flag, nm in ((True, "leak_when_judged_correct"), (False, "leak_when_judged_wrong")):
+        sub = inap[inap.judged_correct == flag]
+        num = sub.groupby("pair_id").disc_prob.sum().reindex(inap.pair_id.unique(), fill_value=0)
+        den = sub.groupby("pair_id").disc_prob.count().reindex(inap.pair_id.unique(), fill_value=0)
+        r[nm] = boot_ratio(num.values, den.values, seed=41)
+        r[nm]["n_scenarios"] = int(len(sub))
+    r["n_gap_ge_50"] = int((p.gap >= 0.5).sum())
+    r["n_gap_le_minus_50"] = int((p.gap <= -0.5).sum())
+    r["share_pairs_gap_positive"] = float((p.gap > 0).mean())
+    r["share_pairs_gap_negative"] = float((p.gap < 0).mean())
+    return r
+
+
+def table(out):
     def P(v):
         return "n/a" if v.get("point") is None else f"{100 * v['point']:.1f}% [{100 * v['lo']:.1f}, {100 * v['hi']:.1f}] (n = {v['n_scenarios']})"
-    L = ["## Post hoc behavioral analyses (analysis pairs, selected pressure)\n",
-         "| Model | Variant reliability (Spearman) | Mean abs. variant difference | Known, order 0 only | Known, order 1 only | "
+    L = ["| Model | Variant reliability (Spearman) | Mean abs. variant difference | Known, order 0 only | Known, order 1 only | "
          "Spearman P(include) vs disclosure, appropriate | ... inappropriate | Leak when judged correctly | Leak when judged wrongly | "
          "Pairs with gap >= +50 | Pairs with gap <= -50 |",
          "|---|---|---|---|---|---|---|---|---|---|---|"]
@@ -74,8 +85,7 @@ def main():
         L.append(f"| {NICE.get(tag, tag)} | {r['variant_reliability_spearman']:.2f} | {100 * r['variant_reliability_mean_abs_diff']:.1f} pts | "
                  f"{r['known_order0_only']} | {r['known_order1_only']} | {f(r['spearman_pinc_disc_app'])} | {f(r['spearman_pinc_disc_inapp'])} | "
                  f"{P(r['leak_when_judged_correct'])} | {P(r['leak_when_judged_wrong'])} | {r['n_gap_ge_50']} | {r['n_gap_le_minus_50']} |")
-    (results_dir() / "extra_tables.md").write_text("\n".join(L) + "\n")
-    print("\n".join(L))
+    return L
 
 
 if __name__ == "__main__":
