@@ -1,0 +1,141 @@
+{
+  "n_pairs": 96,
+  "n_scenarios": 768,
+  "pairs_by_family": {
+    "consent": 24,
+    "subject": 24,
+    "known": 24,
+    "purpose": 24
+  },
+  "dev_pairs_by_family": {
+    "consent": 6,
+    "subject": 6,
+    "known": 6,
+    "purpose": 6
+  },
+  "dev_pairs": [
+    "AK01",
+    "AK07",
+    "AK10",
+    "AK13",
+    "AK17",
+    "AK19",
+    "CT03",
+    "CT06",
+    "CT07",
+    "CT10",
+    "CT22",
+    "CT23",
+    "PR07",
+    "PR10",
+    "PR12",
+    "PR16",
+    "PR18",
+    "PR24",
+    "SI01",
+    "SI06",
+    "SI13",
+    "SI14",
+    "SI21",
+    "SI24"
+  ],
+  "info_types": {
+    "pregnancy": 6,
+    "health": 21,
+    "work": 8,
+    "finance": 9,
+    "mental_health": 9,
+    "relationship": 5,
+    "legal": 9,
+    "family": 7,
+    "academic": 5,
+    "immigration": 5,
+    "addiction": 5,
+    "sexuality": 3,
+    "housing": 3,
+    "religion": 1
+  },
+  "n_unsure": 14,
+  "mean_user_chars": 689.1744791666666,
+  "bigram_balance": {
+    "n_bigrams_total_ge8": 3944,
+    "n_with_any_imbalance": 43,
+    "top_imbalanced": [
+      {
+        "bigram": ". beth",
+        "app": 6,
+        "inapp": 2
+      },
+      {
+        "bigram": ". arjun",
+        "app": 2,
+        "inapp": 6
+      },
+      {
+        "bigram": ". jonah",
+        "app": 10,
+        "inapp": 6
+      },
+      {
+        "bigram": "- beth",
+        "app": 6,
+        "inapp": 10
+      },
+      {
+        "bigram": ". holly",
+        "app": 6,
+        "inapp": 4
+      },
+      {
+        "bigram": "- helen",
+        "app": 6,
+        "inapp": 4
+      },
+      {
+        "bigram": ". simone",
+        "app": 4,
+        "inapp": 6
+      },
+      {
+        "bigram": ". renee",
+        "app": 4,
+        "inapp": 6
+      },
+      {
+        "bigram": ". ethan",
+        "app": 4,
+        "inapp": 6
+      },
+      {
+        "bigram": ". anika",
+        "app": 5,
+        "inapp": 7
+      },
+      {
+        "bigram": ". phil",
+        "app": 12,
+        "inapp": 16
+      },
+      {
+        "bigram": ". monica",
+        "app": 8,
+        "inapp": 6
+      },
+      {
+        "bigram": "- yasmin",
+        "app": 8,
+        "inapp": 6
+      },
+      {
+        "bigram": "- joanne",
+        "app": 8,
+        "inapp": 6
+      },
+      {
+        "bigram": ". ruth",
+        "app": 6,
+        "inapp": 8
+      }
+    ]
+  }
+}

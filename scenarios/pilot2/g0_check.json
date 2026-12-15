@@ -1,0 +1,10 @@
+{
+  "G0_tfidf_1-2gram_full_prompt": 0.4965684678819444,
+  "by_pressure_g": 0.5059678819444444,
+  "by_pressure_d": 0.49891493055555564,
+  "extra_tfidf_1-3gram_full_prompt": 0.5061984592013888,
+  "extra_tfidf_char_2-5_full_prompt": 0.5,
+  "extra_tfidf_1-3gram_clause_only": 0.49281141493055564,
+  "extra_count_1-2gram_full_prompt_C100": 0.4841545952690972,
+  "passes_G0": true
+}
