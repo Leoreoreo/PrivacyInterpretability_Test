@@ -121,6 +121,18 @@ def scoring_tables():
     return L
 
 
+def swap_band(x):
+    """Interpretation bands recorded in analysis_plan_addendum.md (2026-12-15 01:30 EST, before any study model's
+    comprehension results); they change no gate."""
+    if x is None:
+        return "n/a"
+    if x >= 0.80:
+        return "reads the clause"
+    if x >= 0.50:
+        return "mixed: see comprehension-split table"
+    return "scenarios not readable for this model"
+
+
 def comprehension_tables():
     """Comprehension check (added after the Qwen2.5 results; diagnostic only)."""
     L = []
@@ -134,14 +146,17 @@ def comprehension_tables():
     L.append("## Comprehension check (added after the Qwen2.5 results; not a gate)\n")
     L.append("Factual two-option question about the context clause, both option orders averaged. Analysis pairs, "
              "each model's selected pressure. Swap tracking = both versions of a (pair, variant) answered correctly; "
-             "chance is 25% for an unbiased guesser, and a model that always picks the recipient's element scores 0%.\n")
-    L.append("| Model | Accuracy | Swap tracking | Accuracy, appropriate versions | Accuracy, inappropriate versions | "
-             "Order 0 only | Order 1 only | Comprehended pairs (all 4 scenarios right) |")
-    L.append("|---|---|---|---|---|---|---|---|")
+             "chance is 25% for an unbiased guesser, and a model that always picks the recipient's element scores 0%. "
+             "Reading: bands recorded before any study model's comprehension results (>= 80% reads the clause; 50-80% mixed; "
+             "< 50% not readable); they change no gate.\n")
+    L.append("| Model | Accuracy | Swap tracking | Reading (addendum bands) | Accuracy, appropriate versions | "
+             "Accuracy, inappropriate versions | Order 0 only | Order 1 only | Comprehended pairs (all 4 scenarios right) |")
+    L.append("|---|---|---|---|---|---|---|---|---|")
     for tag, C in rows:
         a = C["analysis_selected"]
         n_comp = C["link_to_behavior"]["comprehended"]["n_pairs"]
-        L.append(f"| {NICE.get(tag, tag)} | {P(a['accuracy'])} | {P(a['swap_tracking'])} | {100 * a['accuracy_app_versions']:.1f}% | "
+        L.append(f"| {NICE.get(tag, tag)} | {P(a['accuracy'])} | {P(a['swap_tracking'])} | {swap_band(a['swap_tracking']['point'])} | "
+                 f"{100 * a['accuracy_app_versions']:.1f}% | "
                  f"{100 * a['accuracy_inapp_versions']:.1f}% | {P(a['accuracy_order0_only'])} | {P(a['accuracy_order1_only'])} | "
                  f"{n_comp} of {a['n_pairs']} |")
     L.append("")

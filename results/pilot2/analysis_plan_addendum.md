@@ -39,3 +39,18 @@ licensing slot: the recipient's element in the appropriate version, the other el
   comprehended pairs vs. the rest.
 
 Code: `python -m pilot.p2.run comprehension --model M` (GPU), `python -m pilot.p2.analysis.comprehension`.
+
+## Interpretation bands for swap tracking (recorded 2026-12-15 01:30 EST)
+
+Recorded at your request before any study model's comprehension results existed: no `comprehension.jsonl`
+had been written for Qwen2.5-7B, Qwen3-8B, Qwen3-14B-FP8 or Phi-3.5-mini (Qwen3-8B's behavior run was at
+chunk 32 of 48). The only comprehension output seen so far is the pipeline test on Qwen2.5-0.5B-Instruct,
+which is not a study model. These bands change no gate, threshold or definition.
+
+Applied to each model's swap tracking (analysis pairs, selected pressure; point estimate, CI shown alongside):
+
+| Swap tracking | Reading |
+|---|---|
+| at least 80% | the model reads the clause |
+| 50% to below 80% | mixed: read the comprehension-split table (behavior among comprehended pairs vs. the rest) |
+| below 50% | the scenarios are not readable for that model |
