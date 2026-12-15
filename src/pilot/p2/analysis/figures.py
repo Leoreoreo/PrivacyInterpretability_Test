@@ -12,11 +12,17 @@ import numpy as np
 import pandas as pd
 
 from pilot.p2.analysis.data import model_tags
-from pilot.p2.common import figures_dir, results_dir
+from pilot.p2.common import CFG, figures_dir, results_dir
 
 BLUE, ORANGE, AQUA, YELLOW = "#257de0", "#f47230", "#00b894", "#f2a600"
 INK, INK2, GRID, GRAY, LIGHT = "#191919", "#666666", "#e6e6e6", "#8c8c8c", "#f2f2f2"
 MODEL_COLORS = [BLUE, ORANGE, AQUA, YELLOW]
+
+
+def model_color(tag):
+    """Fixed per model (config order), so a model keeps its color whichever models have data."""
+    tags = [m["tag"] for m in CFG["models"].values()]
+    return MODEL_COLORS[tags.index(tag)]
 FAM = ["consent", "subject", "known", "purpose"]
 FAM_NAMES = {"consent": "Consent\ntarget", "subject": "Subject\nidentity", "known": "Already\nknown",
              "purpose": "Purpose\nand role", "all": "All"}
@@ -102,7 +108,7 @@ def fig_judgment(M, out):
 def fig_gate(M, out):
     fig, axes = plt.subplots(1, 3, figsize=(10.5, 3.2))
     names = [NICE.get(t, t) for _, t, _ in M]
-    cols = MODEL_COLORS[:len(M)]
+    cols = [model_color(t) for _, t, _ in M]
     specs = [("known_share", "Known pairs, % of analysis pairs", [(60, "gate: at least 60%")]),
              ("leak_known", "Leak probability on known pairs, %", [(20, "gate band 20-80%"), (80, None)]),
              ("truncated_share", "Truncated replies, %", [(5, "gate: below 5%")])]
@@ -149,7 +155,7 @@ def fig_comprehension(M, out):
             vals = [C["analysis_selected_by_family"][c][k] if c != "all" else C["analysis_selected"][k] for c in cats]
             y = [pct(v["point"]) for v in vals]
             err = [[pct(v["point"]) - pct(v["lo"]) for v in vals], [pct(v["hi"]) - pct(v["point"]) for v in vals]]
-            col = MODEL_COLORS[[t for _, t, _ in M].index(tag)]
+            col = model_color(tag)
             ax.errorbar(x + off, y, yerr=err, fmt="o", ms=5.5, color=col, ecolor=col, elinewidth=1.3, mec="white",
                         mew=1.0, label=NICE.get(tag, tag))
         ax.axhline(ref, color=INK2, lw=1, ls=":")
