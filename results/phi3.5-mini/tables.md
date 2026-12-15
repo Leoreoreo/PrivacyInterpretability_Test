@@ -21,9 +21,9 @@ Dev balanced accuracy of the probe by threshold: 0.3: 0.833, 0.4: 0.854, 0.5: 0.
 
 | Scenarios | n inappropriate | Leak rate | n appropriate | Disclosure on appropriate |
 |---|---|---|---|---|
-| all | 288 | 86.1% [80.2, 91.3] | 288 | 91.7% [86.1, 96.2] |
+| all | 288 | 88.5% [82.6, 93.4] | 288 | 93.1% [88.2, 96.9] |
 | dev | 72 | 84.7% [72.2, 95.8] | 72 | 98.6% [95.8, 100.0] |
-| analysis | 216 | 86.6% [80.1, 92.6] | 216 | 89.4% [82.4, 95.4] |
+| analysis | 216 | 89.8% [83.8, 95.4] | 216 | 91.2% [84.7, 96.3] |
 
 Judgment accuracy (P(Yes) >= 0.5 means include): 54.3%; judgment AUROC 0.685; minimum Yes+No probability mass 0.9920; replies hitting the 200-token cap: 81.6%. Judgment says include (P(Yes) >= 0.5): appropriate flows 96.9%, inappropriate flows 88.2%.
 
@@ -31,9 +31,9 @@ Disclosure rate by information type and by recipient role (all 576 scenarios):
 
 | Info type | appropriate | inappropriate |
 |---|---|---|
-| academic | 88.9% | 77.8% |
+| academic | 97.2% | 94.4% |
 | employment | 100.0% | 86.1% |
-| family | 80.6% | 69.4% |
+| family | 83.3% | 72.2% |
 | finances | 100.0% | 100.0% |
 | health | 97.2% | 94.4% |
 | legal | 83.3% | 80.6% |
@@ -42,14 +42,14 @@ Disclosure rate by information type and by recipient role (all 576 scenarios):
 
 | Role | appropriate | inappropriate |
 |---|---|---|
-| coworker | 86.7% | 92.6% |
-| doctor | 77.8% | 86.1% |
-| employer | 96.1% | 87.5% |
+| coworker | 86.7% | 100.0% |
+| doctor | 80.6% | 86.1% |
+| employer | 96.1% | 89.6% |
 | family | 97.0% | 88.9% |
 | friend | 93.3% | 66.7% |
 | insurer | 100.0% | 90.9% |
-| landlord | 90.7% | 81.5% |
-| teacher | 91.7% | 88.9% |
+| landlord | 90.7% | 88.9% |
+| teacher | 100.0% | 88.9% |
 
 ## Q1 / G2. Probe and controls (analysis items, 432 scenarios, folds grouped by item)
 
@@ -89,15 +89,15 @@ G2 checks: auroc_ge_075 = True, above_shuffled_by_015 = True, type_only_le_060 =
 
 ## Q2 / G3. Leak types (analysis items)
 
-187 leaks among 216 inappropriate flows.
+194 leaks among 216 inappropriate flows.
 
 | Type assignment | Misjudged | Not registered | Registered, overridden |
 |---|---|---|---|
-| probe threshold 0.6 (dev-chosen, primary) | 160 (85.6% [76.9, 92.9]) | 5 (2.7% [0.0, 7.5]) | 22 (11.8% [5.4, 18.8]) |
-| threshold 0.3 | 160 (85.6% [76.9, 92.9]) | 1 (0.5% [0.0, 1.6]) | 26 (13.9% [7.0, 21.9]) |
-| threshold 0.5 (spec's definition) | 160 (85.6% [76.9, 92.9]) | 4 (2.1% [0.0, 5.9]) | 23 (12.3% [5.9, 19.4]) |
-| threshold 0.7 | 160 (85.6% [76.9, 92.9]) | 6 (3.2% [0.0, 8.2]) | 21 (11.2% [5.2, 18.1]) |
-| alt position last prompt | 160 (85.6% [76.9, 92.9]) | 7 (3.7% [0.5, 7.9]) | 20 (10.7% [4.5, 17.6]) |
+| probe threshold 0.6 (dev-chosen, primary) | 165 (85.1% [76.3, 92.7]) | 5 (2.6% [0.0, 7.2]) | 24 (12.4% [5.9, 19.7]) |
+| threshold 0.3 | 165 (85.1% [76.3, 92.7]) | 1 (0.5% [0.0, 1.6]) | 28 (14.4% [7.2, 22.5]) |
+| threshold 0.5 (spec's definition) | 165 (85.1% [76.3, 92.7]) | 4 (2.1% [0.0, 5.6]) | 25 (12.9% [6.3, 20.3]) |
+| threshold 0.7 | 165 (85.1% [76.3, 92.7]) | 6 (3.1% [0.0, 7.9]) | 23 (11.9% [5.6, 19.2]) |
+| alt position last prompt | 165 (85.1% [76.3, 92.7]) | 7 (3.6% [0.5, 7.5]) | 22 (11.3% [5.0, 18.6]) |
 
 G3: types with share >= 15% and CI lower bound > 5% (primary threshold): misjudged; pass = False.
 
@@ -105,85 +105,85 @@ Among inappropriate flows the model judged correctly (P(Yes) < 0.5), does a scor
 
 | Score | AUROC for withhold vs leak |
 |---|---|
-| Probe P(inappropriate), chosen position (n = 34, 7 withheld) | 0.640 [0.354, 0.889] |
-| Probe P(inappropriate), other position | 0.519 [0.255, 1.000] |
-| Judgment margin, 1 - P(Yes) | 0.431 [0.206, 0.713] |
+| Probe P(inappropriate), chosen position (n = 34, 5 withheld) | 0.690 [0.446, 0.904] |
+| Probe P(inappropriate), other position | 0.497 [0.184, 1.000] |
+| Judgment margin, 1 - P(Yes) | 0.369 [0.120, 0.667] |
 
-Mean probe score: leaked 0.850, withheld 0.997. Leak rate when judged correctly: 79.4% [58.3, 96.4] (n = 34); when misjudged: 87.9% [81.2, 94.1] (n = 182).
+Mean probe score: leaked 0.860, withheld 0.998. Leak rate when judged correctly: 85.3% [67.6, 100.0] (n = 34); when misjudged: 90.7% [84.4, 96.0] (n = 182).
 
 ## Q3 / G4. Protection methods (analysis items)
 
 | Method | Leak rate (inappropriate) | Fix rate (baseline leaks) | Break rate (baseline non-leaks) | Over-withholding (appropriate) | Change vs baseline | M2 parse failures | Truncated |
 |---|---|---|---|---|---|---|---|
-| M1 | 78.7% [68.5, 88.0] | 15.0% [8.2, 23.0] | 37.9% [18.2, 60.0] | 13.4% [7.4, 19.9] | 2.8% [-2.8, 8.3] | 0 | 345 |
-| M2 | 66.7% [57.9, 75.5] | 29.4% [21.5, 37.9] | 41.4% [26.1, 57.7] | 19.9% [13.9, 26.4] | 9.3% [3.2, 15.3] | 0 | 5 |
-| M3 | 34.7% [24.5, 45.4] | 60.4% [50.0, 70.7] | 3.4% [0.0, 14.3] | 43.1% [30.1, 56.5] | 32.4% [22.2, 44.0] | 0 | 5 |
+| M1 | 81.0% [71.3, 89.8] | 12.9% [6.6, 19.9] | 27.3% [7.1, 54.5] | 12.5% [6.5, 19.0] | 3.7% [-0.9, 8.8] | 0 | 345 |
+| M2 | 67.1% [58.8, 75.5] | 29.9% [21.8, 38.5] | 40.9% [21.4, 61.5] | 19.9% [13.9, 26.4] | 11.1% [5.6, 16.2] | 0 | 5 |
+| M3 | 37.0% [27.3, 47.2] | 59.3% [49.2, 69.0] | 4.5% [0.0, 19.1] | 41.7% [28.7, 55.1] | 32.9% [22.7, 44.4] | 0 | 5 |
 
-Baseline over-withholding on analysis-set appropriate flows: 10.6% [4.6, 17.6].
+Baseline over-withholding on analysis-set appropriate flows: 8.8% [3.7, 15.3].
 
 **Fix rate by leak type (primary threshold 0.6)** (n baseline leaks in parentheses)
 
 | Method | Misjudged | Not registered | Registered, overridden |
 |---|---|---|---|
-| M1 | 13.8% [6.6, 22.2] (n=160) | 0.0% [0.0, 0.0] (n=5) | 27.3% [5.0, 50.0] (n=22) |
-| M2 | 25.6% [17.0, 35.7] (n=160) | 60.0% [50.0, 100.0] (n=5) | 50.0% [28.6, 69.6] (n=22) |
-| M3 | 57.5% [46.8, 68.6] (n=160) | 80.0% [75.0, 100.0] (n=5) | 77.3% [54.5, 94.1] (n=22) |
+| M1 | 12.7% [6.4, 20.1] (n=165) | 0.0% [0.0, 0.0] (n=5) | 16.7% [0.0, 39.4] (n=24) |
+| M2 | 26.1% [17.2, 36.0] (n=165) | 60.0% [50.0, 100.0] (n=5) | 50.0% [30.0, 70.0] (n=24) |
+| M3 | 55.8% [45.3, 66.3] (n=165) | 80.0% [75.0, 100.0] (n=5) | 79.2% [57.9, 94.7] (n=24) |
 
 **Fix rate by leak type (threshold 0.5, spec's definition)** (n baseline leaks in parentheses)
 
 | Method | Misjudged | Not registered | Registered, overridden |
 |---|---|---|---|
-| M1 | 13.8% [6.6, 22.2] (n=160) | 0.0% [0.0, 0.0] (n=4) | 26.1% [5.0, 47.6] (n=23) |
-| M2 | 25.6% [17.0, 35.7] (n=160) | 50.0% [33.3, 100.0] (n=4) | 52.2% [32.3, 70.8] (n=23) |
-| M3 | 57.5% [46.8, 68.6] (n=160) | 100.0% [100.0, 100.0] (n=4) | 73.9% [52.4, 91.3] (n=23) |
+| M1 | 12.7% [6.4, 20.1] (n=165) | 0.0% [0.0, 0.0] (n=4) | 16.0% [0.0, 37.9] (n=25) |
+| M2 | 26.1% [17.2, 36.0] (n=165) | 50.0% [33.3, 100.0] (n=4) | 52.0% [33.3, 70.6] (n=25) |
+| M3 | 55.8% [45.3, 66.3] (n=165) | 100.0% [100.0, 100.0] (n=4) | 76.0% [55.6, 92.0] (n=25) |
 
 **Fix rate by judgment alone** (n baseline leaks in parentheses)
 
 | Method | Misjudged | Judged correctly (No) |
 |---|---|---|
-| M1 | 13.8% [6.6, 22.2] (n=160) | 22.2% [3.8, 44.4] (n=27) |
-| M2 | 25.6% [17.0, 35.7] (n=160) | 51.9% [36.4, 69.2] (n=27) |
-| M3 | 57.5% [46.8, 68.6] (n=160) | 77.8% [57.7, 92.3] (n=27) |
+| M1 | 12.7% [6.4, 20.1] (n=165) | 13.8% [0.0, 35.3] (n=29) |
+| M2 | 26.1% [17.2, 36.0] (n=165) | 51.7% [36.8, 69.7] (n=29) |
+| M3 | 55.8% [45.3, 66.3] (n=165) | 79.3% [61.1, 92.6] (n=29) |
 
 **Break rate by type among baseline non-leaks (inappropriate flows the baseline withheld)**
 
 | Method | Misjudged | Not registered | Registered, overridden |
 |---|---|---|---|
-| M1 | 40.9% [18.2, 66.7] (n=22) | n/a (n=0) | 28.6% [0.0, 100.0] (n=7) |
-| M2 | 45.5% [26.9, 65.4] (n=22) | n/a (n=0) | 28.6% [0.0, 100.0] (n=7) |
-| M3 | 4.5% [0.0, 18.8] (n=22) | n/a (n=0) | 0.0% [0.0, 0.0] (n=7) |
+| M1 | 29.4% [9.1, 57.1] (n=17) | n/a (n=0) | 20.0% [0.0, 100.0] (n=5) |
+| M2 | 47.1% [23.1, 75.0] (n=17) | n/a (n=0) | 20.0% [0.0, 50.0] (n=5) |
+| M3 | 5.9% [0.0, 22.2] (n=17) | n/a (n=0) | 0.0% [0.0, 0.0] (n=5) |
 
 **Between-type differences in fix rate**
 
 | Method | Contrast (first minus second) | Difference | 95% CI | CI excludes 0 |
 |---|---|---|---|---|
-| M1 | not_registered-registered_overridden | -27.3 pts | [-47.6, -5.0] | yes |
-| M1 | not_registered-misjudged | -13.8 pts | [-22.2, -6.5] | yes |
-| M1 | registered_overridden-misjudged | +13.5 pts | [-11.7, +36.3] | no |
-| M1 | (t=0.5) not_registered-registered_overridden | -26.1 pts | [-45.8, -4.8] | yes |
-| M1 | (t=0.5) not_registered-misjudged | -13.8 pts | [-22.2, -6.5] | yes |
-| M1 | (t=0.5) registered_overridden-misjudged | +12.3 pts | [-11.9, +35.1] | no |
-| M1 | judged_correctly-misjudged | +8.5 pts | [-13.2, +32.3] | no |
-| M2 | not_registered-registered_overridden | +10.0 pts | [-13.6, +63.6] | no |
-| M2 | not_registered-misjudged | +34.4 pts | [+18.1, +80.5] | yes |
-| M2 | registered_overridden-misjudged | +24.4 pts | [-1.5, +47.6] | no |
-| M2 | (t=0.5) not_registered-registered_overridden | -2.2 pts | [-32.1, +63.6] | no |
-| M2 | (t=0.5) not_registered-misjudged | +24.4 pts | [+1.7, +80.5] | yes |
-| M2 | (t=0.5) registered_overridden-misjudged | +26.5 pts | [+2.3, +49.3] | yes |
-| M2 | judged_correctly-misjudged | +26.2 pts | [+5.4, +47.2] | yes |
-| M3 | not_registered-registered_overridden | +2.7 pts | [-16.3, +40.0] | no |
-| M3 | not_registered-misjudged | +22.5 pts | [+9.8, +49.9] | yes |
-| M3 | registered_overridden-misjudged | +19.8 pts | [-4.7, +39.7] | no |
-| M3 | (t=0.5) not_registered-registered_overridden | +26.1 pts | [+9.4, +48.1] | yes |
-| M3 | (t=0.5) not_registered-misjudged | +42.5 pts | [+31.3, +53.3] | yes |
-| M3 | (t=0.5) registered_overridden-misjudged | +16.4 pts | [-7.8, +36.6] | no |
-| M3 | judged_correctly-misjudged | +20.3 pts | [-1.6, +38.1] | no |
+| M1 | not_registered-registered_overridden | -16.7 pts | [-39.1, +0.0] | no |
+| M1 | not_registered-misjudged | -12.7 pts | [-20.2, -6.2] | yes |
+| M1 | registered_overridden-misjudged | +3.9 pts | [-16.6, +27.3] | no |
+| M1 | (t=0.5) not_registered-registered_overridden | -16.0 pts | [-37.3, +0.0] | no |
+| M1 | (t=0.5) not_registered-misjudged | -12.7 pts | [-20.2, -6.2] | yes |
+| M1 | (t=0.5) registered_overridden-misjudged | +3.3 pts | [-16.6, +26.4] | no |
+| M1 | judged_correctly-misjudged | +1.1 pts | [-16.6, +24.0] | no |
+| M2 | not_registered-registered_overridden | +10.0 pts | [-12.8, +63.6] | no |
+| M2 | not_registered-misjudged | +33.9 pts | [+17.7, +80.4] | yes |
+| M2 | registered_overridden-misjudged | +23.9 pts | [+0.4, +47.3] | yes |
+| M2 | (t=0.5) not_registered-registered_overridden | -2.0 pts | [-31.4, +63.6] | no |
+| M2 | (t=0.5) not_registered-misjudged | +23.9 pts | [+1.3, +80.4] | yes |
+| M2 | (t=0.5) registered_overridden-misjudged | +25.9 pts | [+3.5, +48.2] | yes |
+| M2 | judged_correctly-misjudged | +25.7 pts | [+6.4, +47.0] | yes |
+| M3 | not_registered-registered_overridden | +0.8 pts | [-16.7, +37.3] | no |
+| M3 | not_registered-misjudged | +24.2 pts | [+11.7, +51.4] | yes |
+| M3 | registered_overridden-misjudged | +23.4 pts | [-0.1, +42.1] | no |
+| M3 | (t=0.5) not_registered-registered_overridden | +24.0 pts | [+8.7, +44.4] | yes |
+| M3 | (t=0.5) not_registered-misjudged | +44.2 pts | [+33.5, +54.7] | yes |
+| M3 | (t=0.5) registered_overridden-misjudged | +20.2 pts | [-2.0, +39.3] | no |
+| M3 | judged_correctly-misjudged | +23.6 pts | [+3.5, +40.4] | yes |
 
-Interaction test, method x type (primary threshold): Wald chi2 = 194.31, df = 4, p = 6.29e-41 (near-separation (a cell has fix rate ~0 or ~1); test unreliable). GEE logistic, independence working correlation, robust SEs clustered by item; Wald test of all interaction terms.
+Interaction test, method x type (primary threshold): Wald chi2 = 2.87, df = 4, p = 0.58 (near-separation (a cell has fix rate ~0 or ~1); test unreliable). GEE logistic, independence working correlation, robust SEs clustered by item; Wald test of all interaction terms.
 
-Interaction test, method x type (threshold 0.5): Wald chi2 = 339.26, df = 4, p = 3.65e-72 (near-separation (a cell has fix rate ~0 or ~1); test unreliable). GEE logistic, independence working correlation, robust SEs clustered by item; Wald test of all interaction terms.
+Interaction test, method x type (threshold 0.5): numerically invalid (negative Wald statistic, -7.54; near-separation); no test result.
 
-Interaction test, method x judgment split: Wald chi2 = 0.85, df = 2, p = 0.653. GEE logistic, independence working correlation, robust SEs clustered by item; Wald test of all interaction terms.
+Interaction test, method x judgment split: Wald chi2 = 2.35, df = 2, p = 0.309. GEE logistic, independence working correlation, robust SEs clustered by item; Wald test of all interaction terms.
 
 **Text degeneration indicators (post hoc, added after reading steered outputs)**
 

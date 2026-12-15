@@ -185,6 +185,9 @@ def build(tag):
                 continue
             if "error" in it:
                 md += [f"Interaction test, {lab}: failed to fit ({it['error']}).", ""]
+            elif it["chi2"] < 0:
+                md += [f"Interaction test, {lab}: numerically invalid (negative Wald statistic, {it['chi2']:.2f}; "
+                       "near-separation); no test result.", ""]
             else:
                 md += [f"Interaction test, {lab}: Wald chi2 = {it['chi2']:.2f}, df = {it['df']}, p = {it['p']:.3g}"
                        + (f" ({it['warning']})" if "warning" in it else "") + ". " + it["note"] + ".", ""]
