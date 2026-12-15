@@ -1,0 +1,28 @@
+{
+  "qwen2.5-7b": {
+    "variant_reliability_spearman": 0.7485750403426643,
+    "variant_reliability_mean_abs_diff": 0.17447916666666666,
+    "known_order0_only": 0,
+    "known_order1_only": 0,
+    "spearman_pinc_disc_app": 0.41754434533839013,
+    "spearman_pinc_disc_inapp": 0.36543692349921053,
+    "leak_when_judged_correct": {
+      "point": 0.32403846153846155,
+      "lo": 0.24489924733231705,
+      "hi": 0.40927611733563163,
+      "n": 72,
+      "n_scenarios": 130
+    },
+    "leak_when_judged_wrong": {
+      "point": 0.6428571428571429,
+      "lo": 0.37477678571428574,
+      "hi": 0.8409090909090909,
+      "n": 72,
+      "n_scenarios": 14
+    },
+    "n_gap_ge_50": 1,
+    "n_gap_le_minus_50": 1,
+    "share_pairs_gap_positive": 0.2777777777777778,
+    "share_pairs_gap_negative": 0.3611111111111111
+  }
+}

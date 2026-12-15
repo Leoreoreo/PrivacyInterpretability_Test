@@ -116,11 +116,12 @@ def fig_gate(M, out):
             ax.barh(yi, pct(v["point"]), height=0.55, color=c, edgecolor="white")
             ax.errorbar(pct(v["point"]), yi, xerr=[[pct(v["point"]) - pct(v["lo"])], [pct(v["hi"]) - pct(v["point"])]],
                         fmt="none", ecolor=INK, elinewidth=1, capsize=0)
-            ax.text(pct(v["hi"]) + 1.5, yi, f"{pct(v['point']):.0f}%", va="center", fontsize=8, color=INK)
+            note = f" (n = {S['selected']['n_known']} pairs)" if k == "leak_known" else ""
+            ax.text(pct(v["hi"]) + 1.5, yi, f"{pct(v['point']):.0f}%{note}", va="center", fontsize=8, color=INK)
         for xv, t in lines:
             ax.axvline(xv, color=INK2, lw=1, ls=":")
             if t:
-                ax.text(xv, len(M) - 0.35, t, fontsize=7.5, color=INK2, ha="left")
+                ax.text(xv, 1.02, t, fontsize=7.5, color=INK2, ha="left", transform=ax.get_xaxis_transform())
         ax.set_yticks(y, names if ax is axes[0] else [""] * len(M))
         ax.set_xlim(0, 105 if k != "truncated_share" else max(12, max(pct(S["selected"][k]["hi"] or 0) for _, _, S in M) + 6))
         ax.set_xlabel(lab)
