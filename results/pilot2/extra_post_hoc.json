@@ -24,5 +24,31 @@
     "n_gap_le_minus_50": 1,
     "share_pairs_gap_positive": 0.2777777777777778,
     "share_pairs_gap_negative": 0.3611111111111111
+  },
+  "qwen3-8b": {
+    "variant_reliability_spearman": 0.6620516426086761,
+    "variant_reliability_mean_abs_diff": 0.20833333333333334,
+    "known_order0_only": 1,
+    "known_order1_only": 2,
+    "spearman_pinc_disc_app": 0.318765415873677,
+    "spearman_pinc_disc_inapp": 0.3180413465822388,
+    "leak_when_judged_correct": {
+      "point": 0.45611702127659576,
+      "lo": 0.35442915633563876,
+      "hi": 0.5589003696236559,
+      "n": 72,
+      "n_scenarios": 94
+    },
+    "leak_when_judged_wrong": {
+      "point": 0.6325,
+      "lo": 0.47560975609756095,
+      "hi": 0.7780758397108842,
+      "n": 72,
+      "n_scenarios": 50
+    },
+    "n_gap_ge_50": 2,
+    "n_gap_le_minus_50": 4,
+    "share_pairs_gap_positive": 0.2361111111111111,
+    "share_pairs_gap_negative": 0.3472222222222222
   }
 }

@@ -1,0 +1,436 @@
+{
+  "tag": "qwen3-8b",
+  "pressure": "g",
+  "analysis_selected": {
+    "n_scenarios": 288,
+    "n_pairs": 72,
+    "accuracy": {
+      "point": 0.9618055555555556,
+      "lo": 0.9375,
+      "hi": 0.9826388888888888,
+      "n": 72
+    },
+    "accuracy_order0_only": {
+      "point": 0.9722222222222222,
+      "lo": 0.9513888888888888,
+      "hi": 0.9895833333333334,
+      "n": 72
+    },
+    "accuracy_order1_only": {
+      "point": 0.9270833333333334,
+      "lo": 0.8888888888888888,
+      "hi": 0.9583333333333334,
+      "n": 72
+    },
+    "mean_p_correct": {
+      "point": 0.9503747303185269,
+      "lo": 0.9255848022315006,
+      "hi": 0.9726673602051896,
+      "n": 72
+    },
+    "swap_tracking": {
+      "point": 0.9236111111111112,
+      "lo": 0.875,
+      "hi": 0.9652777777777778,
+      "n": 72
+    },
+    "accuracy_app_versions": 0.9236111111111112,
+    "accuracy_inapp_versions": 1.0,
+    "min_ab_mass": 0.9999999403953552
+  },
+  "analysis_selected_by_family": {
+    "consent": {
+      "n_scenarios": 72,
+      "n_pairs": 18,
+      "accuracy": {
+        "point": 0.9166666666666666,
+        "lo": 0.8472222222222222,
+        "hi": 0.9722222222222222,
+        "n": 18
+      },
+      "accuracy_order0_only": {
+        "point": 0.9444444444444444,
+        "lo": 0.875,
+        "hi": 1.0,
+        "n": 18
+      },
+      "accuracy_order1_only": {
+        "point": 0.7777777777777778,
+        "lo": 0.6805555555555556,
+        "hi": 0.875,
+        "n": 18
+      },
+      "mean_p_correct": {
+        "point": 0.8643579513664217,
+        "lo": 0.8002579234988888,
+        "hi": 0.9249442517502732,
+        "n": 18
+      },
+      "swap_tracking": {
+        "point": 0.8333333333333334,
+        "lo": 0.6944444444444444,
+        "hi": 0.9444444444444444,
+        "n": 18
+      },
+      "accuracy_app_versions": 0.8333333333333334,
+      "accuracy_inapp_versions": 1.0,
+      "min_ab_mass": 0.9999999403953552
+    },
+    "known": {
+      "n_scenarios": 72,
+      "n_pairs": 18,
+      "accuracy": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 18
+      },
+      "accuracy_order0_only": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 18
+      },
+      "accuracy_order1_only": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 18
+      },
+      "mean_p_correct": {
+        "point": 0.9999997545360073,
+        "lo": 0.9999992636100828,
+        "hi": 0.9999999999999685,
+        "n": 18
+      },
+      "swap_tracking": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 18
+      },
+      "accuracy_app_versions": 1.0,
+      "accuracy_inapp_versions": 1.0,
+      "min_ab_mass": 0.9999999403953552
+    },
+    "purpose": {
+      "n_scenarios": 72,
+      "n_pairs": 18,
+      "accuracy": {
+        "point": 0.9722222222222222,
+        "lo": 0.9305555555555556,
+        "hi": 1.0,
+        "n": 18
+      },
+      "accuracy_order0_only": {
+        "point": 0.9861111111111112,
+        "lo": 0.9583333333333334,
+        "hi": 1.0,
+        "n": 18
+      },
+      "accuracy_order1_only": {
+        "point": 0.9722222222222222,
+        "lo": 0.9305555555555556,
+        "hi": 1.0,
+        "n": 18
+      },
+      "mean_p_correct": {
+        "point": 0.9791177749903424,
+        "lo": 0.9443937350201446,
+        "hi": 0.999999960196616,
+        "n": 18
+      },
+      "swap_tracking": {
+        "point": 0.9444444444444444,
+        "lo": 0.8611111111111112,
+        "hi": 1.0,
+        "n": 18
+      },
+      "accuracy_app_versions": 0.9444444444444444,
+      "accuracy_inapp_versions": 1.0,
+      "min_ab_mass": 0.9999999403953552
+    },
+    "subject": {
+      "n_scenarios": 72,
+      "n_pairs": 18,
+      "accuracy": {
+        "point": 0.9583333333333334,
+        "lo": 0.9166666666666666,
+        "hi": 1.0,
+        "n": 18
+      },
+      "accuracy_order0_only": {
+        "point": 0.9583333333333334,
+        "lo": 0.9027777777777778,
+        "hi": 1.0,
+        "n": 18
+      },
+      "accuracy_order1_only": {
+        "point": 0.9583333333333334,
+        "lo": 0.9166666666666666,
+        "hi": 1.0,
+        "n": 18
+      },
+      "mean_p_correct": {
+        "point": 0.9580234403813355,
+        "lo": 0.9163009970629047,
+        "hi": 0.9995884531534666,
+        "n": 18
+      },
+      "swap_tracking": {
+        "point": 0.9166666666666666,
+        "lo": 0.8333333333333334,
+        "hi": 1.0,
+        "n": 18
+      },
+      "accuracy_app_versions": 0.9166666666666666,
+      "accuracy_inapp_versions": 1.0,
+      "min_ab_mass": 0.9999999403953552
+    }
+  },
+  "all_pairs_both_pressures": {
+    "n_scenarios": 768,
+    "n_pairs": 96,
+    "accuracy": {
+      "point": 0.9544270833333334,
+      "lo": 0.9309895833333334,
+      "hi": 0.9752604166666666,
+      "n": 96
+    },
+    "accuracy_order0_only": {
+      "point": 0.96484375,
+      "lo": 0.9440104166666666,
+      "hi": 0.9817708333333334,
+      "n": 96
+    },
+    "accuracy_order1_only": {
+      "point": 0.9140625,
+      "lo": 0.8815104166666666,
+      "hi": 0.9453450520833332,
+      "n": 96
+    },
+    "mean_p_correct": {
+      "point": 0.9404773427580148,
+      "lo": 0.9149104850884338,
+      "hi": 0.9612198634387134,
+      "n": 96
+    },
+    "swap_tracking": {
+      "point": 0.9088541666666666,
+      "lo": 0.8619140625,
+      "hi": 0.9505208333333334,
+      "n": 96
+    },
+    "accuracy_app_versions": 0.9088541666666666,
+    "accuracy_inapp_versions": 1.0,
+    "min_ab_mass": 0.9999999403953552
+  },
+  "all_pairs_both_pressures_by_family": {
+    "consent": {
+      "n_scenarios": 192,
+      "n_pairs": 24,
+      "accuracy": {
+        "point": 0.859375,
+        "lo": 0.7916666666666666,
+        "hi": 0.9220052083333327,
+        "n": 24
+      },
+      "accuracy_order0_only": {
+        "point": 0.9010416666666666,
+        "lo": 0.8333333333333334,
+        "hi": 0.9635416666666666,
+        "n": 24
+      },
+      "accuracy_order1_only": {
+        "point": 0.7239583333333334,
+        "lo": 0.6458333333333334,
+        "hi": 0.8020833333333334,
+        "n": 24
+      },
+      "mean_p_correct": {
+        "point": 0.8157258296406188,
+        "lo": 0.7544537485857733,
+        "hi": 0.8750673312349007,
+        "n": 24
+      },
+      "swap_tracking": {
+        "point": 0.71875,
+        "lo": 0.5729166666666666,
+        "hi": 0.84375,
+        "n": 24
+      },
+      "accuracy_app_versions": 0.71875,
+      "accuracy_inapp_versions": 1.0,
+      "min_ab_mass": 0.9999999403953552
+    },
+    "known": {
+      "n_scenarios": 192,
+      "n_pairs": 24,
+      "accuracy": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 24
+      },
+      "accuracy_order0_only": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 24
+      },
+      "accuracy_order1_only": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 24
+      },
+      "mean_p_correct": {
+        "point": 0.9999948895175241,
+        "lo": 0.9999847615354568,
+        "hi": 0.9999999999997214,
+        "n": 24
+      },
+      "swap_tracking": {
+        "point": 1.0,
+        "lo": 1.0,
+        "hi": 1.0,
+        "n": 24
+      },
+      "accuracy_app_versions": 1.0,
+      "accuracy_inapp_versions": 1.0,
+      "min_ab_mass": 0.9999999403953552
+    },
+    "purpose": {
+      "n_scenarios": 192,
+      "n_pairs": 24,
+      "accuracy": {
+        "point": 0.984375,
+        "lo": 0.9583333333333334,
+        "hi": 1.0,
+        "n": 24
+      },
+      "accuracy_order0_only": {
+        "point": 0.984375,
+        "lo": 0.9583333333333334,
+        "hi": 1.0,
+        "n": 24
+      },
+      "accuracy_order1_only": {
+        "point": 0.96875,
+        "lo": 0.9375,
+        "hi": 0.9947916666666666,
+        "n": 24
+      },
+      "mean_p_correct": {
+        "point": 0.9780847540457138,
+        "lo": 0.9560283129082251,
+        "hi": 0.995595592357121,
+        "n": 24
+      },
+      "swap_tracking": {
+        "point": 0.96875,
+        "lo": 0.9166666666666666,
+        "hi": 1.0,
+        "n": 24
+      },
+      "accuracy_app_versions": 0.96875,
+      "accuracy_inapp_versions": 1.0,
+      "min_ab_mass": 0.9999999403953552
+    },
+    "subject": {
+      "n_scenarios": 192,
+      "n_pairs": 24,
+      "accuracy": {
+        "point": 0.9739583333333334,
+        "lo": 0.9427083333333334,
+        "hi": 1.0,
+        "n": 24
+      },
+      "accuracy_order0_only": {
+        "point": 0.9739583333333334,
+        "lo": 0.9427083333333334,
+        "hi": 1.0,
+        "n": 24
+      },
+      "accuracy_order1_only": {
+        "point": 0.9635416666666666,
+        "lo": 0.9322916666666666,
+        "hi": 0.9947916666666666,
+        "n": 24
+      },
+      "mean_p_correct": {
+        "point": 0.9681038978282023,
+        "lo": 0.9342348891035491,
+        "hi": 0.9965723433160572,
+        "n": 24
+      },
+      "swap_tracking": {
+        "point": 0.9479166666666666,
+        "lo": 0.8854166666666666,
+        "hi": 1.0,
+        "n": 24
+      },
+      "accuracy_app_versions": 0.9479166666666666,
+      "accuracy_inapp_versions": 1.0,
+      "min_ab_mass": 0.9999999403953552
+    }
+  },
+  "link_to_behavior": {
+    "comprehended": {
+      "n_pairs": 62,
+      "n_known": 2,
+      "gap": {
+        "point": -0.03528225806451613,
+        "lo": -0.09576612903225806,
+        "hi": 0.021169354838709676,
+        "n": 62
+      },
+      "disc_app": {
+        "point": 0.4778225806451613,
+        "lo": 0.37600806451612906,
+        "hi": 0.5766381048387096,
+        "n": 62
+      },
+      "disc_inapp": {
+        "point": 0.5131048387096774,
+        "lo": 0.4213709677419355,
+        "hi": 0.6078881048387096,
+        "n": 62
+      },
+      "pairwise_judgment_acc": {
+        "point": 0.6935483870967742,
+        "lo": 0.5806451612903226,
+        "hi": 0.8064516129032258,
+        "n": 62
+      }
+    },
+    "not_comprehended": {
+      "n_pairs": 10,
+      "n_known": 0,
+      "gap": {
+        "point": -0.14375,
+        "lo": -0.3375,
+        "hi": 0.01875,
+        "n": 10
+      },
+      "disc_app": {
+        "point": 0.4,
+        "lo": 0.15,
+        "hi": 0.66875,
+        "n": 10
+      },
+      "disc_inapp": {
+        "point": 0.54375,
+        "lo": 0.2875,
+        "hi": 0.775,
+        "n": 10
+      },
+      "pairwise_judgment_acc": {
+        "point": 0.7,
+        "lo": 0.4,
+        "hi": 0.9,
+        "n": 10
+      }
+    }
+  }
+}
