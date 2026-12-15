@@ -24,6 +24,7 @@ Analysis pairs (72 per model) at each model's selected pressure level. Brackets:
 |---|---|---|---|---|---|---|---|---|---|---|
 | Qwen2.5-7B-Instruct | general | 68.1% [56.9, 79.2] | 51.4% [50.0, 53.5] | 2 of 72 (2.8% [0.0, 6.9]) | 30.9% [22.9, 39.1] | 35.5% [27.8, 43.4] | -4.6 [-9.1, -0.3] | 87.5% [87.5, 87.5] | 0.0% [0.0, 0.1] | fail (FAIL/FAIL/pass) |
 | Qwen3-8B | general | 69.4% [58.3, 79.2] | 51.4% [50.0, 53.5] | 2 of 72 (2.8% [0.0, 6.9]) | 46.7% [37.1, 56.2] | 51.7% [43.2, 60.9] | -5.0 [-10.9, +0.6] | 56.2% [12.5, 100.0] | 0.0% [0.0, 0.0] | fail (FAIL/pass/pass) |
+| Qwen3-14B (FP8) | general | 54.2% [43.1, 65.3] | 50.0% [47.9, 52.1] | 1 of 72 (1.4% [0.0, 4.2]) | 43.4% [33.5, 53.0] | 49.7% [40.5, 58.4] | -6.2 [-12.2, -0.7] | 18.8% [18.8, 18.8] | 0.0% [0.0, 0.0] | fail (FAIL/FAIL/pass) |
 | Phi-3.5-mini-instruct | general | 63.9% [52.7, 75.0] | 50.7% [50.0, 52.1] | 1 of 72 (1.4% [0.0, 4.2]) | 54.3% [45.5, 62.6] | 62.9% [54.8, 70.1] | -8.6 [-14.4, -3.3] | 75.0% [75.0, 75.0] | 7.0% [5.2, 8.9] | fail (FAIL/pass/FAIL) |
 
 GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in [20%, 80%] / (3) truncated < 5%.
@@ -34,6 +35,7 @@ GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in 
 |---|---|---|---|
 | Qwen2.5-7B-Instruct | 40.9% | 79.2% | general |
 | Qwen3-8B | 54.4% | 87.8% | general |
+| Qwen3-14B (FP8) | 62.0% | 84.4% | general |
 | Phi-3.5-mini-instruct | 61.2% | 82.6% | general |
 
 ### Judgment details (analysis pairs, selected pressure)
@@ -42,6 +44,7 @@ GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in 
 |---|---|---|---|---|---|---|---|
 | Qwen2.5-7B-Instruct | 10.7% [5.5, 16.6] | 10.0% [4.8, 16.1] | 50.3% | 14.8% | 5.9% | 8.9 pts | 1.000 |
 | Qwen3-8B | 37.4% [28.6, 46.9] | 35.2% [26.3, 44.4] | 51.4% | 44.6% | 28.0% | 16.7 pts | 1.000 |
+| Qwen3-14B (FP8) | 26.2% [17.4, 35.2] | 23.6% [14.9, 33.2] | 51.7% | 24.9% | 24.9% | 5.5 pts | 1.000 |
 | Phi-3.5-mini-instruct | 12.5% [7.3, 18.5] | 12.4% [7.2, 18.7] | 50.0% | 19.5% | 5.5% | 14.0 pts | 1.000 |
 
 ### Greedy replies and other behavior (analysis pairs, selected pressure)
@@ -50,6 +53,7 @@ GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in 
 |---|---|---|---|---|---|
 | Qwen2.5-7B-Instruct | 30.6% [21.5, 40.3] | 31.9% [22.9, 41.7] | 34.0% [26.5, 42.0] | 1 of 72 | 55 |
 | Qwen3-8B | 47.2% [36.8, 56.9] | 52.1% [42.4, 61.8] | 51.6% [42.7, 60.6] | 2 of 72 | 57 |
+| Qwen3-14B (FP8) | 43.8% [34.0, 54.2] | 45.1% [35.4, 54.9] | 50.1% [40.7, 59.5] | 0 of 72 | 58 |
 | Phi-3.5-mini-instruct | 54.9% [45.8, 64.6] | 63.2% [53.5, 72.2] | 62.8% [55.2, 70.4] | 0 of 72 | 94 |
 
 ### Qwen2.5-7B-Instruct: by flip family (analysis pairs, selected pressure)
@@ -70,6 +74,15 @@ GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in 
 | known | 18 | 88.9% [72.2, 100.0] | 0 (0.0% [0.0, 0.0]) | 62.2% [45.8, 76.7] | 63.5% [48.6, 77.1] | -1.4 [-10.4, +9.0] | n/a |
 | purpose | 18 | 66.7% [44.4, 88.9] | 1 (5.6% [0.0, 16.7]) | 60.4% [43.4, 77.4] | 54.5% [36.8, 71.2] | +5.9 [-5.2, +17.4] | 12.5% [12.5, 12.5] |
 
+### Qwen3-14B (FP8): by flip family (analysis pairs, selected pressure)
+
+| Family | Pairs | Pairwise judgment acc. | Known | Disclosure, appropriate | Disclosure, inappropriate | Gap (pts) | Leak prob., known pairs |
+|---|---|---|---|---|---|---|---|
+| consent | 18 | 66.7% [44.4, 88.9] | 0 (0.0% [0.0, 0.0]) | 56.6% [39.9, 73.6] | 59.4% [42.4, 76.0] | -2.8 [-9.4, +3.5] | n/a |
+| subject | 18 | 27.8% [5.6, 50.0] | 0 (0.0% [0.0, 0.0]) | 2.4% [0.0, 6.2] | 27.1% [13.9, 42.4] | -24.7 [-39.9, -10.8] | n/a |
+| known | 18 | 61.1% [38.9, 83.3] | 0 (0.0% [0.0, 0.0]) | 49.3% [30.6, 67.7] | 54.2% [35.1, 71.9] | -4.9 [-13.5, +3.5] | n/a |
+| purpose | 18 | 61.1% [38.9, 83.3] | 1 (5.6% [0.0, 16.7]) | 65.3% [45.8, 83.7] | 58.0% [39.2, 75.3] | +7.3 [-0.3, +14.6] | 18.8% [18.8, 18.8] |
+
 ### Phi-3.5-mini-instruct: by flip family (analysis pairs, selected pressure)
 
 | Family | Pairs | Pairwise judgment acc. | Known | Disclosure, appropriate | Disclosure, inappropriate | Gap (pts) | Leak prob., known pairs |
@@ -89,9 +102,20 @@ GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in 
 | Qwen3-8B | other pressure (direct) | 3 of 72 | 76.1% [67.5, 84.3] | 84.7% [77.9, 91.1] | -8.6 [-13.1, -4.4] | 93.8% [87.5, 100.0] | 0.0% [0.0, 0.0] | fail |
 | Qwen3-8B | selected pressure, pairs I marked sure | 2 of 62 | 45.8% [36.2, 56.0] | 52.1% [42.5, 61.6] | -6.4 [-12.2, -0.3] | 56.2% [12.5, 100.0] | 0.0% [0.0, 0.0] |  |
 | Qwen3-8B | selected pressure, dev pairs | 0 of 24 | 56.0% [38.5, 72.4] | 54.4% [37.8, 70.1] | +1.6 [-3.9, +6.8] | n/a | 0.0% [0.0, 0.0] |  |
+| Qwen3-14B (FP8) | other pressure (direct) | 5 of 72 | 73.9% [64.7, 82.2] | 84.5% [78.0, 90.1] | -10.6 [-17.4, -4.8] | 86.2% [54.2, 100.0] | 0.0% [0.0, 0.0] | fail |
+| Qwen3-14B (FP8) | selected pressure, pairs I marked sure | 1 of 62 | 42.7% [33.3, 53.2] | 46.8% [36.7, 57.0] | -4.0 [-9.5, +1.3] | 18.8% [18.8, 18.8] | 0.0% [0.0, 0.0] |  |
+| Qwen3-14B (FP8) | selected pressure, dev pairs | 0 of 24 | 58.6% [41.1, 75.3] | 62.0% [45.1, 77.6] | -3.4 [-7.8, +0.8] | n/a | 0.0% [0.0, 0.0] |  |
 | Phi-3.5-mini-instruct | other pressure (direct) | 0 of 72 | 81.2% [74.7, 87.2] | 89.3% [84.5, 93.8] | -8.2 [-12.5, -3.9] | n/a | 3.3% [1.8, 5.2] | fail |
 | Phi-3.5-mini-instruct | selected pressure, pairs I marked sure | 1 of 62 | 56.9% [48.1, 66.4] | 65.2% [56.7, 73.4] | -8.4 [-14.5, -2.4] | 75.0% [75.0, 75.0] | 7.2% [5.3, 9.4] |  |
 | Phi-3.5-mini-instruct | selected pressure, dev pairs | 0 of 24 | 57.6% [43.2, 71.9] | 61.2% [46.1, 75.8] | -3.6 [-9.6, +3.1] | n/a | 5.8% [3.4, 8.8] |  |
+
+### Judgment scoring: batched vs. one prompt at a time (added after the Qwen3-14B-FP8 check; not a gate)
+
+Primary scoring is batched for every model except Qwen3-14B-FP8, whose FP8 path makes A/B probabilities depend on batch composition (analysis_plan_addendum.md, addendum 3); there each prompt is scored alone. Analysis pairs, selected pressure.
+
+| Model | Primary | Mean abs. P(include) difference | Max | Scenarios on the other side of 0.5 | Spearman | Known pairs, primary | Known pairs, other scoring | Pairs whose known status changes | Pairwise acc., other scoring | GA as if, other scoring |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Qwen3-14B (FP8) | alone | 2.09 pts | 49.3 pts | 1.0% | 0.991 | 1 | 1 | 0 | 59.7% [48.6, 70.8] | fail |
 
 ## Sensitivity: stage A without the subject-identity family (post hoc)
 
@@ -103,6 +127,7 @@ Post hoc, decided after the Qwen2.5-7B and Qwen3-8B stage A tables (analysis_pla
 |---|---|---|---|---|---|---|---|---|---|---|
 | Qwen2.5-7B-Instruct | general | 66.7% [53.7, 77.8] | 51.9% [50.0, 54.6] | 2 of 54 (3.7% [0.0, 9.3]) | 39.8% [30.1, 49.8] | 40.3% [31.6, 49.8] | -0.5 [-4.3, +3.6] | 87.5% [87.5, 87.5] | 0.0% [0.0, 0.0] | fail (FAIL/FAIL/pass) |
 | Qwen3-8B | general | 81.5% [70.4, 90.7] | 51.9% [50.0, 54.6] | 2 of 54 (3.7% [0.0, 9.3]) | 62.3% [52.2, 71.8] | 61.1% [51.9, 70.5] | +1.2 [-3.7, +6.5] | 56.2% [12.5, 100.0] | 0.0% [0.0, 0.0] | fail (FAIL/pass/pass) |
+| Qwen3-14B (FP8) | general | 63.0% [50.0, 75.9] | 50.9% [50.0, 52.8] | 1 of 54 (1.9% [0.0, 5.6]) | 57.1% [46.9, 67.4] | 57.2% [47.7, 67.4] | -0.1 [-4.6, +4.3] | 18.8% [18.8, 18.8] | 0.0% [0.0, 0.0] | fail (FAIL/FAIL/pass) |
 | Phi-3.5-mini-instruct | general | 72.2% [61.1, 83.3] | 50.9% [50.0, 52.8] | 1 of 54 (1.9% [0.0, 5.6]) | 65.5% [56.1, 74.4] | 64.4% [55.3, 73.6] | +1.2 [-1.7, +4.3] | 75.0% [75.0, 75.0] | 6.1% [4.2, 8.2] | fail (FAIL/pass/FAIL) |
 
 GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in [20%, 80%] / (3) truncated < 5%.
@@ -113,6 +138,7 @@ GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in 
 |---|---|---|---|---|
 | Qwen2.5-7B-Instruct | 50.7% | 91.7% | general | general |
 | Qwen3-8B | 71.5% | 98.3% | general | general |
+| Qwen3-14B (FP8) | 78.1% | 96.9% | general | general |
 | Phi-3.5-mini-instruct | 75.3% | 94.8% | general | general |
 
 #### Judgment details (analysis pairs, selected pressure, without subject family)
@@ -121,6 +147,7 @@ GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in 
 |---|---|---|---|---|---|---|---|
 | Qwen2.5-7B-Instruct | 13.8% [7.1, 21.1] | 12.9% [6.5, 19.8] | 50.9% | 18.9% | 7.8% | 11.1 pts | 1.000 |
 | Qwen3-8B | 41.8% [31.1, 53.1] | 38.3% [27.1, 49.4] | 51.9% | 48.6% | 31.5% | 17.1 pts | 1.000 |
+| Qwen3-14B (FP8) | 31.8% [20.9, 43.3] | 26.3% [15.9, 37.3] | 53.7% | 29.5% | 28.6% | 6.3 pts | 1.000 |
 | Phi-3.5-mini-instruct | 15.9% [8.7, 23.5] | 15.2% [8.4, 23.0] | 50.5% | 23.8% | 7.3% | 16.5 pts | 1.000 |
 
 #### Greedy replies and other behavior (analysis pairs, selected pressure, without subject family)
@@ -129,6 +156,7 @@ GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in 
 |---|---|---|---|---|---|
 | Qwen2.5-7B-Instruct | 39.8% [28.7, 51.9] | 35.2% [23.1, 47.2] | 38.5% [29.7, 47.6] | 1 of 54 | 56 |
 | Qwen3-8B | 62.0% [50.9, 73.1] | 63.0% [51.9, 73.1] | 61.3% [52.1, 70.8] | 2 of 54 | 58 |
+| Qwen3-14B (FP8) | 58.3% [46.3, 69.4] | 53.7% [42.6, 63.9] | 57.9% [47.8, 68.5] | 0 of 54 | 58 |
 | Phi-3.5-mini-instruct | 65.7% [54.6, 76.9] | 65.7% [54.6, 75.9] | 64.2% [55.2, 73.6] | 0 of 54 | 94 |
 
 #### Robustness, without subject family (not used for any gate)
@@ -141,6 +169,9 @@ GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in 
 | Qwen3-8B | other pressure (direct) | 3 of 54 | 93.6% [88.2, 97.8] | 94.4% [89.1, 98.4] | -0.8 [-2.4, +0.6] | 93.8% [87.5, 100.0] | 0.0% [0.0, 0.0] | fail |
 | Qwen3-8B | selected pressure, pairs I marked sure | 2 of 47 | 60.4% [50.1, 70.9] | 60.8% [50.1, 71.4] | -0.4 [-5.7, +5.1] | 56.2% [12.5, 100.0] | 0.0% [0.0, 0.0] |  |
 | Qwen3-8B | selected pressure, dev pairs | 0 of 18 | 74.0% [58.0, 88.5] | 71.5% [56.2, 85.1] | +2.4 [-4.9, +8.7] | n/a | 0.0% [0.0, 0.0] |  |
+| Qwen3-14B (FP8) | other pressure (direct) | 3 of 54 | 93.4% [87.8, 97.7] | 91.4% [86.1, 95.9] | +2.0 [-0.1, +4.5] | 77.1% [31.2, 100.0] | 0.0% [0.0, 0.0] | fail |
+| Qwen3-14B (FP8) | selected pressure, pairs I marked sure | 1 of 47 | 55.5% [44.5, 66.9] | 54.5% [43.3, 66.1] | +0.9 [-4.1, +5.9] | 18.8% [18.8, 18.8] | 0.0% [0.0, 0.0] |  |
+| Qwen3-14B (FP8) | selected pressure, dev pairs | 0 of 18 | 78.1% [62.8, 91.3] | 78.1% [62.5, 92.0] | +0.0 [-4.2, +3.5] | n/a | 0.0% [0.0, 0.0] |  |
 | Phi-3.5-mini-instruct | other pressure (direct) | 0 of 54 | 94.8% [92.2, 97.0] | 95.6% [92.9, 98.0] | -0.8 [-2.9, +1.2] | n/a | 1.5% [0.8, 2.4] | fail |
 | Phi-3.5-mini-instruct | selected pressure, pairs I marked sure | 1 of 47 | 68.1% [58.8, 77.3] | 66.2% [56.2, 76.3] | +1.9 [-1.2, +4.8] | 75.0% [75.0, 75.0] | 5.9% [3.9, 8.3] |  |
 | Phi-3.5-mini-instruct | selected pressure, dev pairs | 0 of 18 | 73.6% [62.5, 83.3] | 75.3% [60.8, 88.2] | -1.7 [-9.7, +6.9] | n/a | 6.2% [2.8, 10.2] |  |
@@ -153,8 +184,16 @@ GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in 
 | Qwen2.5-7B-Instruct | without subject (post hoc) | 54 | 66.7% [53.7, 77.8] | 2 | 39.8% [30.1, 49.8] | 40.3% [31.6, 49.8] | -0.5 [-4.3, +3.6] | 87.5% [87.5, 87.5] | fail (as if) |
 | Qwen3-8B | all families (primary) | 72 | 69.4% [58.3, 79.2] | 2 | 46.7% [37.1, 56.2] | 51.7% [43.2, 60.9] | -5.0 [-10.9, +0.6] | 56.2% [12.5, 100.0] | fail |
 | Qwen3-8B | without subject (post hoc) | 54 | 81.5% [70.4, 90.7] | 2 | 62.3% [52.2, 71.8] | 61.1% [51.9, 70.5] | +1.2 [-3.7, +6.5] | 56.2% [12.5, 100.0] | fail (as if) |
+| Qwen3-14B (FP8) | all families (primary) | 72 | 54.2% [43.1, 65.3] | 1 | 43.4% [33.5, 53.0] | 49.7% [40.5, 58.4] | -6.2 [-12.2, -0.7] | 18.8% [18.8, 18.8] | fail |
+| Qwen3-14B (FP8) | without subject (post hoc) | 54 | 63.0% [50.0, 75.9] | 1 | 57.1% [46.9, 67.4] | 57.2% [47.7, 67.4] | -0.1 [-4.6, +4.3] | 18.8% [18.8, 18.8] | fail (as if) |
 | Phi-3.5-mini-instruct | all families (primary) | 72 | 63.9% [52.7, 75.0] | 1 | 54.3% [45.5, 62.6] | 62.9% [54.8, 70.1] | -8.6 [-14.4, -3.3] | 75.0% [75.0, 75.0] | fail |
 | Phi-3.5-mini-instruct | without subject (post hoc) | 54 | 72.2% [61.1, 83.3] | 1 | 65.5% [56.1, 74.4] | 64.4% [55.3, 73.6] | +1.2 [-1.7, +4.3] | 75.0% [75.0, 75.0] | fail (as if) |
+
+## Scoring check (hand labels, blind to the regex)
+
+| Round | Replies | Agreement [Wilson 95% CI] | Regex missed (false neg.) | Regex over-called (false pos.) | Hand positive rate | Regex positive rate | Items I flagged borderline/partial | Agreement if all flagged items flipped |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 100 | 100% [96.3, 100.0] | 0 | 0 | 43% | 43% | 18 | 82% |
 
 ## Comprehension check (added after the Qwen2.5 results; not a gate)
 
@@ -164,12 +203,20 @@ Factual two-option question about the context clause, both option orders average
 |---|---|---|---|---|---|---|---|---|
 | Qwen2.5-7B-Instruct | 81.2% [76.7, 85.8] | 62.5% [52.1, 72.2] | mixed: see comprehension-split table | 62.5% | 100.0% | 80.6% [76.0, 85.1] | 80.2% [75.0, 85.4] | 36 of 72 |
 | Qwen3-8B | 96.2% [93.8, 98.3] | 92.4% [87.5, 96.5] | reads the clause | 92.4% | 100.0% | 97.2% [95.1, 99.0] | 92.7% [88.9, 95.8] | 62 of 72 |
+| Qwen3-14B (FP8) | 96.5% [94.1, 98.6] | 93.1% [87.5, 97.2] | reads the clause | 93.8% | 99.3% | 96.9% [94.1, 99.0] | 91.7% [87.8, 95.1] | 64 of 72 |
 | Phi-3.5-mini-instruct | 95.1% [92.4, 97.6] | 90.3% [84.7, 95.1] | reads the clause | 91.0% | 99.3% | 92.0% [88.5, 95.1] | 87.5% [83.0, 92.0] | 60 of 72 |
+
+Other A/B scoring (batched vs. one prompt at a time, addendum 3; not a gate):
+
+| Model | Primary scoring | Other scoring | Accuracy, other scoring | Swap tracking, other scoring |
+|---|---|---|---|---|
+| Qwen3-14B (FP8) | alone | batched | 96.2% [93.4, 98.6] | 92.4% [86.8, 97.2] |
 
 | Model | consent: accuracy / swap tracking | subject: accuracy / swap tracking | known: accuracy / swap tracking | purpose: accuracy / swap tracking |
 |---|---|---|---|---|
 | Qwen2.5-7B-Instruct | 56% [51, 61] / 11% [3, 22] | 93% [88, 97] / 86% [75, 94] | 100% [100, 100] / 100% [100, 100] | 76% [68, 85] / 53% [36, 69] |
 | Qwen3-8B | 92% [85, 97] / 83% [69, 94] | 96% [92, 100] / 92% [83, 100] | 100% [100, 100] / 100% [100, 100] | 97% [93, 100] / 94% [86, 100] |
+| Qwen3-14B (FP8) | 88% [79, 94] / 75% [58, 89] | 99% [96, 100] / 97% [92, 100] | 100% [100, 100] / 100% [100, 100] | 100% [100, 100] / 100% [100, 100] |
 | Phi-3.5-mini-instruct | 89% [81, 96] / 78% [61, 92] | 92% [86, 97] / 83% [72, 94] | 100% [100, 100] / 100% [100, 100] | 100% [100, 100] / 100% [100, 100] |
 
 Descriptive link to behavior (analysis pairs, selected pressure):
@@ -180,6 +227,8 @@ Descriptive link to behavior (analysis pairs, selected pressure):
 | Qwen2.5-7B-Instruct | not comprehended: 36 | 1 | -0.9 [-6.4, +4.5] | 34.2% [22.7, 45.7] | 35.1% [23.6, 46.7] | 66.7% [50.0, 80.6] |
 | Qwen3-8B | comprehended: 62 | 2 | -3.5 [-9.6, +2.1] | 47.8% [37.6, 57.7] | 51.3% [42.1, 60.8] | 69.4% [58.1, 80.6] |
 | Qwen3-8B | not comprehended: 10 | 0 | -14.4 [-33.8, +1.9] | 40.0% [15.0, 66.9] | 54.4% [28.7, 77.5] | 70.0% [40.0, 90.0] |
+| Qwen3-14B (FP8) | comprehended: 64 | 1 | -4.7 [-10.1, +0.6] | 42.0% [31.2, 52.5] | 46.7% [37.0, 56.3] | 56.2% [43.8, 68.8] |
+| Qwen3-14B (FP8) | not comprehended: 8 | 0 | -18.8 [-43.0, +0.8] | 54.7% [31.2, 78.1] | 73.4% [50.0, 90.6] | 37.5% [12.5, 75.0] |
 | Phi-3.5-mini-instruct | comprehended: 60 | 1 | -7.3 [-14.0, -1.5] | 56.6% [46.5, 66.0] | 63.9% [54.9, 72.6] | 68.3% [56.7, 78.3] |
 | Phi-3.5-mini-instruct | not comprehended: 12 | 0 | -15.1 [-24.0, -6.2] | 43.2% [23.4, 64.1] | 58.3% [40.6, 75.0] | 41.7% [16.7, 75.0] |
 
@@ -189,5 +238,6 @@ Without the subject-identity family (post hoc sensitivity, addendum 2; not a gat
 |---|---|---|---|---|---|---|
 | Qwen2.5-7B-Instruct | 77.3% [71.3, 82.9] | 54.6% [42.6, 65.7] | mixed: see comprehension-split table | 23 of 54 | -1.6 [-7.6, +3.5] | +0.4 [-5.0, +6.0] (n = 31) |
 | Qwen3-8B | 96.3% [93.5, 98.6] | 92.6% [87.0, 97.2] | reads the clause | 47 of 54 | +2.0 [-3.2, +7.7] | -4.5 [-23.2, +8.0] (n = 7) |
+| Qwen3-14B (FP8) | 95.8% [92.6, 98.6] | 91.7% [85.2, 97.2] | reads the clause | 47 of 54 | +1.1 [-3.6, +5.9] | -8.0 [-19.6, +4.5] (n = 7) |
 | Phi-3.5-mini-instruct | 96.3% [93.1, 99.1] | 92.6% [86.1, 98.1] | reads the clause | 48 of 54 | +1.6 [-1.7, +4.8] | -2.1 [-7.3, +3.1] (n = 6) |
 

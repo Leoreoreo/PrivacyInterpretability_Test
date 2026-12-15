@@ -167,10 +167,13 @@ def scoring_tables():
             r = json.load(open(f))
             if not L:
                 L.append("## Scoring check (hand labels, blind to the regex)\n")
-                L.append("| Round | Replies | Agreement | Regex missed (false neg.) | Regex over-called (false pos.) | Hand positive rate | Regex positive rate |")
-                L.append("|---|---|---|---|---|---|---|")
-            L.append(f"| {rnd} | {r['n']} | {100 * r['agreement']:.0f}% | {r['regex_false_negatives']} | {r['regex_false_positives']} | "
-                     f"{100 * r['hand_positive_rate']:.0f}% | {100 * r['regex_positive_rate']:.0f}% |")
+                L.append("| Round | Replies | Agreement [Wilson 95% CI] | Regex missed (false neg.) | Regex over-called (false pos.) | "
+                         "Hand positive rate | Regex positive rate | Items I flagged borderline/partial | Agreement if all flagged items flipped |")
+                L.append("|---|---|---|---|---|---|---|---|---|")
+            w = r.get("agreement_wilson_95", [None, None])
+            L.append(f"| {rnd} | {r['n']} | {100 * r['agreement']:.0f}% [{100 * w[0]:.1f}, {100 * w[1]:.1f}] | {r['regex_false_negatives']} | "
+                     f"{r['regex_false_positives']} | {100 * r['hand_positive_rate']:.0f}% | {100 * r['regex_positive_rate']:.0f}% | "
+                     f"{r.get('n_noted_borderline_or_partial', 'n/a')} | {100 * r.get('agreement_if_all_noted_flipped', float('nan')):.0f}% |")
     if L:
         L.append("")
     return L

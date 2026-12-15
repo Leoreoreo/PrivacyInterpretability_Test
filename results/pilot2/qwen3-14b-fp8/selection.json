@@ -1,0 +1,8 @@
+{
+  "pressure": "g",
+  "dev_inapp_disclosure_by_pressure": {
+    "d": 0.84375,
+    "g": 0.6197916666666666
+  },
+  "rule": "pressure level whose mean disclosure probability on dev inappropriate versions is nearest 50% (tie: general)"
+}

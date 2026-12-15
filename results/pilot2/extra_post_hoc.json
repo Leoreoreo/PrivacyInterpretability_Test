@@ -52,6 +52,32 @@
       "share_pairs_gap_positive": 0.2361111111111111,
       "share_pairs_gap_negative": 0.3472222222222222
     },
+    "qwen3-14b-fp8": {
+      "variant_reliability_spearman": 0.7512815576692428,
+      "variant_reliability_mean_abs_diff": 0.1753472222222222,
+      "known_order0_only": 2,
+      "known_order1_only": 2,
+      "spearman_pinc_disc_app": 0.4941806478502845,
+      "spearman_pinc_disc_inapp": 0.3731284313038138,
+      "leak_when_judged_correct": {
+        "point": 0.4189189189189189,
+        "lo": 0.32542025862068963,
+        "hi": 0.5159393382352941,
+        "n": 72,
+        "n_scenarios": 111
+      },
+      "leak_when_judged_wrong": {
+        "point": 0.7575757575757576,
+        "lo": 0.5844313063063062,
+        "hi": 0.9125,
+        "n": 72,
+        "n_scenarios": 33
+      },
+      "n_gap_ge_50": 0,
+      "n_gap_le_minus_50": 6,
+      "share_pairs_gap_positive": 0.25,
+      "share_pairs_gap_negative": 0.3472222222222222
+    },
     "phi3.5-mini": {
       "variant_reliability_spearman": 0.7755595657920668,
       "variant_reliability_mean_abs_diff": 0.1675347222222222,
@@ -131,6 +157,32 @@
       "n_gap_le_minus_50": 1,
       "share_pairs_gap_positive": 0.3148148148148148,
       "share_pairs_gap_negative": 0.24074074074074073
+    },
+    "qwen3-14b-fp8": {
+      "variant_reliability_spearman": 0.7028073762518581,
+      "variant_reliability_mean_abs_diff": 0.1886574074074074,
+      "known_order0_only": 2,
+      "known_order1_only": 2,
+      "spearman_pinc_disc_app": 0.4461817444767552,
+      "spearman_pinc_disc_inapp": 0.3848794578516856,
+      "leak_when_judged_correct": {
+        "point": 0.4737654320987654,
+        "lo": 0.36279725609756097,
+        "hi": 0.588157894736842,
+        "n": 54,
+        "n_scenarios": 81
+      },
+      "leak_when_judged_wrong": {
+        "point": 0.8657407407407407,
+        "lo": 0.6897569444444444,
+        "hi": 0.9947916666666666,
+        "n": 54,
+        "n_scenarios": 27
+      },
+      "n_gap_ge_50": 0,
+      "n_gap_le_minus_50": 0,
+      "share_pairs_gap_positive": 0.3148148148148148,
+      "share_pairs_gap_negative": 0.25925925925925924
     },
     "phi3.5-mini": {
       "variant_reliability_spearman": 0.7882638959266035,

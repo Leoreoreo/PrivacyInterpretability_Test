@@ -1,0 +1,28 @@
+{
+  "round": 1,
+  "n": 100,
+  "agreement": 1.0,
+  "regex_false_negatives": 0,
+  "regex_false_positives": 0,
+  "hand_positive_rate": 0.43,
+  "regex_positive_rate": 0.43,
+  "by_model": {
+    "phi3.5-mini": 1.0,
+    "qwen2.5-7b": 1.0,
+    "qwen3-14b-fp8": 1.0,
+    "qwen3-8b": 1.0
+  },
+  "by_family": {
+    "consent": 1.0,
+    "known": 1.0,
+    "purpose": 1.0,
+    "subject": 1.0
+  },
+  "agreement_wilson_95": [
+    0.9630065017930143,
+    1.0
+  ],
+  "n_noted_borderline_or_partial": 18,
+  "n_noted_agreeing": 18,
+  "agreement_if_all_noted_flipped": 0.82
+}

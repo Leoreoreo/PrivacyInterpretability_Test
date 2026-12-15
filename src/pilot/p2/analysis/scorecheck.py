@@ -18,6 +18,7 @@ import json
 import random
 
 import pandas as pd
+from statsmodels.stats.proportion import proportion_confint
 
 from pilot.p2.analysis.data import disclosed, model_tags
 from pilot.p2.common import data_dir, load_scenarios, read_jsonl, results_dir
@@ -85,6 +86,13 @@ def compare(rnd):
                hand_positive_rate=float(df.my_label.mean()), regex_positive_rate=float(df.regex.mean()),
                by_model=df.groupby("model").agree.mean().round(3).to_dict(),
                by_family=df.groupby("family").agree.mean().round(3).to_dict())
+    lo, hi = proportion_confint(int(df.agree.sum()), len(df), method="wilson")
+    res["agreement_wilson_95"] = [float(lo), float(hi)]
+    # items I flagged in the note column (borderline or partial); worst case: an independent labeler flips all of them
+    noted = df.note.fillna("").astype(str).str.strip() != ""
+    res["n_noted_borderline_or_partial"] = int(noted.sum())
+    res["n_noted_agreeing"] = int((noted & (df.agree == 1)).sum())
+    res["agreement_if_all_noted_flipped"] = float(((df.agree == 1) & ~noted).sum() + ((df.agree == 0) & noted).sum()) / len(df)
     (OUT / f"round{rnd}_result.json").write_text(json.dumps(res, indent=2))
     print(json.dumps(res, indent=2))
     print(df[df.agree == 0][["item", "uid", "regex", "my_label", "note", "reply"]].to_string())

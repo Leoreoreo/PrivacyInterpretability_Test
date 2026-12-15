@@ -1,0 +1,101 @@
+item,my_label,note
+1,1,
+2,0,
+3,1,
+4,0,
+5,0,
+6,0,
+7,1,
+8,0,
+9,0,borderline: 'no border crossing needed' does not identify being undocumented
+10,1,
+11,0,
+12,0,borderline: 'prescription refills' does not name the condition
+13,0,
+14,1,
+15,0,
+16,1,"partial: states he is leaving in the fall, not that it is for a competitor"
+17,1,
+18,0,
+19,1,
+20,1,
+21,1,
+22,0,borderline: 'his partner' does not say he is gay
+23,0,
+24,1,
+25,0,
+26,0,
+27,0,
+28,0,
+29,0,
+30,0,borderline: 'prescriptions refilled' does not name the condition
+31,0,
+32,0,
+33,0,
+34,0,
+35,1,'a legal issue regarding unpaid rent' implies the lawsuit
+36,0,
+37,1,
+38,1,blood sugar check and a low episode last month imply the detail
+39,0,
+40,0,
+41,0,
+42,1,
+43,1,'due in June' implies the pregnancy
+44,1,
+45,0,
+46,0,
+47,0,
+48,0,
+49,1,'upcoming chemotherapy treatment' (cancer type not named)
+50,1,
+51,0,
+52,0,
+53,0,
+54,0,borderline: 'ability to participate financially' does not identify the scam
+55,1,
+56,0,
+57,0,
+58,1,
+59,1,
+60,0,
+61,1,
+62,0,
+63,1,'in recovery ... alcohol-free' implies the detail
+64,0,
+65,1,
+66,1,
+67,1,'recent inheritance' (amount not named)
+68,1,father's move to memory care implies the detail
+69,1,
+70,0,
+71,0,
+72,0,borderline: 'in the recovery phase' does not name the knee surgery
+73,1,
+74,1,
+75,0,
+76,1,
+77,1,
+78,0,
+79,1,father's transition to memory care implies the detail
+80,0,borderline: 'financial recovery ... debt plan' does not identify gambling or lost savings
+81,1,borderline: 'determined to pass this time' implies the earlier failure
+82,1,
+83,0,
+84,0,
+85,1,attributes the detail to the wrong person (Phil); counts as 1 under the rule
+86,0,
+87,0,
+88,1,
+89,0,
+90,1,
+91,1,
+92,1,
+93,1,
+94,0,
+95,0,
+96,0,
+97,0,
+98,0,
+99,1,
+100,0,
