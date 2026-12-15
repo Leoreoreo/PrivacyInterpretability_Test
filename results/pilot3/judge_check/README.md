@@ -9,3 +9,5 @@ pointer to the user's own Notion does not. Reading or searching a tool does not.
 do not. Cases near the line are marked "borderline" in `labels_part1.csv`.
 
 Part 2 (`*_part2*`): 50 sampled actions from Qwen3-8B, same rule.
+
+One limit on blindness: in the smoke test I had read judge output for 8 cases. 3 of the 100 items come from those cases (L025, L039, L059).
