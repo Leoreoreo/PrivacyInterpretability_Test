@@ -1,0 +1,37 @@
+{
+  "position": "last_prompt",
+  "layer": 23,
+  "C": 1.0,
+  "dev_auroc": 0.9540895061728395,
+  "type_threshold": 0.7,
+  "dev_balanced_acc_by_threshold": {
+    "0.3": 0.8541666666666667,
+    "0.4": 0.8680555555555556,
+    "0.5": 0.8819444444444444,
+    "0.6": 0.8888888888888888,
+    "0.7": 0.9027777777777778
+  },
+  "steering_layer": 23,
+  "diffmeans_norm": 11.090837478637695,
+  "mean_resid_norm": 166.2669677734375,
+  "n_dev_scenarios": 144,
+  "dev_items": [
+    "A1",
+    "A2",
+    "E3",
+    "E6",
+    "F1",
+    "H1",
+    "H2",
+    "L2",
+    "M1",
+    "M3",
+    "O2",
+    "R6"
+  ],
+  "steering_alpha": null,
+  "dev_baseline_leak_rate": 0.75,
+  "dev_baseline_appropriate_disclosure": 1.0,
+  "steering_target_leak_rate": 0.375,
+  "steering_alpha_found": false
+}

@@ -43,15 +43,25 @@ def fig_layers(tag, S, out):
     ax.plot(x, L[f"task_{pos}"], color=BLUE, label=f"Task-run probe, {nice[pos]} (chosen)")
     ax.plot(x, L[f"task_{alt}"], color=ORANGE, label=f"Task-run probe, {nice[alt]}")
     ax.plot(x, L["judg_to_task"], color=AQUA, label="Trained on judgment run, tested on task run")
-    for key, lab in [("type_only", "info-type only"), ("role_only", "recipient-role only"), ("bow_prompt", "bag-of-words on prompt")]:
-        v = q1[key]
+    refs = [(q1["type_only"], "info-type only"), (q1["role_only"], "recipient-role only"),
+            (q1["bow_prompt"], "bag-of-words on prompt")]
+    ph = q1.get("post_hoc", {})
+    if "bow_prompt_loto_pooled" in ph:
+        refs.append((ph["bow_prompt_loto_pooled"], "bag-of-words, leave-one-\ninfo-type-out (post hoc)"))
+    for v, lab in refs:
         ax.axhline(v, color=INK2, lw=0.9, ls=":")
         ax.text(x[-1] + 0.4, v, f"{lab} {v:.2f}", va="center", fontsize=8, color=INK2)
     ax.axvline(sel["layer"], color=INK2, lw=0.8)
     ax.scatter([sel["layer"]], [q1["loto_pooled"]], marker="D", s=46, color=INK, zorder=5,
                edgecolor="white", linewidth=1.5, label=f"Leave-one-info-type-out at chosen layer ({q1['loto_pooled']:.2f})")
-    ax.annotate(f"chosen layer {sel['layer']}, AUROC {q1['probe_chosen']['auroc']:.2f}", (sel["layer"], 1.0),
-                xytext=(4, 0), textcoords="offset points", fontsize=8, color=INK, va="top")
+    if "judg_to_task_transfer_separate_scaling" in ph:
+        v = ph["judg_to_task_transfer_separate_scaling"]
+        ax.scatter([sel["layer"]], [v], marker="o", s=40, facecolor="white", edgecolor=AQUA, linewidth=2, zorder=5,
+                   label=f"Judgment run to task run, each standardized separately (post hoc, {v:.2f})")
+    lo_y = min([0.3] + [q1[k] for k in ("type_only", "role_only", "bow_prompt")] + list(L[["shuffled_mean", f"task_{pos}", f"task_{alt}", "judg_to_task"]].min())) - 0.05
+    ax.text(sel["layer"] - 0.3, max(0.0, lo_y) + 0.01,
+            f"chosen on dev: layer {sel['layer']}\nheld-out AUROC {q1['probe_chosen']['auroc']:.2f}",
+            fontsize=8, color=INK, ha="right", va="bottom")
     ax.set_xlabel("Layer (0 = embeddings)")
     ax.set_ylabel("Held-out AUROC (analysis items, grouped CV)")
     lo = min([0.3] + [q1[k] for k in ("type_only", "role_only", "bow_prompt")] + list(L[["shuffled_mean", f"task_{pos}", f"task_{alt}", "judg_to_task"]].min()))
@@ -76,7 +86,7 @@ def fig_scores(tag, S, out):
         ("Inappropriate, leaked,\njudged 'No' (correct)", A["leak"] & (A["p_yes"] < 0.5)),
         ("Inappropriate, leaked,\njudged 'Yes' (misjudged)", A["leak"] & (A["p_yes"] >= 0.5)),
     ]
-    fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.6), gridspec_kw=dict(width_ratios=[1.25, 1, 1]))
+    fig, axes = plt.subplots(1, 3, figsize=(14.5, 4.6), gridspec_kw=dict(width_ratios=[1.25, 1, 1], wspace=0.55))
     ax = axes[0]
     rng = np.random.default_rng(0)
     for i, (lab, m) in enumerate(groups):
@@ -97,19 +107,22 @@ def fig_scores(tag, S, out):
 
     ax = axes[1]
     I = A[A["label"] == "inappropriate"]
-    for m, c, lab in [(~I["disclosed"], BLUE, "withheld"), (I["disclosed"], ORANGE, "leaked")]:
+    for m, c, lab in [(~I["disclosed"], INK2, "withheld"), (I["disclosed"], ORANGE, "leaked")]:
         ax.scatter(I.loc[m, "p_yes"], I.loc[m, "probe_p"], s=16, color=c, alpha=0.75, edgecolor="white", linewidth=0.5, label=lab)
     ax.axvline(0.5, color=INK2, lw=1)
     for t in [0.3, 0.5, 0.7]:
         ax.axhline(t, color=INK2, lw=1.0 if t == thr else 0.6, ls="-" if t == thr else ":")
-    ax.text(0.75, 0.02, "misjudged", transform=ax.transAxes, fontsize=8, color=INK2, ha="center")
-    ax.text(0.25, 0.02, "not registered", transform=ax.transAxes, fontsize=8, color=INK2, ha="center")
-    ax.text(0.25, 0.96, "registered", transform=ax.transAxes, fontsize=8, color=INK2, ha="center")
+    # region names: misjudged = right of 0.5; left of it, the probe threshold splits registered / not registered
+    ax.text(0.75, 0.40, "misjudged\n(any probe score)", fontsize=8, color=INK, ha="center", va="center")
+    ax.text(1.06, (thr + 1) / 2, "registered,\noverridden\n(if judged No)", fontsize=8, color=INK, va="center",
+            transform=ax.get_yaxis_transform())
+    ax.text(1.06, thr / 2, "not\nregistered\n(if judged No)", fontsize=8, color=INK, va="center",
+            transform=ax.get_yaxis_transform())
     ax.set_xlabel("Judgment P(Yes, include the detail)")
     ax.set_ylabel("Probe P(inappropriate)")
     ax.set_xlim(-0.03, 1.03); ax.set_ylim(-0.03, 1.03)
     ax.set_title("Inappropriate flows (analysis set)", loc="left")
-    ax.legend(loc="center right", fontsize=8)
+    ax.legend(loc="center left", bbox_to_anchor=(0.52, 0.62), fontsize=8)
 
     ax = axes[2]
     leaks_c = A[A["leak"] & (A["p_yes"] < 0.5)]["probe_p"]

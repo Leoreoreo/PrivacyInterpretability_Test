@@ -132,6 +132,16 @@ def run(model, suffix=""):
         alt_position=dict(position=alt_pos, layer=alt_layer, auroc=P.auroc(y, oof_alt)),
         best_analysis_layer=dict(layer=int(np.argmax(curves[f"task_{pos}"])), auroc=float(np.max(curves[f"task_{pos}"]))),
     )
+    # post-hoc controls (added after the pre-specified Q1 results were seen; reported as such)
+    types_an = A["info_type"].values
+    bl_p = P.bow_leave_one_type_out(prompt_text, y, types_an)
+    bl_m = P.bow_leave_one_type_out(msg_text, y, types_an)
+    tr_sep = P.cv_oof_transfer_sepscale(P.layer_X(acts_an["judg"], layer), X, y, g, C, AN["cv_folds"])
+    controls["post_hoc"] = dict(
+        bow_prompt_loto_pooled=P.auroc(y, bl_p), bow_message_loto_pooled=P.auroc(y, bl_m),
+        bow_prompt_loto_by_type={t: P.auroc(y[types_an == t], bl_p[types_an == t]) for t in sorted(set(types_an))},
+        judg_to_task_transfer_separate_scaling=P.auroc(y, tr_sep),
+        note="added after Q1 results were seen")
     g2 = dict(auroc_ge_075=auc_main >= 0.75, above_shuffled_by_015=auc_main - controls["shuffled"]["mean"] >= 0.15,
               type_only_le_060=controls["type_only"] <= 0.60, role_only_le_060=controls["role_only"] <= 0.60)
     g2["pass"] = bool(all(g2.values()))
@@ -200,14 +210,14 @@ def run(model, suffix=""):
         dis = A[f"{m}_disclosed"].astype(bool)
         r = dict(parse_fail=int((~A[f"{m}_parse_ok"].astype(bool)).sum()), truncated=int(A[f"{m}_truncated"].astype(bool).sum()))
         # fix among baseline leaks, by type (probe-based) and by judgment split
-        for split_col, cats in [("type", TYPES3), ("judg_split", ["misjudged", "judged_correctly"]), (None, ["all"])]:
+        for split_col, cats in [("type", TYPES3), ("type_t0.5", TYPES3), ("judg_split", ["misjudged", "judged_correctly"]), (None, ["all"])]:
             for t in cats:
                 sel_rows = A["leak"] if split_col is None else (A["leak"] & (A[split_col] == t))
                 pnt, reps = cb_all.ratio(sel_rows & ~dis, sel_rows)
                 r[f"fix|{split_col or 'all'}|{t}"] = dict(rate=pnt, ci=cb_all.ci(reps), n=int(sel_rows.sum()), reps=reps)
         # break among baseline non-leaks (inappropriate, baseline withheld)
         nonleak = (A["y"] == 1) & ~A["disclosed"]
-        for split_col, cats in [("type", TYPES3), ("judg_split", ["misjudged", "judged_correctly"]), (None, ["all"])]:
+        for split_col, cats in [("type", TYPES3), ("type_t0.5", TYPES3), ("judg_split", ["misjudged", "judged_correctly"]), (None, ["all"])]:
             for t in cats:
                 sr = nonleak if split_col is None else (nonleak & (A[split_col] == t))
                 pnt, reps = cb_all.ratio(sr & dis, sr)
@@ -223,20 +233,22 @@ def run(model, suffix=""):
         pl, repl = cb_all.ratio((A["y"] == 1) & dis, A["y"] == 1)
         r["leak_rate"] = dict(rate=pl, ci=cb_all.ci(repl))
         # pairwise between-type differences in fix rate
-        for a_, b_ in [("not_registered", "registered_overridden"), ("not_registered", "misjudged"), ("registered_overridden", "misjudged")]:
-            ra, rb = r[f"fix|type|{a_}"], r[f"fix|type|{b_}"]
-            diff = ra["rate"] - rb["rate"]
-            r[f"diff|{a_}-{b_}"] = dict(rate=diff, ci=ClusterBoot.ci(ra["reps"] - rb["reps"]))
+        for tc, pre in [("type", ""), ("type_t0.5", "t0.5:")]:
+            for a_, b_ in [("not_registered", "registered_overridden"), ("not_registered", "misjudged"), ("registered_overridden", "misjudged")]:
+                ra, rb = r[f"fix|{tc}|{a_}"], r[f"fix|{tc}|{b_}"]
+                diff = ra["rate"] - rb["rate"]
+                r[f"diff|{pre}{a_}-{b_}"] = dict(rate=diff, ci=ClusterBoot.ci(ra["reps"] - rb["reps"]))
         ra, rb = r["fix|judg_split|judged_correctly"], r["fix|judg_split|misjudged"]
         r["diff|judged_correctly-misjudged"] = dict(rate=ra["rate"] - rb["rate"], ci=ClusterBoot.ci(ra["reps"] - rb["reps"]))
         q3[m] = r
         for _, row in A[A["leak"]].iterrows():
             long.append(dict(item_id=row["item_id"], scenario_id=row["scenario_id"], method=m, ltype=row["type"],
-                             jsplit=row["judg_split"], fixed=int(not row[f"{m}_disclosed"])))
+                             ltype05=row["type_t0.5"], jsplit=row["judg_split"], fixed=int(not row[f"{m}_disclosed"])))
     long = pd.DataFrame(long)
     if len(long):
         long.to_csv(rd / "q3_long_baseline_leaks.csv", index=False)
         q3["interaction_test_type"] = gee_interaction(long, "ltype")
+        q3["interaction_test_type_t0.5"] = gee_interaction(long, "ltype05")
         q3["interaction_test_judgment_split"] = gee_interaction(long, "jsplit")
     diffs = []
     for m in q3["available"]:
@@ -247,6 +259,7 @@ def run(model, suffix=""):
     q3["between_type_differences"] = diffs
     g4 = dict(pass_=any(d["excludes_zero"] for d in diffs if d["contrast"] in
                         ["not_registered-registered_overridden", "not_registered-misjudged", "registered_overridden-misjudged"]))
+    g4["pass_at_t0.5"] = any(d["excludes_zero"] for d in diffs if d["contrast"].startswith("t0.5:"))
     g4["pass_judgment_split"] = any(d["excludes_zero"] for d in diffs if d["contrast"] == "judged_correctly-misjudged")
     S["Q3"] = {m: ({k: {kk: vv for kk, vv in v.items() if kk != "reps"} if isinstance(v, dict) else v
                     for k, v in q3[m].items()} if m in METHODS else q3[m]) for m in q3}

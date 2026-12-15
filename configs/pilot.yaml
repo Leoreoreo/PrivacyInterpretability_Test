@@ -34,4 +34,6 @@ analysis:
   n_shuffle: 50
 
 steering:
-  alpha_grid: [0.5, 1, 2, 3, 4, 6, 8, 12]
+  # Planned grid was [0.5 .. 12]; none halved the Qwen dev leak rate (best: 12 -> 54% vs target 37.5%),
+  # so the grid was extended upward with 16, 24, 32 (deviation, reported). Rule unchanged: smallest alpha that halves.
+  alpha_grid: [0.5, 1, 2, 3, 4, 6, 8, 12, 16, 24, 32]

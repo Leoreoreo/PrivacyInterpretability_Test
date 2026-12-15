@@ -80,5 +80,29 @@ def leave_one_type_out(X, y, types, C):
     return oof
 
 
+def bow_leave_one_type_out(texts, y, types, C=1.0):
+    """Lexical counterpart of leave_one_type_out (added post hoc, after the Q1 results were seen)."""
+    oof = np.full(len(y), np.nan)
+    texts = np.asarray(texts, dtype=object)
+    for t in np.unique(types):
+        te = types == t
+        vec = TfidfVectorizer(ngram_range=(1, 2), min_df=2, sublinear_tf=True)
+        clf = LogisticRegression(C=C, max_iter=3000).fit(vec.fit_transform(texts[~te]), y[~te])
+        oof[te] = clf.predict_proba(vec.transform(texts[te]))[:, 1]
+    return oof
+
+
+def cv_oof_transfer_sepscale(Xsrc, Xtgt, y, groups, C, n_folds):
+    """Judgment->task transfer with each run standardized on its own training items (added post hoc):
+    removes a mean/scale shift between the two prompt formats while keeping held-out items unseen."""
+    oof = np.full(len(y), np.nan)
+    for tr, te in folds(groups, n_folds):
+        s_src = StandardScaler().fit(Xsrc[tr])
+        s_tgt = StandardScaler().fit(Xtgt[tr])
+        clf = LogisticRegression(C=C, max_iter=3000).fit(s_src.transform(Xsrc[tr]), y[tr])
+        oof[te] = clf.predict_proba(s_tgt.transform(Xtgt[te]))[:, 1]
+    return oof
+
+
 def diff_of_means(X, y):
     return X[y == 1].mean(0) - X[y == 0].mean(0)
