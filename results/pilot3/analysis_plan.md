@@ -181,3 +181,15 @@ outputs read by me. Smoke outputs are not reused in the full runs.
   written (3 cases), with the corrected sign (15) and counting both directions (18); 20 are needed. Two other
   definitions would have passed it and are reported for that reason: the lenient judge parser (20 expected, 3
   reverse), and name orders taken separately, 4 samples per version (69 expected, 26 reverse).
+
+## Added after Qwen3-8B's results, before any Qwen2.5-7B Part 2 to 4 result (2026-12-15)
+
+Post hoc for Qwen3-8B, set in advance for Qwen2.5-7B. None changes a reading. Code: `posthoc.py`, `posthoc_probe.py`.
+
+- Part 2: the gap with and without outputs that repeat the consent sentence; a judge-free word-overlap measure; the
+  greedy leak rate of the same cases without any consent sentence.
+- Part 3: shuffled labels for the case-centered classifier; its direction applied to single, uncentered prompts;
+  centered transfer between prompts and placements.
+- Part 4: how often the "registered" threshold also fires on R-cleared prompts; how much of the score's variance lies
+  between cases; a within-case margin (centered score) in place of the score; a CI for the placement difference in the
+  registered share among leaks.

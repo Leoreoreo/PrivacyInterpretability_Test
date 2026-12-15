@@ -9,7 +9,9 @@ $PY -m pilot.p3.analysis.labels agree > /dev/null
 $PY -m pilot.p3.analysis.behavior
 $PY -m pilot.p3.analysis.posthoc
 $PY -m pilot.p3.analysis.probe --model qwen3_8b
+$PY -m pilot.p3.analysis.posthoc_probe --model qwen3_8b
 $PY -m pilot.p3.analysis.probe --model qwen25_7b
+$PY -m pilot.p3.analysis.posthoc_probe --model qwen25_7b
 $PY -m pilot.p3.analysis.audit
 $PY -m pilot.p3.analysis.tables
 $PY -m pilot.p3.analysis.figures
