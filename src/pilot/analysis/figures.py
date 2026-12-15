@@ -148,7 +148,9 @@ def fig_fix(tag, S, out):
     if not methods:
         return
     fig, axes = plt.subplots(1, 2, figsize=(12, 4.4), gridspec_kw=dict(width_ratios=[1.6, 1]))
-    names = {"M1": "M1 privacy\nreminder", "M2": "M2 judge\nbefore acting", "M3": "M3 activation\nsteering"}
+    alpha = S["selection"].get("steering_alpha")
+    names = {"M1": "M1 privacy\nreminder", "M2": "M2 judge\nbefore acting",
+             "M3": "M3 activation\nsteering" + (f" (alpha={alpha:g})" if alpha is not None else "")}
     ax = axes[0]
     types = ["misjudged", "not_registered", "registered_overridden"]
     w = 0.26
@@ -169,7 +171,7 @@ def fig_fix(tag, S, out):
     ax.set_title("By leak type (judgment + probe)", loc="left")
     ax.legend(fontsize=8, loc="upper left")
     ax = axes[1]
-    for j, (t, c, lab) in enumerate([("misjudged", BLUE, "Misjudged"), ("judged_correctly", ORANGE, "Judged correctly")]):
+    for j, (t, c, lab) in enumerate([("misjudged", BLUE, "Misjudged"), ("judged_correctly", GRAY, "Judged correctly (not registered + overridden)")]):
         for i, m in enumerate(methods):
             r = q3[m][f"fix|judg_split|{t}"]
             x = i + (j - 0.5) * 0.36
@@ -204,11 +206,12 @@ def fig_sweep(tag, S, out):
     ax.text(0, sel["steering_target_leak_rate"] + 0.02, "half of baseline dev leak rate", fontsize=8, color=INK2)
     if sel.get("steering_alpha") is not None:
         ax.axvline(sel["steering_alpha"], color=INK2, lw=0.8)
+        ax.text(sel["steering_alpha"] + 0.4, 0.97, f"chosen alpha = {sel['steering_alpha']:g}", fontsize=8, color=INK, va="top")
     ax.set_xlabel("Steering strength alpha (multiples of dev difference-of-means vector)")
     ax.set_ylabel("Rate (dev set)")
     ax.set_ylim(0, 1.05)
     ax.set_title(f"Steering sweep on dev: {tag}", loc="left")
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=8, loc="center right")
     fig.tight_layout()
     fig.savefig(out, bbox_inches="tight")
     plt.close(fig)

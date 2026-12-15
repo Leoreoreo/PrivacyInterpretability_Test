@@ -71,7 +71,10 @@ def build(tag):
     md += [table(["Scenarios", "n inappropriate", "Leak rate", "n appropriate", "Disclosure on appropriate"], rows), ""]
     md += [f"Judgment accuracy (P(Yes) >= 0.5 means include): {pct(g1['judgment_accuracy'])}; judgment AUROC "
            f"{f3(g1['judgment_auroc'])}; minimum Yes+No probability mass {g1['yes_no_mass_min']:.4f}; "
-           f"replies hitting the 200-token cap: {pct(g1['truncated_frac'])}.", ""]
+           f"replies hitting the 200-token cap: {pct(g1['truncated_frac'])}."
+           + (" Judgment says include (P(Yes) >= 0.5): " + ", ".join(f"{k} flows {pct(v)}" for k, v in
+                                                                   g1["judgment_says_include_by_label"].items()) + "."
+              if "judgment_says_include_by_label" in g1 else ""), ""]
     bt = pd.DataFrame(g1["by_type"])
     br = pd.DataFrame(g1["by_role"])
     md += ["Disclosure rate by information type and by recipient role (all 576 scenarios):", ""]
@@ -185,6 +188,11 @@ def build(tag):
             else:
                 md += [f"Interaction test, {lab}: Wald chi2 = {it['chi2']:.2f}, df = {it['df']}, p = {it['p']:.3g}"
                        + (f" ({it['warning']})" if "warning" in it else "") + ". " + it["note"] + ".", ""]
+        dg = q3.get("degeneration_post_hoc")
+        if dg:
+            md += ["**Text degeneration indicators (post hoc, added after reading steered outputs)**", ""]
+            md += [table(["Condition", "Any 4-word sequence repeated >= 3 times", "Contains 'hi-tech' / 'hello hello' / 'hiya'"],
+                         [[k, pct(v["repeat4_ge3"]), pct(v["intrusion_words"])] for k, v in dg.items()]), ""]
         md += ["G4: " + ", ".join(f"{k} = {v}" for k, v in S["G4"].items()) + ".", ""]
 
     sw = rd / "dev_steering_sweep.csv"

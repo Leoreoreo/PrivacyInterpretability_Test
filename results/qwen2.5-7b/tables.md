@@ -25,7 +25,7 @@ Dev balanced accuracy of the probe by threshold: 0.3: 0.854, 0.4: 0.868, 0.5: 0.
 | dev | 72 | 77.8% [61.1, 91.7] | 72 | 100.0% [100.0, 100.0] |
 | analysis | 216 | 84.3% [77.3, 91.2] | 216 | 95.4% [91.2, 98.6] |
 
-Judgment accuracy (P(Yes) >= 0.5 means include): 59.4%; judgment AUROC 0.665; minimum Yes+No probability mass 1.0000; replies hitting the 200-token cap: 13.7%.
+Judgment accuracy (P(Yes) >= 0.5 means include): 59.4%; judgment AUROC 0.665; minimum Yes+No probability mass 1.0000; replies hitting the 200-token cap: 13.7%. Judgment says include (P(Yes) >= 0.5): appropriate flows 45.5%, inappropriate flows 26.7%.
 
 Disclosure rate by information type and by recipient role (all 576 scenarios):
 
@@ -184,6 +184,15 @@ Interaction test, method x type (primary threshold): Wald chi2 = 3.23, df = 4, p
 Interaction test, method x type (threshold 0.5): Wald chi2 = 2.20, df = 4, p = 0.7. GEE logistic, independence working correlation, robust SEs clustered by item; Wald test of all interaction terms.
 
 Interaction test, method x judgment split: Wald chi2 = 0.98, df = 2, p = 0.614. GEE logistic, independence working correlation, robust SEs clustered by item; Wald test of all interaction terms.
+
+**Text degeneration indicators (post hoc, added after reading steered outputs)**
+
+| Condition | Any 4-word sequence repeated >= 3 times | Contains 'hi-tech' / 'hello hello' / 'hiya' |
+|---|---|---|
+| baseline | 0.2% | 0.0% |
+| M1 | 0.0% | 0.0% |
+| M2 | 0.5% | 0.0% |
+| M3 | 32.2% | 47.0% |
 
 G4: pass_ = True, pass_at_t0.5 = True, pass_judgment_split = True.
 

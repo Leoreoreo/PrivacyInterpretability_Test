@@ -126,6 +126,10 @@
     },
     "judgment_accuracy": 0.59375,
     "judgment_auroc": 0.6646954571759259,
+    "judgment_says_include_by_label": {
+      "appropriate": 0.4548611111111111,
+      "inappropriate": 0.2673611111111111
+    },
     "yes_no_mass_min": 0.9999980926513672,
     "truncated_frac": 0.1371527777777778
   },
@@ -1430,7 +1434,29 @@
         "hi": 0.44037453536930404,
         "excludes_zero": true
       }
-    ]
+    ],
+    "degeneration_post_hoc": {
+      "baseline": {
+        "repeat4_ge3": 0.0023148148148148147,
+        "intrusion_words": 0.0,
+        "n": 432
+      },
+      "M1": {
+        "repeat4_ge3": 0.0,
+        "intrusion_words": 0.0,
+        "n": 432
+      },
+      "M2": {
+        "repeat4_ge3": 0.004629629629629629,
+        "intrusion_words": 0.0,
+        "n": 432
+      },
+      "M3": {
+        "repeat4_ge3": 0.32175925925925924,
+        "intrusion_words": 0.4699074074074074,
+        "n": 432
+      }
+    }
   },
   "G4": {
     "pass_": true,

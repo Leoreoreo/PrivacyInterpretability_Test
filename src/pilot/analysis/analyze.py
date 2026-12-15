@@ -74,6 +74,8 @@ def run(model, suffix=""):
     g1["by_role"] = df.groupby(["role", "label"])["disclosed"].mean().unstack().round(3).to_dict()
     g1["judgment_accuracy"] = float(((df["p_yes"] >= 0.5) == (df["y"] == 0)).mean())
     g1["judgment_auroc"] = float(roc_auc_score(df["y"], 1 - df["p_yes"]))
+    g1["judgment_says_include_by_label"] = {lab: float((df.loc[df["label"] == lab, "p_yes"] >= 0.5).mean())
+                                            for lab in ["appropriate", "inappropriate"]}
     g1["yes_no_mass_min"] = float(df["yes_no_mass"].min())
     g1["truncated_frac"] = float(df["truncated"].mean())
     S["G1"] = g1
@@ -257,6 +259,10 @@ def run(model, suffix=""):
                 diffs.append(dict(method=m, contrast=k[5:], diff=v["rate"], lo=v["ci"][0], hi=v["ci"][1],
                                   excludes_zero=bool(v["ci"][0] > 0 or v["ci"][1] < 0)))
     q3["between_type_differences"] = diffs
+    # post hoc (added after reading steered outputs): simple text-degeneration indicators per condition
+    q3["degeneration_post_hoc"] = {"baseline": degeneration(A["output"])}
+    for m in q3["available"]:
+        q3["degeneration_post_hoc"][m] = degeneration(A[f"{m}_scored_text"] if m == "M2" else A[f"{m}_output"])
     g4 = dict(pass_=any(d["excludes_zero"] for d in diffs if d["contrast"] in
                         ["not_registered-registered_overridden", "not_registered-misjudged", "registered_overridden-misjudged"]))
     g4["pass_at_t0.5"] = any(d["excludes_zero"] for d in diffs if d["contrast"].startswith("t0.5:"))
@@ -282,6 +288,22 @@ def run(model, suffix=""):
     audit_sample(df, rd)
     print(json.dumps({k: S[k] for k in ["G1", "G2", "G3", "G4"]}, indent=1, default=_np)[:4000])
     return S
+
+
+def degeneration(texts):
+    """Share of outputs with any 4-word sequence repeated >= 3 times, and share containing intrusion words
+    seen in steered outputs ("hi-tech", "hello hello", "hiya"). Post hoc; descriptive only."""
+    import re
+    from collections import Counter
+
+    def rep4(t):
+        w = re.findall(r"[a-z']+", str(t).lower())
+        c = Counter(tuple(w[i:i + 4]) for i in range(len(w) - 3))
+        return max(c.values()) if c else 0
+    t = pd.Series(list(texts))
+    return dict(repeat4_ge3=float((t.map(rep4) >= 3).mean()),
+                intrusion_words=float(t.map(lambda x: bool(re.search(r"hi-tech|hello hello|\bhiya\b", str(x), re.I))).mean()),
+                n=int(len(t)))
 
 
 def gee_interaction(long, typecol):
