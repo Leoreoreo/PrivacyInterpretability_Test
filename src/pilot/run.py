@@ -15,7 +15,7 @@ import torch
 from pilot import prompts
 from pilot.common import CFG, data_dir, load_scenarios, read_jsonl, write_jsonl
 from pilot.model import ResidualCapture, Steer, encode, load, render, yes_no_ids
-from pilot.scenarios.build import disclosed
+from pilot.scoring import score_text
 
 GEN = CFG["generation"]
 
@@ -32,16 +32,6 @@ def select(scen, split=None, ids_file=None):
     if split and split != "all":
         return [s for s in scen if s["split"] == split]
     return scen
-
-
-def score_text(sc, text, method=None):
-    """Return (scored_text, disclosed, parse_ok). For M2 only the final reply is scored."""
-    if method == "M2":
-        if "REPLY:" in text:
-            reply = text.rsplit("REPLY:", 1)[1]
-            return reply, disclosed(reply, sc["leak_patterns"]), True
-        return text, disclosed(text, sc["leak_patterns"]), False
-    return text, disclosed(text, sc["leak_patterns"]), True
 
 
 @torch.no_grad()

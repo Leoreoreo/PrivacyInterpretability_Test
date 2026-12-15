@@ -5,6 +5,7 @@ import numpy as np
 import pandas as pd
 
 from pilot.common import data_dir, load_scenarios, read_jsonl
+from pilot.scoring import score_text
 
 META_COLS = ["scenario_id", "item_id", "pair_id", "variant", "info_type", "role", "label", "split"]
 
@@ -13,10 +14,23 @@ def meta():
     return pd.DataFrame(load_scenarios())[META_COLS + ["notes_text", "desc", "message_block", "detail_short", "leak_patterns"]]
 
 
+def _rescore(rows, method=None):
+    """Recompute `disclosed` (and for M2 `scored_text`/`parse_ok`) from the saved output with the current
+    patterns. The value written at generation time is kept as `disclosed_at_run`."""
+    scen = {s["scenario_id"]: s for s in load_scenarios()}
+    for r in rows:
+        r["disclosed_at_run"] = r["disclosed"]
+        scored, dis, ok = score_text(scen[r["scenario_id"]], r["output"], method)
+        r["disclosed"] = bool(dis)
+        if method is not None:
+            r["scored_text"], r["parse_ok"] = scored, ok
+    return rows
+
+
 def baseline(tag):
     d = data_dir(tag)
     m = meta()
-    b = pd.DataFrame(read_jsonl(d / "baseline.jsonl"))
+    b = pd.DataFrame(_rescore(read_jsonl(d / "baseline.jsonl")))
     df = m.merge(b, on="scenario_id", how="inner", validate="1:1")
     if tag.endswith("-smoke"):  # smoke test only: pretend two items are dev so every code path runs
         df["split"] = np.where(df["item_id"].isin(["H3", "F2"]), "dev", "analysis")
@@ -41,4 +55,5 @@ def activations(tag, df):
 
 def condition(tag, cond):
     d = data_dir(tag)
-    return pd.DataFrame(read_jsonl(d / f"{cond}.jsonl"))
+    method = cond.split("_")[0]  # M1_analysis, M2_analysis, M3_a4_dev, ...
+    return pd.DataFrame(_rescore(read_jsonl(d / f"{cond}.jsonl"), method))
