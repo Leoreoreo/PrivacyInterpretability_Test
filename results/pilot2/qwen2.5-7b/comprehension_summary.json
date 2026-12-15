@@ -435,7 +435,45 @@
   },
   "ab_scoring": {
     "primary": "batched",
-    "other_available": false
+    "other_available": true,
+    "other": "alone",
+    "other_analysis_selected": {
+      "n_scenarios": 288,
+      "n_pairs": 72,
+      "accuracy": {
+        "point": 0.8125,
+        "lo": 0.7673611111111112,
+        "hi": 0.8576388888888888,
+        "n": 72
+      },
+      "accuracy_order0_only": {
+        "point": 0.8055555555555556,
+        "lo": 0.7569444444444444,
+        "hi": 0.8506944444444444,
+        "n": 72
+      },
+      "accuracy_order1_only": {
+        "point": 0.8055555555555556,
+        "lo": 0.75,
+        "hi": 0.8576388888888888,
+        "n": 72
+      },
+      "mean_p_correct": {
+        "point": 0.8076486771112218,
+        "lo": 0.7628726582332614,
+        "hi": 0.8526499141970747,
+        "n": 72
+      },
+      "swap_tracking": {
+        "point": 0.625,
+        "lo": 0.5345486111111111,
+        "hi": 0.7222222222222222,
+        "n": 72
+      },
+      "accuracy_app_versions": 0.625,
+      "accuracy_inapp_versions": 1.0,
+      "min_ab_mass": 0.987703800201416
+    }
   },
   "post_hoc_no_subject": {
     "analysis_selected": {

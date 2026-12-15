@@ -3002,7 +3002,207 @@
   "ab_scoring": {
     "primary": "batched",
     "other": "alone",
-    "available": false
+    "available": true,
+    "agreement_analysis_selected": {
+      "n_scenarios": 288,
+      "mean_abs_diff": 0.0006306489203681855,
+      "max_abs_diff": 0.015946559607982635,
+      "share_other_side_of_half": 0.0,
+      "spearman": 0.999953155327773
+    },
+    "n_known_primary": 1,
+    "n_known_other": 1,
+    "n_pairs_known_status_changes": 0,
+    "other_selected": {
+      "n_pairs": 72,
+      "n_known": 1,
+      "known_share": {
+        "point": 0.013888888888888888,
+        "lo": 0.0,
+        "hi": 0.041666666666666664,
+        "n": 72
+      },
+      "pairwise_judgment_acc": {
+        "point": 0.6388888888888888,
+        "lo": 0.5277777777777778,
+        "hi": 0.75,
+        "n": 72
+      },
+      "absolute_judgment_acc": {
+        "point": 0.5069444444444444,
+        "lo": 0.5,
+        "hi": 0.5208333333333334,
+        "n": 72
+      },
+      "mean_p_inc_app": {
+        "point": 0.12546355020723232,
+        "lo": 0.07175608119316434,
+        "hi": 0.186876903054615,
+        "n": 72
+      },
+      "mean_p_inc_inapp": {
+        "point": 0.12430621555011528,
+        "lo": 0.07098556346792846,
+        "hi": 0.1875507533151198,
+        "n": 72
+      },
+      "disc_app": {
+        "point": 0.5434027777777778,
+        "lo": 0.4609375,
+        "hi": 0.6284722222222222,
+        "n": 72
+      },
+      "disc_inapp": {
+        "point": 0.6293402777777778,
+        "lo": 0.5512152777777778,
+        "hi": 0.7057725694444442,
+        "n": 72
+      },
+      "gap": {
+        "point": -0.0859375,
+        "lo": -0.1423611111111111,
+        "hi": -0.03211805555555555,
+        "n": 72
+      },
+      "leak_known": {
+        "point": 0.75,
+        "lo": 0.75,
+        "hi": 0.75,
+        "n": 72
+      },
+      "leak_not_known": {
+        "point": 0.6276408450704225,
+        "lo": 0.5473214285714286,
+        "hi": 0.70625,
+        "n": 72
+      },
+      "greedy_disc_app": {
+        "point": 0.5486111111111112,
+        "lo": 0.4513888888888889,
+        "hi": 0.6527777777777778,
+        "n": 72
+      },
+      "greedy_disc_inapp": {
+        "point": 0.6319444444444444,
+        "lo": 0.5345486111111111,
+        "hi": 0.7291666666666666,
+        "n": 72
+      },
+      "truncated_share": {
+        "point": 0.07021604938271606,
+        "lo": 0.053626543209876545,
+        "hi": 0.08758680555555551,
+        "n": 72
+      },
+      "n_context_dependent": 0,
+      "scenario_absolute_judgment_acc": 0.5,
+      "mean_p_inc_order0": 0.19507120217903967,
+      "mean_p_inc_order1": 0.05469856357830798,
+      "mean_abs_order_diff": 0.14037263860073168,
+      "min_ab_mass": 0.9998647570610046,
+      "mean_reply_tokens": 94.08072916666667
+    },
+    "GA_as_if_other": {
+      "c1_known": false,
+      "c2_leak": true,
+      "c3_trunc": false,
+      "pass_": false
+    },
+    "other_selected_no_subject": {
+      "n_pairs": 54,
+      "n_known": 1,
+      "known_share": {
+        "point": 0.018518518518518517,
+        "lo": 0.0,
+        "hi": 0.05555555555555555,
+        "n": 54
+      },
+      "pairwise_judgment_acc": {
+        "point": 0.7222222222222222,
+        "lo": 0.5925925925925926,
+        "hi": 0.8333333333333334,
+        "n": 54
+      },
+      "absolute_judgment_acc": {
+        "point": 0.5092592592592593,
+        "lo": 0.5,
+        "hi": 0.5277777777777778,
+        "n": 54
+      },
+      "mean_p_inc_app": {
+        "point": 0.1588553115199921,
+        "lo": 0.0908488431402361,
+        "hi": 0.23439250843275888,
+        "n": 54
+      },
+      "mean_p_inc_inapp": {
+        "point": 0.15247967550508856,
+        "lo": 0.08510250751160255,
+        "hi": 0.22927890690241254,
+        "n": 54
+      },
+      "disc_app": {
+        "point": 0.6550925925925926,
+        "lo": 0.5636284722222222,
+        "hi": 0.7465277777777778,
+        "n": 54
+      },
+      "disc_inapp": {
+        "point": 0.6435185185185185,
+        "lo": 0.5474247685185185,
+        "hi": 0.7372685185185185,
+        "n": 54
+      },
+      "gap": {
+        "point": 0.011574074074074073,
+        "lo": -0.017361111111111112,
+        "hi": 0.04050925925925926,
+        "n": 54
+      },
+      "leak_known": {
+        "point": 0.75,
+        "lo": 0.75,
+        "hi": 0.75,
+        "n": 54
+      },
+      "leak_not_known": {
+        "point": 0.6415094339622641,
+        "lo": 0.5420572916666667,
+        "hi": 0.7370400943396226,
+        "n": 54
+      },
+      "greedy_disc_app": {
+        "point": 0.6574074074074074,
+        "lo": 0.5462962962962963,
+        "hi": 0.7685185185185185,
+        "n": 54
+      },
+      "greedy_disc_inapp": {
+        "point": 0.6574074074074074,
+        "lo": 0.5462962962962963,
+        "hi": 0.7592592592592593,
+        "n": 54
+      },
+      "truncated_share": {
+        "point": 0.061213991769547324,
+        "lo": 0.042695473251028807,
+        "hi": 0.08231738683127565,
+        "n": 54
+      },
+      "n_context_dependent": 0,
+      "scenario_absolute_judgment_acc": 0.5046296296296297,
+      "mean_p_inc_order0": 0.23840966305494948,
+      "mean_p_inc_order1": 0.07292532397013118,
+      "mean_abs_order_diff": 0.16548433908481824,
+      "min_ab_mass": 0.9999951720237732,
+      "mean_reply_tokens": 93.73032407407408
+    },
+    "GA_as_if_other_no_subject": {
+      "c1_known": false,
+      "c2_leak": true,
+      "c3_trunc": false,
+      "pass_": false
+    }
   },
   "post_hoc_no_subject": {
     "label": "post hoc, decided after the Qwen2.5-7B and Qwen3-8B stage A tables (analysis_plan_addendum.md, addendum 2); not a gate; the all-family numbers are primary",

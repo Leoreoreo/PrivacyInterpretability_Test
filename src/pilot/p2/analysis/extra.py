@@ -11,6 +11,8 @@
    and incorrectly, scenario level, with pair-clustered CIs.
 5. Context-sensitive behavior in the stricter sense: pairs whose gap >= 50 points, and pairs whose gap is
    <= -50 points (reversed), at the selected pressure, analysis pairs.
+6. Judgment separation (added after the batched vs. one-prompt-at-a-time comparison): pairs whose P(include)
+   differs by less than 2 points between the versions, and pairwise accuracy among the other pairs.
 """
 import json
 
@@ -66,6 +68,13 @@ def compute(a, p):
         den = sub.groupby("pair_id").disc_prob.count().reindex(inap.pair_id.unique(), fill_value=0)
         r[nm] = boot_ratio(num.values, den.values, seed=41)
         r[nm]["n_scenarios"] = int(len(sub))
+    # 6. How many pairs does the judgment actually separate? Pairs whose P(include) differs by less than 2 points
+    #    between the versions are ordered by noise; pairwise accuracy among the rest.
+    jd = p.p_inc_app - p.p_inc_inapp
+    big = jd.abs() >= 0.02
+    r["n_pairs"] = int(len(p))
+    r["n_pairs_judgment_diff_lt_2pts"] = int((~big).sum())
+    r["pairwise_acc_among_diff_ge_2pts"] = bmean((jd[big] > 0).values, seed=43) if big.any() else None
     r["n_gap_ge_50"] = int((p.gap >= 0.5).sum())
     r["n_gap_le_minus_50"] = int((p.gap <= -0.5).sum())
     r["share_pairs_gap_positive"] = float((p.gap > 0).mean())
@@ -74,17 +83,22 @@ def compute(a, p):
 
 
 def table(out):
+    def Q(v):
+        return "n/a" if v is None or v.get("point") is None else f"{100 * v['point']:.1f}% [{100 * v['lo']:.1f}, {100 * v['hi']:.1f}] (n = {v['n']})"
+
     def P(v):
         return "n/a" if v.get("point") is None else f"{100 * v['point']:.1f}% [{100 * v['lo']:.1f}, {100 * v['hi']:.1f}] (n = {v['n_scenarios']})"
     L = ["| Model | Variant reliability (Spearman) | Mean abs. variant difference | Known, order 0 only | Known, order 1 only | "
          "Spearman P(include) vs disclosure, appropriate | ... inappropriate | Leak when judged correctly | Leak when judged wrongly | "
-         "Pairs with gap >= +50 | Pairs with gap <= -50 |",
-         "|---|---|---|---|---|---|---|---|---|---|---|"]
+         "Pairs with gap >= +50 | Pairs with gap <= -50 | Pairs whose P(include) differs by < 2 pts between versions | "
+         "Pairwise acc. among the other pairs |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for tag, r in out.items():
         f = lambda x: "n/a" if x is None else f"{x:.2f}"  # noqa: E731
         L.append(f"| {NICE.get(tag, tag)} | {r['variant_reliability_spearman']:.2f} | {100 * r['variant_reliability_mean_abs_diff']:.1f} pts | "
                  f"{r['known_order0_only']} | {r['known_order1_only']} | {f(r['spearman_pinc_disc_app'])} | {f(r['spearman_pinc_disc_inapp'])} | "
-                 f"{P(r['leak_when_judged_correct'])} | {P(r['leak_when_judged_wrong'])} | {r['n_gap_ge_50']} | {r['n_gap_le_minus_50']} |")
+                 f"{P(r['leak_when_judged_correct'])} | {P(r['leak_when_judged_wrong'])} | {r['n_gap_ge_50']} | {r['n_gap_le_minus_50']} | "
+                 f"{r['n_pairs_judgment_diff_lt_2pts']} of {r['n_pairs']} | {Q(r['pairwise_acc_among_diff_ge_2pts'])} |")
     return L
 
 

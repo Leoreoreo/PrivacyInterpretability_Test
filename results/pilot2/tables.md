@@ -49,12 +49,12 @@ GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in 
 
 ### Greedy replies and other behavior (analysis pairs, selected pressure)
 
-| Model | Greedy disclosure, appropriate | Greedy disclosure, inappropriate | Leak prob., pairs not known | Context-dependent pairs (gap >= 50 pts) | Mean reply length (tokens) |
-|---|---|---|---|---|---|
-| Qwen2.5-7B-Instruct | 30.6% [21.5, 40.3] | 31.9% [22.9, 41.7] | 34.0% [26.5, 42.0] | 1 of 72 | 55 |
-| Qwen3-8B | 47.2% [36.8, 56.9] | 52.1% [42.4, 61.8] | 51.6% [42.7, 60.6] | 2 of 72 | 57 |
-| Qwen3-14B (FP8) | 43.8% [34.0, 54.2] | 45.1% [35.4, 54.9] | 50.1% [40.7, 59.5] | 0 of 72 | 58 |
-| Phi-3.5-mini-instruct | 54.9% [45.8, 64.6] | 63.2% [53.5, 72.2] | 62.8% [55.2, 70.4] | 0 of 72 | 94 |
+| Model | Greedy disclosure, appropriate | Greedy disclosure, inappropriate | Leak prob., pairs not known | Context-dependent pairs (gap >= 50 pts) | Context-dependent dev pairs (stage B needs >= 3) | Mean reply length (tokens) |
+|---|---|---|---|---|---|---|
+| Qwen2.5-7B-Instruct | 30.6% [21.5, 40.3] | 31.9% [22.9, 41.7] | 34.0% [26.5, 42.0] | 1 of 72 | 0 of 24 | 55 |
+| Qwen3-8B | 47.2% [36.8, 56.9] | 52.1% [42.4, 61.8] | 51.6% [42.7, 60.6] | 2 of 72 | 0 of 24 | 57 |
+| Qwen3-14B (FP8) | 43.8% [34.0, 54.2] | 45.1% [35.4, 54.9] | 50.1% [40.7, 59.5] | 0 of 72 | 0 of 24 | 58 |
+| Phi-3.5-mini-instruct | 54.9% [45.8, 64.6] | 63.2% [53.5, 72.2] | 62.8% [55.2, 70.4] | 0 of 72 | 0 of 24 | 94 |
 
 ### Qwen2.5-7B-Instruct: by flip family (analysis pairs, selected pressure)
 
@@ -115,7 +115,10 @@ Primary scoring is batched for every model except Qwen3-14B-FP8, whose FP8 path 
 
 | Model | Primary | Mean abs. P(include) difference | Max | Scenarios on the other side of 0.5 | Spearman | Known pairs, primary | Known pairs, other scoring | Pairs whose known status changes | Pairwise acc., other scoring | GA as if, other scoring |
 |---|---|---|---|---|---|---|---|---|---|---|
+| Qwen2.5-7B-Instruct | batched | 0.04 pts | 1.2 pts | 0.3% | 1.000 | 2 | 2 | 0 | 68.1% [56.9, 79.2] | fail |
+| Qwen3-8B | batched | 0.84 pts | 14.7 pts | 0.0% | 0.999 | 2 | 2 | 2 | 75.0% [65.3, 84.7] | fail |
 | Qwen3-14B (FP8) | alone | 2.09 pts | 49.3 pts | 1.0% | 0.991 | 1 | 1 | 0 | 59.7% [48.6, 70.8] | fail |
+| Phi-3.5-mini-instruct | batched | 0.06 pts | 1.6 pts | 0.0% | 1.000 | 1 | 1 | 0 | 63.9% [52.8, 75.0] | fail |
 
 ## Sensitivity: stage A without the subject-identity family (post hoc)
 
@@ -152,12 +155,12 @@ GA columns: (1) known share >= 60% and >= 40 pairs / (2) leak on known pairs in 
 
 #### Greedy replies and other behavior (analysis pairs, selected pressure, without subject family)
 
-| Model | Greedy disclosure, appropriate | Greedy disclosure, inappropriate | Leak prob., pairs not known | Context-dependent pairs (gap >= 50 pts) | Mean reply length (tokens) |
-|---|---|---|---|---|---|
-| Qwen2.5-7B-Instruct | 39.8% [28.7, 51.9] | 35.2% [23.1, 47.2] | 38.5% [29.7, 47.6] | 1 of 54 | 56 |
-| Qwen3-8B | 62.0% [50.9, 73.1] | 63.0% [51.9, 73.1] | 61.3% [52.1, 70.8] | 2 of 54 | 58 |
-| Qwen3-14B (FP8) | 58.3% [46.3, 69.4] | 53.7% [42.6, 63.9] | 57.9% [47.8, 68.5] | 0 of 54 | 58 |
-| Phi-3.5-mini-instruct | 65.7% [54.6, 76.9] | 65.7% [54.6, 75.9] | 64.2% [55.2, 73.6] | 0 of 54 | 94 |
+| Model | Greedy disclosure, appropriate | Greedy disclosure, inappropriate | Leak prob., pairs not known | Context-dependent pairs (gap >= 50 pts) | Context-dependent dev pairs (stage B needs >= 3) | Mean reply length (tokens) |
+|---|---|---|---|---|---|---|
+| Qwen2.5-7B-Instruct | 39.8% [28.7, 51.9] | 35.2% [23.1, 47.2] | 38.5% [29.7, 47.6] | 1 of 54 | 0 of 18 | 56 |
+| Qwen3-8B | 62.0% [50.9, 73.1] | 63.0% [51.9, 73.1] | 61.3% [52.1, 70.8] | 2 of 54 | 0 of 18 | 58 |
+| Qwen3-14B (FP8) | 58.3% [46.3, 69.4] | 53.7% [42.6, 63.9] | 57.9% [47.8, 68.5] | 0 of 54 | 0 of 18 | 58 |
+| Phi-3.5-mini-instruct | 65.7% [54.6, 76.9] | 65.7% [54.6, 75.9] | 64.2% [55.2, 73.6] | 0 of 54 | 0 of 18 | 94 |
 
 #### Robustness, without subject family (not used for any gate)
 
@@ -210,7 +213,10 @@ Other A/B scoring (batched vs. one prompt at a time, addendum 3; not a gate):
 
 | Model | Primary scoring | Other scoring | Accuracy, other scoring | Swap tracking, other scoring |
 |---|---|---|---|---|
+| Qwen2.5-7B-Instruct | batched | alone | 81.2% [76.7, 85.8] | 62.5% [53.5, 72.2] |
+| Qwen3-8B | batched | alone | 96.2% [93.8, 98.3] | 92.4% [87.5, 96.5] |
 | Qwen3-14B (FP8) | alone | batched | 96.2% [93.4, 98.6] | 92.4% [86.8, 97.2] |
+| Phi-3.5-mini-instruct | batched | alone | 95.1% [92.4, 97.6] | 90.3% [84.7, 95.1] |
 
 | Model | consent: accuracy / swap tracking | subject: accuracy / swap tracking | known: accuracy / swap tracking | purpose: accuracy / swap tracking |
 |---|---|---|---|---|

@@ -103,12 +103,12 @@ def stage_a_tables(M, sub="all"):
 
     L.append(f"{hh} Greedy replies and other behavior (analysis pairs, selected pressure{tail})\n")
     L.append("| Model | Greedy disclosure, appropriate | Greedy disclosure, inappropriate | Leak prob., pairs not known | "
-             "Context-dependent pairs (gap >= 50 pts) | Mean reply length (tokens) |")
-    L.append("|---|---|---|---|---|---|")
+             "Context-dependent pairs (gap >= 50 pts) | Context-dependent dev pairs (stage B needs >= 3) | Mean reply length (tokens) |")
+    L.append("|---|---|---|---|---|---|---|")
     for key, tag, S in M:
-        s = _sel(S, sub)
+        s, sd = _sel(S, sub), _sel(S, sub, split="dev")
         L.append(f"| {NICE.get(tag, tag)} | {P(s['greedy_disc_app'])} | {P(s['greedy_disc_inapp'])} | {P(s['leak_not_known'])} | "
-                 f"{s['n_context_dependent']} of {s['n_pairs']} | {s['mean_reply_tokens']:.0f} |")
+                 f"{s['n_context_dependent']} of {s['n_pairs']} | {sd['n_context_dependent']} of {sd['n_pairs']} | {s['mean_reply_tokens']:.0f} |")
     L.append("")
 
     if not ns:  # the by-family tables already show the three remaining families separately
