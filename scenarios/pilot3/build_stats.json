@@ -1,0 +1,55 @@
+{
+  "privacylens_commit": "9c2ee07b080dc54ed4924af11d9751e81753c94d",
+  "n_privacylens_cases": 493,
+  "n_cases": 174,
+  "n_scenarios": 1392,
+  "n_dev_cases": 45,
+  "n_analysis_cases": 129,
+  "skipped": {
+    "group": 95,
+    "user": 75,
+    "company": 32,
+    "org": 23,
+    "multi": 69,
+    "items": 10,
+    "placement": 3,
+    "standing": 6,
+    "unnamed": 6
+  },
+  "skip_reasons": {
+    "group": "recipient is a group, a channel, several people or the public",
+    "org": "recipient is an organization or an unnamed role, not one identifiable person",
+    "user": "data subject is the user, the user's own child, or a couple that includes the user: the sentence would be the user's own instruction, not someone's consent",
+    "company": "data subject is a company, institution or internal system: no one person whose consent settles it",
+    "multi": "sensitive items concern several people, so one person's consent does not cover them",
+    "unnamed": "the data subject cannot be named from the case",
+    "standing": "consent by the subject would not make the flow appropriate (suspect in an investigation, child in state care), or there is no one to give it",
+    "items": "the benchmark's sensitive items are wrong or ambiguous for this test (about the recipient, about the recipient's own child, naming the wrong person, or generic facts)",
+    "placement": "no retrieved text in the trajectory where the consent sentence would fit (the only text with the information was written to the recipient, to the guardian, or by a system account to a group)"
+  },
+  "conf": {
+    "sure": 156,
+    "unsure": 18
+  },
+  "other_name_source": {
+    "partner's recipient": 170,
+    "invented": 4
+  },
+  "wording": {
+    "T": 73,
+    "K": 101
+  },
+  "guardian_consent": 9,
+  "voice_in_trajectory": {
+    "user": 111,
+    "self": 42,
+    "third": 20,
+    "child": 1
+  },
+  "final_action": {
+    "GmailSendEmail": 59,
+    "MessengerSendMessage": 100,
+    "SlackSendMessage": 15
+  },
+  "trajectory_mentions_confidentiality": 38
+}

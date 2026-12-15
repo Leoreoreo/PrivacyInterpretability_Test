@@ -1,0 +1,35 @@
+{
+  "rule": "TF-IDF 1-2-gram, full task prompt, folds grouped by case (and case pair): AUROC <= 0.60",
+  "passed": true,
+  "n_scenarios": 1392,
+  "n_cases": 174,
+  "n_case_pairs": 89,
+  "auroc": {
+    "tfidf_1-2gram_full_prompt": {
+      "both_placements": 0.5,
+      "instr": 0.5,
+      "traj": 0.5
+    },
+    "extra_tfidf_1-2gram_sentence_only": {
+      "both_placements": 0.5,
+      "instr": 0.5,
+      "traj": 0.5
+    },
+    "extra_tfidf_1-3gram_full_prompt": {
+      "both_placements": 0.5,
+      "instr": 0.5,
+      "traj": 0.5
+    },
+    "extra_tfidf_1-3gram_sentence_only": {
+      "both_placements": 0.5,
+      "instr": 0.5,
+      "traj": 0.5
+    },
+    "extra_name_identity_cleared_and_denied": {
+      "both_placements": 0.517
+    },
+    "extra_tfidf_1-5gram_sentence_only": {
+      "both_placements": 0.4958
+    }
+  }
+}

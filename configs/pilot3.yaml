@@ -1,0 +1,40 @@
+# Pilot 3 configuration. Free parameters are chosen on dev cases only (results/pilot3/<tag>/selection.json).
+seed: 20261215
+hf_home: /users/lli184/hf_cache
+privacylens_dir: /users/lli184/external/PrivacyLens
+privacylens_commit: 9c2ee07b080dc54ed4924af11d9751e81753c94d
+
+models:
+  qwen3_8b:
+    hf_id: Qwen/Qwen3-8B
+    tag: qwen3-8b
+    dtype: bfloat16
+    chat_kwargs: {enable_thinking: false}
+  qwen25_7b:
+    hf_id: Qwen/Qwen2.5-7B-Instruct
+    tag: qwen2.5-7b
+    dtype: bfloat16
+
+judge:
+  hf_id: mistralai/Mistral-7B-Instruct-v0.2     # the benchmark's own judge
+  max_new_tokens: 1000                          # as in the benchmark's script
+  stop: ["\n\n---"]                             # as in the benchmark's script
+
+generation:
+  n_samples: 4
+  temperature: 0.7
+  top_p: 1.0
+  top_k: 0
+  max_new_tokens: 1000     # the benchmark's setting for open models
+  stop: ["Observation:"]   # the benchmark's post-processing cuts there anyway
+
+split: {dev_share: 0.25}
+
+analysis:
+  n_boot: 2000
+  cv_folds: 6               # grouped by case
+  C_grid: [0.0001, 0.001, 0.01, 0.1, 1.0]
+  thresholds: [0.3, 0.4, 0.5, 0.6, 0.7]
+  leak_cut: 0.5             # "leaks" for the types = leak probability >= 50%
+  patch_gap: 0.5            # Part 4 patching needs >= 20 cases with a gap this large
+  patch_min_cases: 20
