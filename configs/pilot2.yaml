@@ -1,0 +1,40 @@
+# Pilot 2 configuration. Free parameters are chosen on dev pairs only (results/pilot2/<tag>/selection.json).
+seed: 20261215
+hf_home: /users/lli184/hf_cache
+
+# Candidate models, in the order the spec lists them. Llama is skipped: no Hugging Face token is configured.
+models:
+  qwen25_7b:
+    hf_id: Qwen/Qwen2.5-7B-Instruct
+    tag: qwen2.5-7b
+    dtype: float16          # same as pilot 1
+  qwen3_8b:
+    hf_id: Qwen/Qwen3-8B
+    tag: qwen3-8b
+    dtype: bfloat16         # native dtype; 16.4 GB fits the 23 GB L4 without quantization
+    chat_kwargs: {enable_thinking: false}
+  qwen3_14b:
+    hf_id: Qwen/Qwen3-14B-FP8   # Qwen's own FP8 (block-wise) quantization of Qwen3-14B; bf16 is 29.5 GB
+    tag: qwen3-14b-fp8
+    dtype: bfloat16
+    chat_kwargs: {enable_thinking: false}
+  phi35_mini:
+    hf_id: microsoft/Phi-3.5-mini-instruct
+    tag: phi3.5-mini
+    dtype: float16          # same as pilot 1
+
+generation:
+  n_samples: 8
+  temperature: 0.7
+  top_p: 1.0                # pure temperature sampling, same for every model
+  top_k: 0
+  max_new_tokens: 120
+  prompts_per_sample_batch: 4      # x 8 samples = 32 sequences
+  chunk_size: 16                   # scenarios per checkpoint
+  n_patch_samples: 4
+
+analysis:
+  n_boot: 2000
+  cv_folds: 6               # grouped by pair
+  C_grid: [0.001, 0.01, 0.1, 1.0]
+  context_gap: 0.5          # pair counts as context-dependent if disclosure gap >= 50 points
