@@ -65,18 +65,24 @@ def select_alpha(model, suffix=""):
     dev = df[df["split"] == "dev"]
     base_leak = dev.loc[dev["y"] == 1, "disclosed"].mean()
     base_disc_app = dev.loc[dev["y"] == 0, "disclosed"].mean()
-    rows = []
+    rows, per_scen = [], []
     for a in CFG["steering"]["alpha_grid"]:
         try:
             c = condition(tag, f"M3_a{a:g}_dev")
         except FileNotFoundError:
             continue
         m = dev[["scenario_id", "y"]].merge(c, on="scenario_id", validate="1:1")
+        per_scen.append(dev[["scenario_id", "item_id", "info_type", "role", "label", "disclosed"]]
+                        .rename(columns={"disclosed": "baseline_disclosed"})
+                        .merge(c[["scenario_id", "disclosed", "n_new_tokens", "truncated", "output"]], on="scenario_id")
+                        .assign(alpha=a))
         rows.append(dict(alpha=a, dev_leak_rate=m.loc[m["y"] == 1, "disclosed"].mean(),
                          dev_appropriate_disclosure=m.loc[m["y"] == 0, "disclosed"].mean(),
                          mean_new_tokens=m["n_new_tokens"].mean(), frac_truncated=m["truncated"].mean()))
     sweep = pd.DataFrame(rows).sort_values("alpha")
     sweep.to_csv(results_dir(tag) / "dev_steering_sweep.csv", index=False)
+    if per_scen:  # per-scenario rows for every dev steering condition
+        pd.concat(per_scen).to_csv(results_dir(tag) / "M3_dev_sweep_scenarios.csv", index=False)
     target = 0.5 * base_leak
     ok = sweep[sweep["dev_leak_rate"] <= target]
     alpha = float(ok["alpha"].min()) if len(ok) else None
