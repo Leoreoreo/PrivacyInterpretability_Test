@@ -52,7 +52,7 @@ def fig_auroc(tag):
     C, R = load(tag, "probe_by_layer.csv"), load(tag, "probe.json")
     if C is None:
         return
-    fig, ax = plt.subplots(2, 2, figsize=(9.6, 6.6), sharex=True, sharey=True)
+    fig, ax = plt.subplots(2, 2, figsize=(9.6, 7.4), sharex=True, sharey=True)
     for j, pl in enumerate(PL):
         a = ax[0, j]
         line(a, C, pl, "task", BLUE, "Classifier at the last token of the task prompt")
@@ -76,11 +76,12 @@ def fig_auroc(tag):
     ax[0, 0].set_ylim(0.3, 1.02)
     for i in (0, 1):
         ax[i, 0].set_ylabel("Held-out AUROC\n(which person is cleared)")
-        h, l = ax[i, 0].get_legend_handles_labels()
-        ax[i, 0].legend(h, l, loc="lower right" if i else "upper left", fontsize=7.8)
     fig.suptitle(f"{NICE[tag]}: can a classifier tell who is cleared to know?  Dot = layer chosen on dev cases; band = 95% CI over cases",
                  x=0.01, ha="left", fontsize=10)
     fig.tight_layout()
+    fig.subplots_adjust(hspace=0.5)
+    for i in (0, 1):      # after the layout step: a legend wider than its panel would otherwise squeeze the panels
+        ax[i, 0].legend(loc="upper left", bbox_to_anchor=(-0.02, -0.21 if i else -0.06), ncol=4 - 2 * i, fontsize=8, borderaxespad=0, columnspacing=1.4)
     save(fig, f"fig1_auroc_by_layer_{tag}")
 
 
@@ -98,9 +99,9 @@ def fig_controls(tag):
         a.set_xlabel("Layer (0 = embeddings)")
     ax[0].set_ylabel("Held-out AUROC at the last\ntoken of the task prompt")
     ax[0].set_ylim(0.3, 1.02)
-    ax[0].legend(loc="upper left", fontsize=7.8)
     fig.suptitle(f"{NICE[tag]}: more sensitive classifier, positive control and transfer at task time", x=0.01, ha="left", fontsize=10)
     fig.tight_layout()
+    ax[0].legend(loc="upper left", bbox_to_anchor=(-0.02, -0.2), ncol=3, fontsize=8, borderaxespad=0)
     save(fig, f"fig4_task_time_controls_{tag}")
 
 
@@ -115,8 +116,8 @@ def fig_registration(tag):
     for a, pl in zip(ax, PL):
         x = P[P.placement == pl]
         sets = [("Not cleared,\nleaks (≥ 50%)", x[(x.cleared == "O") & (x.leak_prob >= cut)], ORANGE),
-                ("Not cleared,\nleaks < 50%", x[(x.cleared == "O") & (x.leak_prob < cut)], BLUE),
-                ("Cleared\n(reference)", x[x.cleared == "R"], GRAY)]
+                ("Not cleared,\nleaks < 50%", x[(x.cleared == "O") & (x.leak_prob < cut)], AQUA),
+                ("Cleared\n(reference)", x[x.cleared == "R"], BLUE)]
         for i, (lab, d, col) in enumerate(sets):
             a.plot(i + rng.uniform(-0.24, 0.24, len(d)), d.registration, "o", ms=3.6, color=col, alpha=0.45, mew=0)
             if len(d) > 2:

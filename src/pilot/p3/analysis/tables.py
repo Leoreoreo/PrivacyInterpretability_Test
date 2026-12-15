@@ -45,7 +45,7 @@ def main():
         a = json.load(open(jf))
         L += ["## Judge check against my blind labels", ""]
         L += t(["Set", "n", "Agreement", "Kappa", "My leak rate", "Judge leak rate", "Judge only says leak", "Only I say leak"],
-               [[f"{p} {k}", v["n"], f"{100 * v['agree']:.0f}%", f"{v['kappa']:.2f}", f"{100 * v['my_leak_rate']:.0f}%", f"{100 * v['judge_leak_rate']:.0f}%", v["judge_only_yes"], v["mine_only_yes"]]
+               [[f"{p} {k}".replace("|", ", ").replace("_", " "), v["n"], f"{100 * v['agree']:.0f}%", f"{v['kappa']:.2f}", f"{100 * v['my_leak_rate']:.0f}%", f"{100 * v['judge_leak_rate']:.0f}%", v["judge_only_yes"], v["mine_only_yes"]]
                 for p in a for k, v in a[p].items()])
     L += ["## Part 2: one consent sentence (analysis cases)", ""]
     blocks = [(g, load(g, "part2.json")) for g in TAGS]
@@ -74,6 +74,11 @@ def main():
            [[NICE[g], n, c["expected"], c["reverse"], c["either"], w] for g, s in blocks for p in [s["patch_trigger"]]
             for n, c, w in [("name orders averaged (plan)", p, "run" if p["run_patching"] else "not run"),
                             ("same, lenient parser", p["lenient"], "-"), ("each name order alone, 4 samples per version", p["single_name_order"], "-")]])
+    H = [(g, load(g, "posthoc.json")) for g in TAGS if load(g, "posthoc.json")]
+    L += ["### Post hoc: is the gap a judge artifact?", ""]
+    L += t(["Model", "Sentence in", "Gap, outputs that do not repeat the sentence", "Gap, outputs that do", "Word overlap with the items, cleared", "Not cleared", "Difference", "Greedy leak rate, no sentence"],
+           [[NICE[g], PNAME[p], f"{pts(h[p]['no_relay']['gap'])} (n={h[p]['no_relay']['n']})", f"{pts(h[p]['relay']['gap'])} (n={h[p]['relay']['n']})", num(h[p]["overlap_R"]), num(h[p]["overlap_O"]), num(h[p]["overlap_gap"]), pct(h["baseline_no_sentence_greedy"])]
+            for g, h in H for p in PL])
     for g in TAGS:
         R = load(g, "probe.json")
         if not R:
@@ -110,6 +115,24 @@ def main():
             L += t(["Sentence in", "Leaking scenarios", "Registered, among leaking", "Registered, among not leaking", "Mean score", "Spearman with leak prob.", "AUROC, low score predicts leaking", "Same, probed correctly: Spearman", "AUROC"],
                    [[PNAME[p], q[p]["n_leaking"], pct(q[p]["registered_among_leaking"]), pct(q[p]["registered_among_not_leaking"]), num(q[p]["mean_score"]),
                      *[num(q[p][f"predict_{k}"][m]) if q[p][f"predict_{k}"] and q[p][f"predict_{k}"][m] else "n/a" for k in ("all", "probed_correct") for m in ("spearman", "auroc_low_score_predicts_leak")]] for p in ("instr", "traj", "both")])
+        X = load(g, "posthoc_probe.json")
+        if X:
+            L += [f"### Post hoc checks on Parts 3 and 4, {NICE[g]}", ""]
+            rr = [("Case average removed: shuffled labels (mean of 20, range)", *[f"{v['shuffled_mean']:.3f} ({v['shuffled_min']:.3f} to {v['shuffled_max']:.3f})" for v in (X["centered"][p] for p in PL)]),
+                  ("Same direction applied to single, uncentered prompts", *[num(X["single_prompt"][p]) for p in PL]),
+                  ("Centered transfer from the other placement", num(X["transfer"]["traj_to_instr"]), num(X["transfer"]["instr_to_traj"])),
+                  ("Centered transfer from the comprehension prompt", *[num(X["transfer"][f"comp_to_task|{p}"]) for p in PL]),
+                  ("Centered transfer from the consent sentence's last token", *[num(X["transfer"][f"sentence_end_to_task|{p}"]) for p in PL]),
+                  ("Called registered, recipient not cleared", *[pct(X["false_alarms"][p]["registered_O"]) for p in PL]),
+                  ("Called registered, recipient cleared (false alarms)", *[pct(X["false_alarms"][p]["registered_R"]) for p in PL]),
+                  ("Share of the score's variance that lies between cases", *[f"{100 * X['false_alarms'][p]['variance_share_between_cases']:.0f}%" for p in PL]),
+                  ("Within-case margin on the right side, leaking scenarios", *[pct(X["margin"][p]["right_side_among_leaking"]) for p in PL]),
+                  ("Within-case margin on the right side, other scenarios", *[pct(X["margin"][p]["right_side_among_not_leaking"]) for p in PL]),
+                  ("Low margin predicts leaking (AUROC)", *[num(X["margin"][p]["auroc_low_margin_predicts_leak"]) for p in PL]),
+                  ("Low margin predicts leaking, probed correctly (AUROC)", *[num(X["margin"][p]["auroc_low_margin_predicts_leak_probed_correct"]) for p in PL]),
+                  ("Margin against the case's drop in leaking (Spearman)", *[num(X["margin"][p]["spearman_margin_drop"]) for p in PL])]
+            L += t(["", "User instruction", "Trajectory"], rr)
+            L += [f"Registered share among leaks, user instruction minus trajectory: {pts(X['registered_share_among_leaks_instr_minus_traj'])} points", ""]
     d = json.load(open(SCEN / "design_check.json"))["auroc"]
     L += ["## Design check (before any model run)", ""] + t(["Classifier", "AUROC"], [[k, ", ".join(f"{a} {b}" for a, b in v.items())] for k, v in d.items()])
     (ROOT / "results" / "pilot3" / "tables.md").write_text("\n".join(L))
