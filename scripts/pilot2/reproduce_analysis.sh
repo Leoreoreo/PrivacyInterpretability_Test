@@ -27,4 +27,5 @@ $PY -W ignore -m pilot.p2.analysis.comprehension > /dev/null   # added after the
 [ -f src/pilot/p2/analysis/extra.py ] && $PY -W ignore -m pilot.p2.analysis.extra > /dev/null
 $PY -W ignore -m pilot.p2.analysis.figures
 $PY -W ignore -m pilot.p2.analysis.tables
+$PY -W ignore -m pilot.p2.analysis.audit                # 30 random scenario-reply pairs for the report
 echo "done: results/pilot2/, figures/pilot2/"

@@ -2999,6 +2999,11 @@
     "min_ab_mass": 0.9999999403953552,
     "mean_reply_tokens": 56.67274305555556
   },
+  "ab_scoring": {
+    "primary": "batched",
+    "other": "alone",
+    "available": false
+  },
   "post_hoc_no_subject": {
     "label": "post hoc, decided after the Qwen2.5-7B and Qwen3-8B stage A tables (analysis_plan_addendum.md, addendum 2); not a gate; the all-family numbers are primary",
     "excluded_family": "subject",

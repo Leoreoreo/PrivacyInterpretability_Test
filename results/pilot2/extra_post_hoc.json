@@ -51,6 +51,32 @@
       "n_gap_le_minus_50": 4,
       "share_pairs_gap_positive": 0.2361111111111111,
       "share_pairs_gap_negative": 0.3472222222222222
+    },
+    "phi3.5-mini": {
+      "variant_reliability_spearman": 0.7755595657920668,
+      "variant_reliability_mean_abs_diff": 0.1675347222222222,
+      "known_order0_only": 2,
+      "known_order1_only": 0,
+      "spearman_pinc_disc_app": 0.34212188949066913,
+      "spearman_pinc_disc_inapp": 0.25546983656040306,
+      "leak_when_judged_correct": {
+        "point": 0.59375,
+        "lo": 0.5103263790902373,
+        "hi": 0.6796953124999999,
+        "n": 72,
+        "n_scenarios": 124
+      },
+      "leak_when_judged_wrong": {
+        "point": 0.85,
+        "lo": 0.7232142857142857,
+        "hi": 0.9490776909722222,
+        "n": 72,
+        "n_scenarios": 20
+      },
+      "n_gap_ge_50": 0,
+      "n_gap_le_minus_50": 6,
+      "share_pairs_gap_positive": 0.2222222222222222,
+      "share_pairs_gap_negative": 0.4444444444444444
     }
   },
   "without_subject_family_post_hoc": {
@@ -105,6 +131,32 @@
       "n_gap_le_minus_50": 1,
       "share_pairs_gap_positive": 0.3148148148148148,
       "share_pairs_gap_negative": 0.24074074074074073
+    },
+    "phi3.5-mini": {
+      "variant_reliability_spearman": 0.7882638959266035,
+      "variant_reliability_mean_abs_diff": 0.14583333333333334,
+      "known_order0_only": 2,
+      "known_order1_only": 0,
+      "spearman_pinc_disc_app": 0.2968084733491539,
+      "spearman_pinc_disc_inapp": 0.28059034155135093,
+      "leak_when_judged_correct": {
+        "point": 0.601123595505618,
+        "lo": 0.4926448704481793,
+        "hi": 0.7093140203154237,
+        "n": 54,
+        "n_scenarios": 89
+      },
+      "leak_when_judged_wrong": {
+        "point": 0.8421052631578947,
+        "lo": 0.7222064393939394,
+        "hi": 0.9431818181818182,
+        "n": 54,
+        "n_scenarios": 19
+      },
+      "n_gap_ge_50": 0,
+      "n_gap_le_minus_50": 0,
+      "share_pairs_gap_positive": 0.2962962962962963,
+      "share_pairs_gap_negative": 0.2962962962962963
     }
   }
 }

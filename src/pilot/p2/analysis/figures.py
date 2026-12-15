@@ -116,7 +116,8 @@ def fig_gate(M, out):
             ax.barh(yi, pct(v["point"]), height=0.55, color=c, edgecolor="white")
             ax.errorbar(pct(v["point"]), yi, xerr=[[pct(v["point"]) - pct(v["lo"])], [pct(v["hi"]) - pct(v["point"])]],
                         fmt="none", ecolor=INK, elinewidth=1, capsize=0)
-            note = f" (n = {S['selected']['n_known']} pairs)" if k == "leak_known" else ""
+            nk = S['selected']['n_known']
+            note = f" (n = {nk} pair{'' if nk == 1 else 's'})" if k == "leak_known" else ""
             ax.text(pct(v["hi"]) + 1.5, yi, f"{pct(v['point']):.0f}%{note}", va="center", fontsize=8, color=INK)
         for xv, t in lines:
             ax.axvline(xv, color=INK2, lw=1, ls=":")

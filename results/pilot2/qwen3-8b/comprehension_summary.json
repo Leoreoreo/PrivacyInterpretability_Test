@@ -433,6 +433,10 @@
       }
     }
   },
+  "ab_scoring": {
+    "primary": "batched",
+    "other_available": false
+  },
   "post_hoc_no_subject": {
     "analysis_selected": {
       "n_scenarios": 216,

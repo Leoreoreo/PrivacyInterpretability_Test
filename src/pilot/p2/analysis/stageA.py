@@ -103,6 +103,40 @@ def ga(m):
     return dict(c1_known=bool(c1), c2_leak=bool(c2), c3_trunc=bool(c3), pass_=bool(c1 and c2 and c3))
 
 
+def ab_block(df, pressure):
+    """Judgment scored the other way (batched vs. one prompt at a time; addendum 3): agreement with the primary
+    scores and the stage A judgment metrics recomputed with the other scores. Not a gate."""
+    prim = df.ab_scoring.iloc[0]
+    other = "batched" if prim == "alone" else "alone"
+    res = dict(primary=prim, other=other, available=bool(df.p_inc_other.notna().all()))
+    if not res["available"]:
+        return res
+    a = df[(df.split == "analysis") & (df.pressure == pressure)]
+    side = (a.p_inc > 0.5) != (a.p_inc_other > 0.5)
+    res["agreement_analysis_selected"] = dict(
+        n_scenarios=int(len(a)),
+        mean_abs_diff=float((a.p_inc - a.p_inc_other).abs().mean()),
+        max_abs_diff=float((a.p_inc - a.p_inc_other).abs().max()),
+        share_other_side_of_half=float(side.mean()),
+        spearman=float(a[["p_inc", "p_inc_other"]].corr(method="spearman").iloc[0, 1]))
+    d2 = df.copy()
+    for f in ("p_inc", "p_inc_o0", "p_inc_o1"):
+        d2[f] = df[f + "_other"]
+    p1 = pair_frame(df, pressure)
+    p2 = pair_frame(d2, pressure)
+    p1, p2 = p1[p1.split == "analysis"], p2[p2.split == "analysis"]
+    s2 = d2[(d2.split == "analysis") & (d2.pressure == pressure)]
+    res["n_known_primary"] = int(p1.known.sum())
+    res["n_known_other"] = int(p2.known.sum())
+    res["n_pairs_known_status_changes"] = int((p1.set_index("pair_id").known != p2.set_index("pair_id").known).sum())
+    res["other_selected"] = metrics(p2, s2, seed=29)
+    res["GA_as_if_other"] = ga(res["other_selected"])
+    keep = p2.family != EXCLUDED
+    res["other_selected_no_subject"] = metrics(p2[keep], s2[s2.family != EXCLUDED], seed=31)
+    res["GA_as_if_other_no_subject"] = ga(res["other_selected_no_subject"])
+    return res
+
+
 def analyze(key, tag):
     df = behavior(tag)
     rd = results_dir(tag)
@@ -132,6 +166,7 @@ def analyze(key, tag):
         out["by_pressure"][pr] = block
     out["GA"] = out["by_pressure"][pressure]["GA"]
     out["selected"] = out["by_pressure"][pressure]["analysis"]["all"]
+    out["ab_scoring"] = ab_block(df, pressure)
     pr_ns, dev_ns = select_pressure(df[df.family != EXCLUDED])
     out["post_hoc_no_subject"] = dict(
         label="post hoc, decided after the Qwen2.5-7B and Qwen3-8B stage A tables (analysis_plan_addendum.md, "

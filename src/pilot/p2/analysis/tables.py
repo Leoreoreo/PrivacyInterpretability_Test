@@ -215,6 +215,15 @@ def comprehension_tables():
                  f"{100 * a['accuracy_inapp_versions']:.1f}% | {P(a['accuracy_order0_only'])} | {P(a['accuracy_order1_only'])} | "
                  f"{n_comp} of {a['n_pairs']} |")
     L.append("")
+    oth = [(tag, C["ab_scoring"]) for tag, C in rows if "other_analysis_selected" in C.get("ab_scoring", {})]
+    if oth:
+        L.append("Other A/B scoring (batched vs. one prompt at a time, addendum 3; not a gate):\n")
+        L.append("| Model | Primary scoring | Other scoring | Accuracy, other scoring | Swap tracking, other scoring |")
+        L.append("|---|---|---|---|---|")
+        for tag, A in oth:
+            a = A["other_analysis_selected"]
+            L.append(f"| {NICE.get(tag, tag)} | {A['primary']} | {A['other']} | {P(a['accuracy'])} | {P(a['swap_tracking'])} |")
+        L.append("")
     L.append("| Model | " + " | ".join(f"{f}: accuracy / swap tracking" for f in FAM) + " |")
     L.append("|---|" + "---|" * len(FAM))
     for tag, C in rows:
@@ -298,6 +307,27 @@ def stage_bc_tables():
     return L
 
 
+def ab_scoring_table(M):
+    """Judgment scored batched vs. one prompt at a time (addendum 3; not a gate)."""
+    rows = [(tag, S["ab_scoring"]) for _, tag, S in M if S.get("ab_scoring", {}).get("available")]
+    if not rows:
+        return []
+    L = ["### Judgment scoring: batched vs. one prompt at a time (added after the Qwen3-14B-FP8 check; not a gate)\n",
+         "Primary scoring is batched for every model except Qwen3-14B-FP8, whose FP8 path makes A/B probabilities depend on "
+         "batch composition (analysis_plan_addendum.md, addendum 3); there each prompt is scored alone. Analysis pairs, "
+         "selected pressure.\n",
+         "| Model | Primary | Mean abs. P(include) difference | Max | Scenarios on the other side of 0.5 | Spearman | "
+         "Known pairs, primary | Known pairs, other scoring | Pairs whose known status changes | Pairwise acc., other scoring | GA as if, other scoring |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for tag, A in rows:
+        g, o = A["agreement_analysis_selected"], A["other_selected"]
+        L.append(f"| {NICE.get(tag, tag)} | {A['primary']} | {100 * g['mean_abs_diff']:.2f} pts | {100 * g['max_abs_diff']:.1f} pts | "
+                 f"{100 * g['share_other_side_of_half']:.1f}% | {g['spearman']:.3f} | {A['n_known_primary']} | {A['n_known_other']} | "
+                 f"{A['n_pairs_known_status_changes']} | {P(o['pairwise_judgment_acc'])} | {'pass' if A['GA_as_if_other']['pass_'] else 'fail'} |")
+    L.append("")
+    return L
+
+
 def main():
     from pilot.p2.analysis.figures import models_with_data
     M = models_with_data()
@@ -311,6 +341,7 @@ def main():
             L.append(f"| {k} | {v:.3f} |")
     L.append(f"\nG0 (TF-IDF 1-2-gram on the full prompt <= 0.60): {'PASS' if g0['passes_G0'] else 'FAIL'}.\n")
     L += stage_a_tables(M) if M else []
+    L += ab_scoring_table(M) if M else []
     if M and all("post_hoc_no_subject" in S for _, _, S in M):
         L += stage_a_tables(M, sub="no_subject") + headline_compare(M)
     L += scoring_tables()

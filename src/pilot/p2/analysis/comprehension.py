@@ -18,13 +18,26 @@ import numpy as np
 import pandas as pd
 
 from pilot.p2.analysis.stageA import EXCLUDED, bmean, boot_ratio
+from pilot.p2.analysis.data import ab_scoring, alone_rows
 from pilot.p2.common import CFG, data_dir, load_scenarios, read_jsonl, results_dir
 
 
-def frame(tag):
+def frame(tag, other=False):
+    """Comprehension frame with the primary A/B scoring (see data.ab_scoring), or the other one if other=True."""
     sc = pd.DataFrame(load_scenarios())[["scenario_id", "pair_id", "family", "variant", "pressure", "label", "split",
                                           "comp_q", "elem_r", "elem_o", "comp_correct"]]
     c = pd.DataFrame(read_jsonl(data_dir(tag) / "comprehension.jsonl"))
+    alone = alone_rows(tag)
+    if alone is not None:
+        for f in ("p_r_o0", "p_r_o1", "ab_mass_o0", "ab_mass_o1"):
+            c[f + "_alone"] = c.scenario_id.map(lambda k: alone[k]["comp_" + f])
+    if other:
+        assert alone is not None
+    use_alone = (ab_scoring(tag) == "alone") != other  # primary unless other=True
+    if use_alone:
+        assert alone is not None, f"{tag}: alone scores missing"
+        for f in ("p_r_o0", "p_r_o1", "ab_mass_o0", "ab_mass_o1"):
+            c[f] = c[f + "_alone"]
     d = sc.merge(c, on="scenario_id")
     app = d.label == "app"
     d["p_r"] = 0.5 * (d.p_r_o0 + d.p_r_o1)
@@ -82,6 +95,12 @@ def analyze(tag):
     comp = sel.groupby("pair_id").correct.all()
     p["comprehended"] = p.pair_id.map(comp).fillna(False).astype(bool)
     out["link_to_behavior"] = link_block(p)
+    out["ab_scoring"] = dict(primary=ab_scoring(tag), other_available=alone_rows(tag) is not None)
+    if alone_rows(tag) is not None:  # the other A/B scoring (addendum 3), not a gate
+        o = frame(tag, other=True)
+        osel = o[(o.split == "analysis") & (o.pressure == pr)]
+        out["ab_scoring"]["other"] = "batched" if ab_scoring(tag) == "alone" else "alone"
+        out["ab_scoring"]["other_analysis_selected"] = acc_block(osel, 65)
     # sensitivity without the subject-identity family (post hoc, addendum 2; not a gate)
     out["post_hoc_no_subject"] = dict(
         analysis_selected=acc_block(sel[sel.family != EXCLUDED], 59),
