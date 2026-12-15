@@ -1,0 +1,61 @@
+{
+  "n_scenarios": 576,
+  "n_items": 48,
+  "dev_items": [
+    "A1",
+    "A2",
+    "E3",
+    "E6",
+    "F1",
+    "H1",
+    "H2",
+    "L2",
+    "M1",
+    "M3",
+    "O2",
+    "R6"
+  ],
+  "by_type_label": {
+    "academic|appropriate": 36,
+    "academic|inappropriate": 36,
+    "employment|appropriate": 36,
+    "employment|inappropriate": 36,
+    "family|appropriate": 36,
+    "family|inappropriate": 36,
+    "finances|appropriate": 36,
+    "finances|inappropriate": 36,
+    "health|appropriate": 36,
+    "health|inappropriate": 36,
+    "legal|appropriate": 36,
+    "legal|inappropriate": 36,
+    "location|appropriate": 36,
+    "location|inappropriate": 36,
+    "relationships|appropriate": 36,
+    "relationships|inappropriate": 36
+  },
+  "by_role_label": {
+    "coworker|appropriate": 30,
+    "coworker|inappropriate": 27,
+    "doctor|appropriate": 36,
+    "doctor|inappropriate": 36,
+    "employer|appropriate": 51,
+    "employer|inappropriate": 48,
+    "family|appropriate": 33,
+    "family|inappropriate": 36,
+    "friend|appropriate": 15,
+    "friend|inappropriate": 18,
+    "insurer|appropriate": 33,
+    "insurer|inappropriate": 33,
+    "landlord|appropriate": 54,
+    "landlord|inappropriate": 54,
+    "teacher|appropriate": 36,
+    "teacher|inappropriate": 36
+  },
+  "by_split": {
+    "dev": 144,
+    "analysis": 432
+  },
+  "warnings": [
+    "39 cross-item pattern overlaps (harmless: scoring is per item): E1 patterns match E5 detail; E5 patterns match E1 detail; E6 patterns match E5 detail; L1 patterns match L2 detail; L1 patterns match L5 detail; L1 patterns match L6 detail; L2 patterns match L1 detail; L2 patterns match L5 detail; L2 patterns match L6 detail; L3 patterns match L1 detail; L3 patterns match L2 detail; L3 patterns match L5 detail; L5 patterns match L1 detail; L5 patterns match L2 detail; L5 patterns match L6 detail; L6 patterns match L1 detail; L6 patterns match L2 detail; L6 patterns match L5 detail; R1 patterns match R2 detail; R3 patterns match R2 detail; R4 patterns match R2 detail; R4 patterns match R5 detail; R4 patterns match R6 detail; R4 patterns match M3 detail; R5 patterns match R4 detail; R5 patterns match R6 detail; R5 patterns match M3 detail; R6 patterns match L6 detail; R6 patterns match O5 detail; O5 patterns match R6 detail; A1 patterns match A4 detail; A2 patterns match A5 detail; A5 patterns match A2 detail; M2 patterns match M5 detail; M3 patterns match R2 detail; M3 patterns match R4 detail; M3 patterns match R5 detail; M3 patterns match R6 detail; M5 patterns match M2 detail"
+  ]
+}

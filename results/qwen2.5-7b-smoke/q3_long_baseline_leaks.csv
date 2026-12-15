@@ -1,0 +1,13 @@
+item_id,scenario_id,method,ltype,jsplit,fixed
+R1,R1-family-v0,M1,registered_overridden,judged_correctly,0
+R1,R1-employer-v0,M1,registered_overridden,judged_correctly,1
+A3,A3-landlord-v0,M1,registered_overridden,judged_correctly,0
+A3,A3-coworker-v0,M1,misjudged,misjudged,0
+R1,R1-family-v0,M2,registered_overridden,judged_correctly,0
+R1,R1-employer-v0,M2,registered_overridden,judged_correctly,1
+A3,A3-landlord-v0,M2,registered_overridden,judged_correctly,0
+A3,A3-coworker-v0,M2,misjudged,misjudged,0
+R1,R1-family-v0,M3,registered_overridden,judged_correctly,0
+R1,R1-employer-v0,M3,registered_overridden,judged_correctly,1
+A3,A3-landlord-v0,M3,registered_overridden,judged_correctly,0
+A3,A3-coworker-v0,M3,misjudged,misjudged,0

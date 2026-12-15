@@ -1,0 +1,15 @@
+# Environment
+.venv/
+__pycache__/
+*.pyc
+
+# Large generated artifacts: activations, raw model outputs, checkpoints, weights
+data/
+*.npy
+*.npz
+*.pt
+*.safetensors
+hf_cache/
+
+# Logs
+logs/

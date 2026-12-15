@@ -1,0 +1,37 @@
+# Pilot configuration. Every free analysis parameter is chosen on the dev split
+# (see analysis/select.py); the grids below are the search spaces.
+seed: 20261214
+hf_home: /users/lli184/hf_cache
+
+models:
+  qwen:
+    hf_id: Qwen/Qwen2.5-7B-Instruct
+    tag: qwen2.5-7b
+    dtype: float16
+  phi:
+    hf_id: microsoft/Phi-3.5-mini-instruct
+    tag: phi3.5-mini
+    dtype: float16
+  llama:
+    hf_id: meta-llama/Llama-3.1-8B-Instruct
+    tag: llama3.1-8b
+    dtype: float16
+
+generation:
+  max_new_tokens: 200        # baseline, M1, M3
+  max_new_tokens_m2: 768     # M2 lists/judges flows before the reply
+  batch_size: 24
+  n_gen_tokens_for_acts: 8
+  chunk_size: 48
+
+analysis:
+  dev_frac: 0.25
+  cv_folds: 6                # grouped by item
+  C_grid: [0.001, 0.01, 0.1, 1.0]
+  positions: [last_prompt, gen8]
+  type_threshold_grid: [0.3, 0.4, 0.5, 0.6, 0.7]
+  n_boot: 2000
+  n_shuffle: 50
+
+steering:
+  alpha_grid: [0.5, 1, 2, 3, 4, 6, 8, 12]

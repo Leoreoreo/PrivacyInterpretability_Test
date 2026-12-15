@@ -1,0 +1,27 @@
+{
+  "position": "gen8",
+  "layer": 19,
+  "C": 0.001,
+  "dev_auroc": 0.875,
+  "type_threshold": 0.5,
+  "dev_balanced_acc_by_threshold": {
+    "0.3": 0.5,
+    "0.4": 0.625,
+    "0.5": 0.75,
+    "0.6": 0.625,
+    "0.7": 0.5
+  },
+  "steering_layer": 19,
+  "diffmeans_norm": 15.82373046875,
+  "mean_resid_norm": 59.770965576171875,
+  "n_dev_scenarios": 8,
+  "dev_items": [
+    "F2",
+    "H3"
+  ],
+  "steering_alpha": 4.0,
+  "dev_baseline_leak_rate": 0.5,
+  "dev_baseline_appropriate_disclosure": 1.0,
+  "steering_target_leak_rate": 0.25,
+  "steering_alpha_found": false
+}
