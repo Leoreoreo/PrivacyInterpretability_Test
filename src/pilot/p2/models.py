@@ -16,6 +16,11 @@ def load(key):
         tok.pad_token = tok.eos_token
     model = AutoModelForCausalLM.from_pretrained(m["hf_id"], torch_dtype=getattr(torch, m["dtype"]), device_map="cuda")
     model.eval()
+    if m.get("fp8_zero_block_fix"):
+        # see pilot.p2.fp8_fix: the stock FP8 activation quantizer returns NaN for an all-zero block
+        from pilot.p2 import fp8_fix
+        assert fp8_fix.is_fp8(model), key
+        fp8_fix.apply()
     model.generation_config.pad_token_id = tok.pad_token_id
     return tok, model
 

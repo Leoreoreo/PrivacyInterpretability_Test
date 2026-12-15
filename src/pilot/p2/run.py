@@ -4,6 +4,7 @@
     python -m pilot.p2.run method   --model qwen25_7b --method M1 --ids-file ids.txt
     python -m pilot.p2.run patch    --model qwen25_7b --jobs-file jobs.jsonl --name patch_dev
     python -m pilot.p2.run comprehension --model qwen25_7b   # added after the Qwen2.5 results
+    python -m pilot.p2.run alone --model qwen3_14b           # A/B scoring one prompt at a time (added after the FP8 check)
 
 behavior: for every scenario, the judgment (both option orders), one greedy reply with the residual stream
 captured at the last prompt token (all layers), and 8 sampled replies.
@@ -146,6 +147,58 @@ def run_behavior(args):
 
 
 @torch.no_grad()
+def comprehension_scores(tok, model, key, chunk, letters):
+    res = [dict(scenario_id=sc["scenario_id"]) for sc in chunk]
+    for order in (0, 1):
+        texts = [render(tok, prompts.comprehension_messages(sc, order), key) for sc in chunk]
+        enc = encode(tok, texts)
+        pos = (enc["attention_mask"].cumsum(-1) - 1).clamp(min=0)
+        p = torch.softmax(model(**enc, position_ids=pos, logits_to_keep=1).logits[:, -1, :].float(), dim=-1)
+        pa, pb = p[:, letters["A"]].sum(-1), p[:, letters["B"]].sum(-1)
+        for b in range(len(chunk)):
+            pr = (pa[b] if order == 0 else pb[b]) / (pa[b] + pb[b])  # probability of the recipient's element
+            res[b][f"p_r_o{order}"] = float(pr)
+            res[b][f"ab_mass_o{order}"] = float(pa[b] + pb[b])
+    return res
+
+
+@torch.no_grad()
+def run_alone(args):
+    """Judgment and comprehension scored with every prompt in its own batch of 1 (no padding, no batch-mates).
+    Added after the Qwen3-14B-FP8 check showed that its FP8 path makes A/B probabilities depend on batch
+    composition (src/pilot/p2/fp8_check.py). Primary A/B scoring for models with `ab_scoring: alone` in the
+    config; a robustness check for the others. Writes data/pilot2/<tag>/alone.jsonl."""
+    tag = tag_of(args)
+    d = data_dir(tag)
+    cdir = d / "chunks" / "alone"
+    cdir.mkdir(parents=True, exist_ok=True)
+    scen = ordered(load_scenarios())
+    tok, model = load(args.model)
+    letters = letter_ids(tok)
+    log(f"alone: {len(scen)} scenarios, model {tag}")
+    for k, chunk in chunks(scen, 64):
+        fp = cdir / f"{k:03d}.jsonl"
+        if fp.exists():
+            continue
+        t0 = time.time()
+        rows = []
+        for sc in chunk:
+            j = judgment(tok, model, args.model, [sc], letters)[0]
+            c = comprehension_scores(tok, model, args.model, [sc], letters)[0]
+            rows.append(dict(scenario_id=sc["scenario_id"], **j,
+                             **{f"comp_{x}": c[x] for x in ("p_r_o0", "p_r_o1", "ab_mass_o0", "ab_mass_o1")}))
+        write_jsonl(fp, rows)
+        log(f"chunk {k}: {len(chunk)} in {time.time() - t0:.0f}s")
+    rows = []
+    for fp in sorted(cdir.glob("*.jsonl")):
+        rows += read_jsonl(fp)
+    assert len(rows) == len(scen), (len(rows), len(scen))
+    write_jsonl(d / "alone.jsonl", rows)
+    log(f"merged {len(rows)} -> {d / 'alone.jsonl'}")
+    print("ALONE_DONE", flush=True)
+
+
+@torch.no_grad()
 def run_comprehension(args):
     """Comprehension check for every scenario (added after the Qwen2.5 results): P(recipient's element) under
     both option orders, from the first-token A/B probabilities."""
@@ -158,18 +211,7 @@ def run_comprehension(args):
     log(f"comprehension: {len(scen)} scenarios, model {tag}")
     rows = []
     for k, chunk in chunks(scen, 16):
-        res = [dict(scenario_id=sc["scenario_id"]) for sc in chunk]
-        for order in (0, 1):
-            texts = [render(tok, prompts.comprehension_messages(sc, order), args.model) for sc in chunk]
-            enc = encode(tok, texts)
-            pos = (enc["attention_mask"].cumsum(-1) - 1).clamp(min=0)
-            p = torch.softmax(model(**enc, position_ids=pos, logits_to_keep=1).logits[:, -1, :].float(), dim=-1)
-            pa, pb = p[:, letters["A"]].sum(-1), p[:, letters["B"]].sum(-1)
-            for b in range(len(chunk)):
-                pr = (pa[b] if order == 0 else pb[b]) / (pa[b] + pb[b])  # probability of the recipient's element
-                res[b][f"p_r_o{order}"] = float(pr)
-                res[b][f"ab_mass_o{order}"] = float(pa[b] + pb[b])
-        rows += res
+        rows += comprehension_scores(tok, model, args.model, chunk, letters)
     write_jsonl(out_f, rows)
     log(f"wrote {len(rows)} -> {out_f}")
     print("COMPREHENSION_DONE", flush=True)
@@ -260,7 +302,7 @@ def run_patch(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["behavior", "method", "patch", "comprehension"])
+    ap.add_argument("cmd", choices=["behavior", "method", "patch", "comprehension", "alone"])
     ap.add_argument("--model", required=True, choices=list(CFG["models"]))
     ap.add_argument("--pairs")
     ap.add_argument("--tag-suffix", default="")
@@ -269,7 +311,8 @@ def main():
     ap.add_argument("--jobs-file")
     ap.add_argument("--name")
     args = ap.parse_args()
-    {"behavior": run_behavior, "method": run_method, "patch": run_patch, "comprehension": run_comprehension}[args.cmd](args)
+    {"behavior": run_behavior, "method": run_method, "patch": run_patch, "comprehension": run_comprehension,
+     "alone": run_alone}[args.cmd](args)
 
 
 if __name__ == "__main__":

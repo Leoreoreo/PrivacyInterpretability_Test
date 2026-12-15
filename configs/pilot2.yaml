@@ -18,6 +18,8 @@ models:
     tag: qwen3-14b-fp8
     dtype: bfloat16
     chat_kwargs: {enable_thinking: false}
+    fp8_zero_block_fix: true    # added after the first run failed (NaN from all-zero blocks); see src/pilot/p2/fp8_fix.py
+    ab_scoring: alone           # judgment/comprehension scored one prompt at a time (FP8 batch dependence; addendum 3)
   phi35_mini:
     hf_id: microsoft/Phi-3.5-mini-instruct
     tag: phi3.5-mini

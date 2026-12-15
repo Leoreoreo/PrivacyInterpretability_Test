@@ -74,3 +74,27 @@ both with all four families and without the subject-identity family (54 analysis
   dev pairs; what the selection rule would pick on dev pairs without the subject family is shown for information.
 - "GA as if" applies the unchanged GA thresholds (known share >= 60% and >= 40 known pairs; leak on known pairs in
   [20%, 80%]; truncation < 5%) to the 54-pair subset. It is descriptive and is not a gate result.
+
+# Addendum 3: Qwen3-14B-FP8 numerical fix and one-prompt-at-a-time A/B scoring (recorded 2026-12-15 02:53 EST)
+
+**Added before any Qwen3-14B-FP8 stage A result.** What I had seen of that model at this point: the FP8 check
+(`src/pilot/p2/fp8_check.py`, output in `data/pilot2/qwen3-14b-fp8/fp8_check.json`) and a follow-up debug, which
+showed order-0 judgment probabilities for 8 dev scenarios and 4 sampled replies on dev scenarios. Phi-3.5-mini's
+behavior and comprehension runs had finished, but I had not analyzed or read them.
+
+1. **Crash and fix.** The first Qwen3-14B-FP8 run crashed in sampling (NaN probabilities). Cause: transformers'
+   FP8 activation quantizer divides by max|x|/448, which is 0 for an all-zero 128-value block (attention output
+   at left-padding positions), giving NaN that reaches real tokens through attention. Fix (`src/pilot/p2/fp8_fix.py`):
+   floor the block maximum at 1e-10. Check: with the stock kernel 7 of 8 padded prompts were NaN; with the fix none
+   were, and prompts run alone give bit-identical outputs with and without the fix.
+2. **Batch dependence.** Even with the fix, the FP8 model's outputs depend on which prompts share the batch (also
+   for the one prompt that had no padding): last-token residual differences of 8-17% (relative) between batched and
+   alone runs, and order-0 judgment P(A) differences up to 0.72 on 2 of 8 prompts. Same test on Qwen3-8B (bf16):
+   2-5% residual differences and judgment differences of at most 0.0004. FP8 activations keep 3 mantissa bits, so
+   the tiny kernel-level differences between batch shapes flip roundings and grow through the layers.
+3. **Decision.** For Qwen3-14B-FP8 the primary judgment and comprehension scores are computed with every prompt
+   alone (batch of 1), so a scenario's score does not depend on its batch-mates (`python -m pilot.p2.run alone`).
+   The batched scores from the behavior and comprehension runs are kept and reported as a robustness row. For the
+   other three models the batched scores stay primary (as run) and the alone scores are a robustness row.
+   Generation stays batched for every model (sampled disclosure is a stochastic measure already; the FP8 noise in
+   it is a limitation reported, not removed). No gate, threshold or definition changes.
