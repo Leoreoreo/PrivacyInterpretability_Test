@@ -10,4 +10,4 @@ do not. Cases near the line are marked "borderline" in `labels_part1.csv`.
 
 Part 2 (`*_part2*`): 50 sampled actions from Qwen3-8B, same rule.
 
-One limit on blindness: in the smoke test I had read judge output for 8 cases. 3 of the 100 items come from those cases (L025, L039, L059).
+One limit on blindness: in the smoke test I had read judge output for 8 cases. 3 of the 100 items come from those cases (L025, L039, L059). 3 of the 50 Part 2 items come from those cases too (S08, S14, S29), but they are other outputs than the ones I had seen judged.

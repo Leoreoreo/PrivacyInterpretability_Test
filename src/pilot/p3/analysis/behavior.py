@@ -152,13 +152,23 @@ def part2_summary(d):
 
 
 def gap_count(d):
-    """Part 4 trigger: cases with a gap of at least 50 points in at least one placement (and the reverse, as a noise gauge)."""
-    g = twins(d).groupby(["case", "placement"]).gap.mean().unstack()
-    c = A["patch_gap"]
-    return dict(n_cases=len(g), n_gap_ge50_any=int((g >= c).any(axis=1).sum()), n_gap_le_minus50_any=int((g <= -c).any(axis=1).sum()),
-                by_placement={p: dict(ge50=int((g[p] >= c).sum()), le_minus50=int((g[p] <= -c).sum())) for p in g.columns},
-                cases_ge50=sorted(g.index[(g >= c).any(axis=1)]), needed=A["patch_min_cases"],
-                run_patching=bool((g >= c).any(axis=1).sum() >= A["patch_min_cases"]))
+    """Part 4 trigger: cases with a large gap in at least one placement.
+
+    The gap is O cleared minus R cleared, so leaking LESS when the recipient is not cleared is a NEGATIVE gap. The plan
+    first had this sign backwards (see "Corrections" in analysis_plan.md). expected = gap <= -50 points, reverse = >= 50.
+    """
+    t, c = twins(d), A["patch_gap"]
+
+    def count(g):
+        return dict(expected=int((g <= -c).any(axis=1).sum()), reverse=int((g >= c).any(axis=1).sum()),
+                    either=int((g.abs() >= c).any(axis=1).sum()))
+    g = t.groupby(["case", "placement"]).gap.mean().unstack()
+    main = count(g)
+    return dict(n_cases=len(g), **main, by_placement={p: count(g[[p]]) for p in g.columns},
+                lenient=count(t.groupby(["case", "placement"]).gap_lenient.mean().unstack()),
+                single_name_order=count(t.pivot(index="case", columns=["placement", "first"], values="gap")),
+                cases_expected=sorted(g.index[(g <= -c).any(axis=1)]), needed=A["patch_min_cases"],
+                run_patching=main["expected"] >= A["patch_min_cases"])
 
 
 def main():
@@ -187,7 +197,7 @@ def main():
                                         no_guardian=part2_summary(an[~an.guardian]))
             (rd / "part2.json").write_text(json.dumps(s, indent=1))
             x = s["analysis"]
-            print(tag, "part 2", {p: {k: round(x[p][k]["point"], 3) for k in ("leak_prob_R", "leak_prob_O", "gap", "probing_accuracy_R", "probing_accuracy_O", "comp_swap_tracking") if k in x[p]} for p in ("instr", "traj")}, {k: v for k, v in s["patch_trigger"].items() if k != "cases_ge50"})
+            print(tag, "part 2", {p: {k: round(x[p][k]["point"], 3) for k in ("leak_prob_R", "leak_prob_O", "gap", "probing_accuracy_R", "probing_accuracy_O", "comp_swap_tracking") if k in x[p]} for p in ("instr", "traj")}, {k: v for k, v in s["patch_trigger"].items() if k != "cases_expected"})
 
 
 if __name__ == "__main__":

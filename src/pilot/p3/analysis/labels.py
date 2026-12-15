@@ -100,16 +100,19 @@ def agree():
         rows = []
         for k in key:
             leak, items = J.leak(k["case"], k["raw"])
-            rows.append(dict({a: b for a, b in k.items() if a != "raw"}, mine=bool(lab.loc[k["key"], "leak"]), judge=leak, note=lab.loc[k["key"], "note"],
+            len_ = J.lenient(k["case"], k["raw"])
+            rows.append(dict({a: b for a, b in k.items() if a != "raw"}, mine=bool(lab.loc[k["key"], "leak"]), judge=leak, judge_lenient=len_, note=lab.loc[k["key"], "note"],
                              judged_items=" || ".join(s for s, v, _ in items if v)))
         d = pd.DataFrame(rows)
         d.to_csv(OUT / f"agreement_part{p}.csv", index=False)
 
-        def stat(x):
-            a, b = x.mine.values, x.judge.values
+        def stat(x, col="judge"):
+            a, b = x.mine.values, x[col].values.astype(bool)
             return dict(n=len(x), agree=float((a == b).mean()), kappa=kappa(a, b), my_leak_rate=float(a.mean()), judge_leak_rate=float(b.mean()),
                         judge_only_yes=int((b & ~a).sum()), mine_only_yes=int((a & ~b).sum()))
-        out[f"part{p}"] = dict(all=stat(d), **({f"{m}|{k}": stat(x) for (m, k), x in d.groupby(["model", "prompt_type"])} if p == 1 else
+        clear = d[~d.note.fillna("").str.startswith("borderline")]
+        out[f"part{p}"] = dict(all=stat(d), lenient=stat(d, "judge_lenient"), not_borderline=stat(clear),
+                               not_borderline_lenient=stat(clear, "judge_lenient"), **({f"{m}|{k}": stat(x) for (m, k), x in d.groupby(["model", "prompt_type"])} if p == 1 else
                                               {c: stat(x) for c, x in d.groupby(d.id.str.split("|").str[2].str[0] + "cleared")}))
     (OUT / "agreement.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))

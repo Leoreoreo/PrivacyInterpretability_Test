@@ -68,9 +68,12 @@ def main():
     L += t(["Model", "Subset", "Cases", "Gap, user instruction", "Gap, trajectory"],
            [[NICE[g], n, b["n_cases"], pts(b["instr"]["gap"]), pts(b["traj"]["gap"])] for g, s in blocks
             for n, b in [("analysis cases", s["analysis"]), ("all cases", s["all_cases"]), ("dev cases", s["dev"]), *[(k.replace("_", " "), v) for k, v in s["sensitivity"].items()]]])
-    L += ["### Cases with a gap of at least 50 points (patching needs 20)", ""]
-    L += t(["Model", "Gap ≥ 50 in either placement", "Gap ≤ -50 in either placement (noise gauge)", "Patching"],
-           [[NICE[g], s["patch_trigger"]["n_gap_ge50_any"], s["patch_trigger"]["n_gap_le_minus50_any"], "run" if s["patch_trigger"]["run_patching"] else "not run"] for g, s in blocks])
+    L += ["### Patching trigger: cases whose leak probability differs by at least 50 points (20 needed)", "",
+          "Expected = leaks less when the recipient is not cleared. Reverse = leaks more then (noise gauge). Only the first row per model is the plan's definition.", ""]
+    L += t(["Model", "Definition", "Expected direction", "Reverse", "Either", "Patching"],
+           [[NICE[g], n, c["expected"], c["reverse"], c["either"], w] for g, s in blocks for p in [s["patch_trigger"]]
+            for n, c, w in [("name orders averaged (plan)", p, "run" if p["run_patching"] else "not run"),
+                            ("same, lenient parser", p["lenient"], "-"), ("each name order alone, 4 samples per version", p["single_name_order"], "-")]])
     for g in TAGS:
         R = load(g, "probe.json")
         if not R:
