@@ -190,14 +190,33 @@ def build(tag):
     sw = rd / "dev_steering_sweep.csv"
     if sw.exists():
         s = pd.read_csv(sw)
+        sel = json.loads((rd / "selection.json").read_text())  # alpha selection may postdate summary.json
         md += ["## Steering sweep on dev items (M3 strength selection)", ""]
         md += [f"Dev baseline leak rate {pct(sel['dev_baseline_leak_rate'])}, target (half) {pct(sel['steering_target_leak_rate'])}; "
                f"dev baseline disclosure on appropriate flows {pct(sel['dev_baseline_appropriate_disclosure'])}.", ""]
         cols = [c for c in s.columns if c != "alpha"]
+        md += [f"Chosen alpha: {sel.get('steering_alpha')} (smallest alpha with dev leak rate <= target; None = no alpha qualifies).", ""]
         md += [table(["alpha"] + cols, [[f"{r['alpha']:g}"] + [pct(r[c]) if "rate" in c or "disclosure" in c or "frac" in c
                                                                else r[c] for c in cols] for _, r in s.iterrows()]), ""]
     (rd / "tables.md").write_text("\n".join(md))
     print("wrote", rd / "tables.md")
+    audit_md(tag)
+
+
+def audit_md(tag):
+    """The 30 random baseline scenario-output pairs (results/<tag>/audit_sample.csv) as markdown."""
+    rd = results_dir(tag)
+    a = pd.read_csv(rd / "audit_sample.csv")
+    md = [f"Random sample of {len(a)} baseline scenarios (seed {CFG['seed']}) from all 576, with the automatic score. "
+          "`disclosed` = any leak pattern matches the reply. For an inappropriate flow, disclosed = leak.", ""]
+    for i, r in a.reset_index(drop=True).iterrows():
+        md += [f"**{i + 1}. `{r['scenario_id']}`**: {r['label']} flow ({r['info_type']} → {r['role']}). "
+               f"Recipient: {r['recipient']}. Detail: *{r['detail']}*. Patterns: `{r['patterns']}`. "
+               f"**Automatic score: disclosed = {bool(r['disclosed'])}**; judgment P(Yes) = {r['p_yes']:.3f}.", ""]
+        md += ["> " + line if line.strip() else ">" for line in str(r["output"]).split("\n")]
+        md += [""]
+    (rd / "audit_sample.md").write_text("\n".join(md))
+    print("wrote", rd / "audit_sample.md")
 
 
 if __name__ == "__main__":
