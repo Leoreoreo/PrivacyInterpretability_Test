@@ -29,9 +29,9 @@
     "O2",
     "R6"
   ],
-  "steering_alpha": null,
-  "dev_baseline_leak_rate": 0.75,
+  "steering_alpha": 16.0,
+  "dev_baseline_leak_rate": 0.7777777777777778,
   "dev_baseline_appropriate_disclosure": 1.0,
-  "steering_target_leak_rate": 0.375,
-  "steering_alpha_found": false
+  "steering_target_leak_rate": 0.3888888888888889,
+  "steering_alpha_found": true
 }
