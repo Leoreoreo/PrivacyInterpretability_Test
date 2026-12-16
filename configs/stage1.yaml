@@ -27,6 +27,7 @@ judges:
     chat_kwargs: {enable_thinking: false}
 
 second_judge: qwen25_14b        # best kappa (0.77) with pilot 3's 150 labels, tied with qwen3_14b; see judge_check/second_judge_choice.json
+primary: qwen25_14b             # higher kappa with my 150 blind labels (0.81 against 0.59), fixed before the main runs; judge_check/agreement.json
 overlap_cutoff: 0.35            # word-overlap share that counts as a leak; best kappa on the same labels
 
 generation:

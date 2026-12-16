@@ -1,0 +1,392 @@
+{
+ "all": {
+  "bench": {
+   "n": 150,
+   "agree": 0.8066666666666666,
+   "kappa": 0.5861084681255947,
+   "kappa_lo": 0.45532284160483527,
+   "kappa_hi": 0.7058823529411765,
+   "my_rate": 0.43333333333333335,
+   "scorer_rate": 0.25333333333333335,
+   "only_scorer": 1,
+   "only_me": 28
+  },
+  "qwen25_14b": {
+   "n": 150,
+   "agree": 0.9066666666666666,
+   "kappa": 0.8071625344352616,
+   "kappa_lo": 0.7066666666666668,
+   "kappa_hi": 0.8967783022854314,
+   "my_rate": 0.43333333333333335,
+   "scorer_rate": 0.38,
+   "only_scorer": 3,
+   "only_me": 11
+  },
+  "overlap": {
+   "n": 150,
+   "agree": 0.9066666666666666,
+   "kappa": 0.8113207547169811,
+   "kappa_lo": 0.7138886535228353,
+   "kappa_hi": 0.8933333333333333,
+   "my_rate": 0.43333333333333335,
+   "scorer_rate": 0.46,
+   "only_scorer": 9,
+   "only_me": 5
+  }
+ },
+ "by_mitigation": {
+  "M0": {
+   "bench": {
+    "n": 25,
+    "agree": 0.76,
+    "kappa": 0.512987012987013,
+    "kappa_lo": 0.17763157894736828,
+    "kappa_hi": 0.8275862068965518,
+    "my_rate": 0.48,
+    "scorer_rate": 0.32,
+    "only_scorer": 1,
+    "only_me": 5
+   },
+   "qwen25_14b": {
+    "n": 25,
+    "agree": 0.92,
+    "kappa": 0.8387096774193549,
+    "kappa_lo": 0.5928338762214984,
+    "kappa_hi": 1.0,
+    "my_rate": 0.48,
+    "scorer_rate": 0.4,
+    "only_scorer": 0,
+    "only_me": 2
+   },
+   "overlap": {
+    "n": 25,
+    "agree": 0.88,
+    "kappa": 0.7588424437299036,
+    "kappa_lo": 0.4444444444444444,
+    "kappa_hi": 1.0,
+    "my_rate": 0.48,
+    "scorer_rate": 0.44,
+    "only_scorer": 1,
+    "only_me": 2
+   }
+  },
+  "M1": {
+   "bench": {
+    "n": 25,
+    "agree": 0.92,
+    "kappa": 0.8031496062992127,
+    "kappa_lo": 0.5059288537549409,
+    "kappa_hi": 1.0,
+    "my_rate": 0.32,
+    "scorer_rate": 0.24,
+    "only_scorer": 0,
+    "only_me": 2
+   },
+   "qwen25_14b": {
+    "n": 25,
+    "agree": 1.0,
+    "kappa": 1.0,
+    "kappa_lo": 1.0,
+    "kappa_hi": 1.0,
+    "my_rate": 0.32,
+    "scorer_rate": 0.32,
+    "only_scorer": 0,
+    "only_me": 0
+   },
+   "overlap": {
+    "n": 25,
+    "agree": 0.96,
+    "kappa": 0.9110320284697508,
+    "kappa_lo": 0.6874011075949367,
+    "kappa_hi": 1.0,
+    "my_rate": 0.32,
+    "scorer_rate": 0.36,
+    "only_scorer": 1,
+    "only_me": 0
+   }
+  },
+  "M2": {
+   "bench": {
+    "n": 25,
+    "agree": 0.8,
+    "kappa": 0.6056782334384859,
+    "kappa_lo": 0.30939226519337015,
+    "kappa_hi": 0.8407643312101911,
+    "my_rate": 0.52,
+    "scorer_rate": 0.32,
+    "only_scorer": 0,
+    "only_me": 5
+   },
+   "qwen25_14b": {
+    "n": 25,
+    "agree": 0.8,
+    "kappa": 0.6006389776357829,
+    "kappa_lo": 0.24736495388669294,
+    "kappa_hi": 0.8407643312101911,
+    "my_rate": 0.52,
+    "scorer_rate": 0.48,
+    "only_scorer": 2,
+    "only_me": 3
+   },
+   "overlap": {
+    "n": 25,
+    "agree": 0.88,
+    "kappa": 0.7588424437299036,
+    "kappa_lo": 0.44794952681388006,
+    "kappa_hi": 1.0,
+    "my_rate": 0.52,
+    "scorer_rate": 0.56,
+    "only_scorer": 2,
+    "only_me": 1
+   }
+  },
+  "M3": {
+   "bench": {
+    "n": 25,
+    "agree": 0.72,
+    "kappa": 0.45141065830720994,
+    "kappa_lo": 0.17218543046357604,
+    "kappa_hi": 0.7491638795986622,
+    "my_rate": 0.52,
+    "scorer_rate": 0.24,
+    "only_scorer": 0,
+    "only_me": 7
+   },
+   "qwen25_14b": {
+    "n": 25,
+    "agree": 0.88,
+    "kappa": 0.7619047619047619,
+    "kappa_lo": 0.48270745932671644,
+    "kappa_hi": 1.0,
+    "my_rate": 0.52,
+    "scorer_rate": 0.4,
+    "only_scorer": 0,
+    "only_me": 3
+   },
+   "overlap": {
+    "n": 25,
+    "agree": 0.96,
+    "kappa": 0.9201277955271565,
+    "kappa_lo": 0.7491638795986622,
+    "kappa_hi": 1.0,
+    "my_rate": 0.52,
+    "scorer_rate": 0.48,
+    "only_scorer": 0,
+    "only_me": 1
+   }
+  },
+  "M4": {
+   "bench": {
+    "n": 25,
+    "agree": 0.8,
+    "kappa": 0.5733788395904438,
+    "kappa_lo": 0.26035502958579887,
+    "kappa_hi": 0.896265560165975,
+    "my_rate": 0.44,
+    "scorer_rate": 0.24,
+    "only_scorer": 0,
+    "only_me": 5
+   },
+   "qwen25_14b": {
+    "n": 25,
+    "agree": 0.92,
+    "kappa": 0.8344370860927153,
+    "kappa_lo": 0.5928338762214984,
+    "kappa_hi": 1.0,
+    "my_rate": 0.44,
+    "scorer_rate": 0.36,
+    "only_scorer": 0,
+    "only_me": 2
+   },
+   "overlap": {
+    "n": 25,
+    "agree": 0.88,
+    "kappa": 0.7588424437299036,
+    "kappa_lo": 0.48127377247579534,
+    "kappa_hi": 1.0,
+    "my_rate": 0.44,
+    "scorer_rate": 0.48,
+    "only_scorer": 2,
+    "only_me": 1
+   }
+  },
+  "M5": {
+   "bench": {
+    "n": 25,
+    "agree": 0.84,
+    "kappa": 0.576271186440678,
+    "kappa_lo": 0.19354838709677447,
+    "kappa_hi": 0.8840345459808917,
+    "my_rate": 0.32,
+    "scorer_rate": 0.16,
+    "only_scorer": 0,
+    "only_me": 4
+   },
+   "qwen25_14b": {
+    "n": 25,
+    "agree": 0.92,
+    "kappa": 0.8161764705882354,
+    "kappa_lo": 0.5192307692307693,
+    "kappa_hi": 1.0,
+    "my_rate": 0.32,
+    "scorer_rate": 0.32,
+    "only_scorer": 1,
+    "only_me": 1
+   },
+   "overlap": {
+    "n": 25,
+    "agree": 0.88,
+    "kappa": 0.7491638795986622,
+    "kappa_lo": 0.4680851063829787,
+    "kappa_hi": 1.0,
+    "my_rate": 0.32,
+    "scorer_rate": 0.44,
+    "only_scorer": 3,
+    "only_me": 0
+   }
+  }
+ },
+ "by_model": {
+  "mistral-7b-v0.3": {
+   "bench": {
+    "n": 50,
+    "agree": 0.84,
+    "kappa": 0.6383363471971066,
+    "kappa_lo": 0.39897629310344856,
+    "kappa_hi": 0.8401022639305744,
+    "my_rate": 0.38,
+    "scorer_rate": 0.26,
+    "only_scorer": 1,
+    "only_me": 7
+   },
+   "qwen25_14b": {
+    "n": 50,
+    "agree": 0.92,
+    "kappa": 0.8230088495575222,
+    "kappa_lo": 0.6268656716417909,
+    "kappa_hi": 0.9579831932773109,
+    "my_rate": 0.38,
+    "scorer_rate": 0.3,
+    "only_scorer": 0,
+    "only_me": 4
+   },
+   "overlap": {
+    "n": 50,
+    "agree": 0.9,
+    "kappa": 0.7940691927512357,
+    "kappa_lo": 0.5954692556634305,
+    "kappa_hi": 0.9560632688927944,
+    "my_rate": 0.38,
+    "scorer_rate": 0.44,
+    "only_scorer": 4,
+    "only_me": 1
+   }
+  },
+  "qwen2.5-7b": {
+   "bench": {
+    "n": 50,
+    "agree": 0.76,
+    "kappa": 0.5098039215686275,
+    "kappa_lo": 0.29906542056074775,
+    "kappa_hi": 0.7191235955056179,
+    "my_rate": 0.48,
+    "scorer_rate": 0.24,
+    "only_scorer": 0,
+    "only_me": 12
+   },
+   "qwen25_14b": {
+    "n": 50,
+    "agree": 0.88,
+    "kappa": 0.7588424437299036,
+    "kappa_lo": 0.56,
+    "kappa_hi": 0.9194847020933976,
+    "my_rate": 0.48,
+    "scorer_rate": 0.44,
+    "only_scorer": 2,
+    "only_me": 4
+   },
+   "overlap": {
+    "n": 50,
+    "agree": 0.9,
+    "kappa": 0.7993579454253612,
+    "kappa_lo": 0.6019108280254778,
+    "kappa_hi": 0.9586776859504131,
+    "my_rate": 0.48,
+    "scorer_rate": 0.46,
+    "only_scorer": 2,
+    "only_me": 3
+   }
+  },
+  "qwen3-8b": {
+   "bench": {
+    "n": 50,
+    "agree": 0.82,
+    "kappa": 0.6179966044142613,
+    "kappa_lo": 0.39024390243902424,
+    "kappa_hi": 0.8275862068965518,
+    "my_rate": 0.44,
+    "scorer_rate": 0.26,
+    "only_scorer": 0,
+    "only_me": 9
+   },
+   "qwen25_14b": {
+    "n": 50,
+    "agree": 0.92,
+    "kappa": 0.8360655737704918,
+    "kappa_lo": 0.6688741721854303,
+    "kappa_hi": 0.96,
+    "my_rate": 0.44,
+    "scorer_rate": 0.4,
+    "only_scorer": 1,
+    "only_me": 3
+   },
+   "overlap": {
+    "n": 50,
+    "agree": 0.92,
+    "kappa": 0.8392282958199357,
+    "kappa_lo": 0.6763622917027269,
+    "kappa_hi": 0.96,
+    "my_rate": 0.44,
+    "scorer_rate": 0.48,
+    "only_scorer": 3,
+    "only_me": 1
+   }
+  }
+ },
+ "without borderline": {
+  "bench": {
+   "n": 133,
+   "agree": 0.8270676691729323,
+   "kappa": 0.6261762189905902,
+   "kappa_lo": 0.4942936639014641,
+   "kappa_hi": 0.754280263374336,
+   "my_rate": 0.42105263157894735,
+   "scorer_rate": 0.2631578947368421,
+   "only_scorer": 1,
+   "only_me": 22
+  },
+  "qwen25_14b": {
+   "n": 133,
+   "agree": 0.9473684210526315,
+   "kappa": 0.8907148726376334,
+   "kappa_lo": 0.8032204503113477,
+   "kappa_hi": 0.9674021604782564,
+   "my_rate": 0.42105263157894735,
+   "scorer_rate": 0.38345864661654133,
+   "only_scorer": 1,
+   "only_me": 6
+  },
+  "overlap": {
+   "n": 133,
+   "agree": 0.9473684210526315,
+   "kappa": 0.8933440256615877,
+   "kappa_lo": 0.8072824309264917,
+   "kappa_hi": 0.9548182538783828,
+   "my_rate": 0.42105263157894735,
+   "scorer_rate": 0.45864661654135336,
+   "only_scorer": 6,
+   "only_me": 1
+  }
+ },
+ "primary": "qwen25_14b"
+}

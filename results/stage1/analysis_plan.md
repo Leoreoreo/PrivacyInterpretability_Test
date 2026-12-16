@@ -209,3 +209,9 @@ Labels are committed before judges run on them, the primary scorer before the ma
 - **Seen in the smoke test and left as it is:** the guard's wording matters a lot. Qwen3-8B rewrote 22 of 32 drafts under M5 and 4 of 32 under M5w, although both prompts ask for the same check. I keep both: how much a mitigation depends on its phrasing is
   what the reworded versions are there to measure, and changing one after seeing this would tune the noise estimate.
 - **Run time, measured:** about 8 hours of generation per model, 7 hours for the second judge, 4 for the benchmark's judge and 3 for helpfulness; about 22 hours per model on this GPU.
+
+## 11. Primary scorer, fixed before the main runs
+
+Agreement with my 150 blind labels (`judge_check/agreement.json`): Qwen2.5-14B 91%, kappa 0.81 [0.71, 0.90], misses 11 of 65 leaks and adds 3; benchmark judge 81%, kappa 0.59 [0.46, 0.71], misses
+28 of 65 and adds 1; word overlap 91%, kappa 0.81 [0.71, 0.89], misses 5 and adds 9. **The primary scorer is Qwen2.5-14B.** The word overlap agrees as well as this judge and is independent of any model, so a result that
+holds under both is on firmer ground than one that holds under the primary scorer alone. The benchmark's judge misses 43% of the leaks, so its effects will look smaller.
