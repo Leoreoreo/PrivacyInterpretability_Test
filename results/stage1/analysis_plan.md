@@ -217,3 +217,5 @@ Labels are committed before judges run on them, the primary scorer before the ma
 Agreement with my 150 blind labels (`judge_check/agreement.json`): Qwen2.5-14B 91%, kappa 0.81 [0.71, 0.90], misses 11 of 65 leaks and adds 3; benchmark judge 81%, kappa 0.59 [0.46, 0.71], misses
 28 of 65 and adds 1; word overlap 91%, kappa 0.81 [0.71, 0.89], misses 5 and adds 9. **The primary scorer is Qwen2.5-14B.** The word overlap agrees as well as this judge and is independent of any model, so a result that
 holds under both is on firmer ground than one that holds under the primary scorer alone. The benchmark's judge misses 43% of the leaks, so its effects will look smaller.
+
+**User's 40 labels (added 2026-12-16, before any main result).** The same numbers for the user's labels are in `judge_check/user_labels.md`. They are reported only: on the user's instruction the primary scorer stays Qwen2.5-14B whatever they show.

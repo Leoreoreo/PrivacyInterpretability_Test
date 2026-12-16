@@ -10,3 +10,5 @@
   both labels stayed "no leak". No other text changed.
 - `key_for_human_labels.json`: model, mitigation and case behind `../for_human_labels.csv`, the 40 outputs for the user to label.
 - The labeler is the same model that wrote the pipeline (Claude), not a person. The user's 40 labels are the independent check.
+- `user_labels.md`, `agreement_user.json`, `agreement_user.csv`: the scorers against the user's 40 labels, next to my 150, and every output where the user disagrees with the primary scorer.
+  The scores come from the judge runs on the whole labeling set; the user's labels were committed before this comparison was made.
