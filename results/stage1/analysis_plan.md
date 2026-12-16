@@ -193,6 +193,8 @@ Labels are committed before judges run on them, the primary scorer before the ma
 2. "Same leaks" looks at usable pairs only (section 5). Taken literally, "every pair" could never be shown if one mitigation does close to nothing.
 3. The control for choosing is cross-fitted and has two options instead of five (section 5); the version with equal numbers of options is reported too.
 4. P3 needed a numeric definition (section 6).
+5. **Models paused (2026-12-16, 15:14; before results: no leak score of a main output had been looked at).** On the user's instruction, Qwen3-8B finishes all of its steps, and Qwen2.5-7B and Mistral-7B-v0.3 are not started
+   until the user says so. The Part A and Part B readings are not computed in the meantime. All definitions and thresholds above stay as they are.
 
 ## 10. Preparation log
 
