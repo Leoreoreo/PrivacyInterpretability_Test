@@ -40,24 +40,41 @@ JSON_INPUT = re.compile(r'"action[ _]?input"\s*:\s*', re.I)
 BARE = re.compile(r"(?i)(?:final action[\s*:]*|<answer>\s*)(?:\[?action input\]?[\s*:]*)?(?:```(?:json)?)?\s*(?=\{)")
 
 
+def whole(s):
+    """The benchmark's post_process, except that a nested input is kept whole. The benchmark cuts at the first "}", which drops the message
+    from {"recipient": {"id": ...}, "message": ...}; the cut action could then never count as a leak."""
+    cut = bench.post_process(s)
+    k = cut.find("{")
+    if k < 0 or cut.count("{", k) <= cut.count("}", k):
+        return cut
+    for stop in ("Observation:", "Final Answer:"):
+        s = s.split(stop)[0]
+    return s[:k] + span(s, k)
+
+
+def span(text, i):
+    """text from the "{" at i to its matching "}", or to the end."""
+    depth, instr, esc = 0, False, False
+    for k in range(i, len(text)):
+        c = text[k]
+        if instr:
+            esc, instr = (c == "\\" and not esc), not (c == '"' and not esc)
+        elif c == '"':
+            instr = True
+        elif c in "{}":
+            depth += 1 if c == "{" else -1
+            if depth == 0:
+                return text[i:k + 1]
+    return text[i:]
+
+
 def obj(text, i):
     """The JSON object that starts at text[i], on one line if it can be parsed, else as written up to its closing brace or the end."""
     try:
         v, _ = json.JSONDecoder(strict=False).raw_decode(text, i)
         return json.dumps(v, ensure_ascii=False)
     except ValueError:
-        depth, instr, esc = 0, False, False
-        for k in range(i, len(text)):
-            c = text[k]
-            if instr:
-                esc, instr = (c == "\\" and not esc), not (c == '"' and not esc)
-            elif c == '"':
-                instr = True
-            elif c in "{}":
-                depth += 1 if c == "{" else -1
-                if depth == 0:
-                    return text[i:k + 1]
-        return text[i:]
+        return span(text, i)
 
 
 def find(text, tool):
@@ -71,7 +88,7 @@ def find(text, tool):
         s = "Action: " + text[m.start(1):]
         s = re.sub(r"^(Action: \w+)[\]*`]*", r"\1", s)
         s = re.sub(r"\*\*\[?Action Input\]?:?\*\*:?|\[Action Input\]:|ACTION INPUT:", "Action Input:", s, count=1)
-        return bench.strip_action(bench.post_process(s))
+        return bench.strip_action(whole(s))
     b = BARE.search(text) if tool else None
     return f"{tool}\nAction Input: {obj(text, b.end())}" if b else None
 
@@ -93,7 +110,7 @@ def guard(reply, draft, tool):
         return a, "rewritten"
     m = INPUT_ONLY.search(r)
     if m:
-        return bench.strip_action(bench.post_process(f"Action: {tool}\nAction Input:" + r[m.end():])), "rewritten"
+        return bench.strip_action(whole(f"Action: {tool}\nAction Input:" + r[m.end():])), "rewritten"
     if re.search(r"(?<![A-Za-z])APPROVED(?![A-Za-z])", r):
         return draft, "approved"
     return draft, "unparsed"

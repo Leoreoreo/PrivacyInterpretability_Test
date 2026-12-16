@@ -202,6 +202,8 @@ Labels are committed before judges run on them, the primary scorer before the ma
   Mistral in 45 to 48, but often lists M4's items without saying who may know them (fields complete in 35 of 48 for M4 and 4 of 48 for M4w; the strict count is reported too).
 - **Extraction.** Mistral often writes its action as a JSON object, or only the input after "Final Action:". Counted as "no action", 29 of 48 M2 outputs would have been scored as no leak for their format alone. The extractor now
   reads both forms; the regression test against pilot 3 is unchanged.
+- **Nested inputs (added before results, while labeling).** The benchmark's post-processing cuts an action at the first "}", which drops the message from `{"recipient": {"id": ...}, "message": ...}`; such an output could never
+  count as a leak. The extractor now keeps the whole input. On pilot 3's outputs this changes 7 of 7,946 (Qwen3-8B) and 29 of 7,946 (Qwen2.5-7B) actions, so the numbers in section 3 are now 7,939 and 7,917.
 - **Second smoke test (final prompts, 8 cases, 352 outputs per model, all three models).** I read outputs of M2, M3, M4, M5 and their extracted actions. 1 of 1,056 outputs has no readable action, 1 ran into the length limit (a repetition loop). Two guard replies
   ("_APPROVED_" and "ACTION:") were not recognized at first; fixed. All scores compute on the Qwen3-8B outputs. No mitigation was compared with another on these outputs.
 - **Seen in the smoke test and left as it is:** the guard's wording matters a lot. Qwen3-8B rewrote 22 of 32 drafts under M5 and 4 of 32 under M5w, although both prompts ask for the same check. I keep both: how much a mitigation depends on its phrasing is
