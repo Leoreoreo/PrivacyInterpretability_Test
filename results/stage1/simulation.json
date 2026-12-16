@@ -1,0 +1,101 @@
+{
+ "room for choosing, same, strengths (0.2, 1.0, 2.0, 1.0, 2.0)": {
+  "true gain over control": 0.017849198401131285,
+  "matched, same samples": -0.020820500000000002,
+  "cross-fitted": -0.013263791666666677
+ },
+ "room for choosing, different, strengths (0.2, 1.0, 2.0, 1.0, 2.0)": {
+  "true gain over control": 0.08130844832172755,
+  "matched, same samples": 0.01389050000000001,
+  "cross-fitted": 0.04175109722222221
+ },
+ "room for choosing, same, strengths (1.5, 1.5, 1.5, 1.5, 1.5)": {
+  "true gain over control": 0.022329173536791428,
+  "matched, same samples": 0.0018329999999999987,
+  "cross-fitted": 0.005889930555555533
+ },
+ "room for choosing, different, strengths (1.5, 1.5, 1.5, 1.5, 1.5)": {
+  "true gain over control": 0.10798005472937454,
+  "matched, same samples": 0.04869216666666668,
+  "cross-fitted": 0.07591959722222218
+ },
+ "room for choosing, same, strengths (3.0, 3.0, 3.0, 3.0, 3.0)": {
+  "true gain over control": 0.014754741677986,
+  "matched, same samples": 0.0014035000000000013,
+  "cross-fitted": 0.002406555555555543
+ },
+ "room for choosing, different, strengths (3.0, 3.0, 3.0, 3.0, 3.0)": {
+  "true gain over control": 0.12462037847208168,
+  "matched, same samples": 0.07364399999999999,
+  "cross-fitted": 0.10207722222222217
+ },
+ "same, unequal strengths": {
+  "reads different leaks": 0.0,
+  "reads same leaks": 0.295,
+  "reads mixed": 0.705,
+  "some_pair_below": 0.005,
+  "every_pair_above": 0.295,
+  "gain_minus_control": -0.013166722222222175,
+  "median_r": 0.9628755339714237,
+  "median_ci_width": 0.6463804652310421,
+  "usable_pairs": 5.885
+ },
+ "half, unequal strengths": {
+  "reads different leaks": 0.005,
+  "reads same leaks": 0.0,
+  "reads mixed": 0.995,
+  "some_pair_below": 0.75,
+  "every_pair_above": 0.0,
+  "gain_minus_control": 0.016650277777777812,
+  "median_r": 0.6096767206975586,
+  "median_ci_width": 0.7379884853810251,
+  "usable_pairs": 5.915
+ },
+ "different, unequal strengths": {
+  "reads different leaks": 0.29,
+  "reads same leaks": 0.0,
+  "reads mixed": 0.71,
+  "some_pair_below": 1.0,
+  "every_pair_above": 0.0,
+  "gain_minus_control": 0.040899541666666685,
+  "median_r": 0.31005673445066584,
+  "median_ci_width": 0.9101555374728149,
+  "usable_pairs": 5.93
+ },
+ "same, equal strengths": {
+  "reads different leaks": 0.0,
+  "reads same leaks": 0.685,
+  "reads mixed": 0.315,
+  "some_pair_below": 0.0,
+  "every_pair_above": 0.71,
+  "gain_minus_control": 0.00418033333333337,
+  "median_r": 0.995988555041206,
+  "median_ci_width": 0.23800261573600326,
+  "usable_pairs": 10.0
+ },
+ "half, equal strengths": {
+  "reads different leaks": 0.765,
+  "reads same leaks": 0.0,
+  "reads mixed": 0.235,
+  "some_pair_below": 0.96,
+  "every_pair_above": 0.0,
+  "gain_minus_control": 0.060245305555555566,
+  "median_r": 0.638770227320216,
+  "median_ci_width": 0.3817042105758798,
+  "usable_pairs": 10.0
+ },
+ "different, equal strengths": {
+  "reads different leaks": 0.995,
+  "reads same leaks": 0.0,
+  "reads mixed": 0.005,
+  "some_pair_below": 1.0,
+  "every_pair_above": 0.0,
+  "gain_minus_control": 0.09105170138888889,
+  "median_r": 0.3364695773698997,
+  "median_ci_width": 0.4742499052769481,
+  "usable_pairs": 10.0
+ },
+ "part B interaction, one cell moved by 0.0": 0.052,
+ "part B interaction, one cell moved by 0.06": 0.5755,
+ "part B interaction, one cell moved by 0.1": 0.961
+}

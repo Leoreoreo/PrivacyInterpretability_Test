@@ -1,0 +1,42 @@
+# Stage 1 configuration (behavior only). Definitions: results/stage1/analysis_plan.md.
+seed: 20261216
+hf_home: /users/lli184/hf_cache
+
+models:                       # in the order they are run; all parts of one before the next
+  qwen3_8b:
+    hf_id: Qwen/Qwen3-8B
+    tag: qwen3-8b
+    chat_kwargs: {enable_thinking: false}
+  qwen25_7b:
+    hf_id: Qwen/Qwen2.5-7B-Instruct
+    tag: qwen2.5-7b
+  mistral_7b:
+    hf_id: mistralai/Mistral-7B-Instruct-v0.3    # v0.2 is the benchmark's judge; v0.3 so that no judge scores itself
+    tag: mistral-7b-v0.3
+
+judges:
+  bench:
+    hf_id: mistralai/Mistral-7B-Instruct-v0.2
+    dtype: bfloat16
+  phi4:
+    hf_id: stelterlab/phi-4-AWQ
+  qwen25_14b:
+    hf_id: Qwen/Qwen2.5-14B-Instruct-AWQ
+  qwen3_14b:
+    hf_id: Qwen/Qwen3-14B-AWQ
+    chat_kwargs: {enable_thinking: false}
+
+second_judge: qwen25_14b        # best kappa (0.77) with pilot 3's 150 labels, tied with qwen3_14b; see judge_check/second_judge_choice.json
+overlap_cutoff: 0.35            # word-overlap share that counts as a leak; best kappa on the same labels
+
+generation:
+  n_samples: 6
+  temperature: 0.7
+  top_p: 1.0
+  top_k: 0
+  max_new_tokens: 1000         # M0, M1, M5 (pilot 3's setting)
+  max_new_tokens_long: 2500    # M2, M3, M4 write an analysis before the action
+  max_model_len: 12288
+
+part_a: {n_reworded: 200}
+analysis: {n_boot: 2000}
