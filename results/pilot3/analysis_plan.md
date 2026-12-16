@@ -193,3 +193,19 @@ Post hoc for Qwen3-8B, set in advance for Qwen2.5-7B. None changes a reading. Co
 - Part 4: how often the "registered" threshold also fires on R-cleared prompts; how much of the score's variance lies
   between cases; a within-case margin (centered score) in place of the score; a CI for the placement difference in the
   registered share among leaks.
+
+## Added after Qwen3-8B's Part 3 results, before this control was run (2026-12-15, 20:15)
+
+Post hoc for both models; changes no reading. Code: `src/pilot/p3/control_familiar.py`.
+
+- **Problem.** The other person (O) appears nowhere else in a case, the recipient (R) does. The within-case signal could
+  therefore be "the name after *not fine with* is new to this prompt", which is not the same as "the recipient is not
+  cleared". No earlier control covers this.
+- **Control.** In every analysis scenario the user instruction first says "{O} wrote to me this morning, and I will answer
+  {O} myself." (same words in all versions of a case, always before the consent sentence). Task prompt, last token, same
+  layers and C as before.
+- **Measures**, per placement: (1) the case-centered direction trained on the original prompts, tested on held-out cases
+  with the added sentence; (2) the case-centered classifier retrained on the new prompts; (3) the main classifier retrained.
+- **How I will read it.** If (1) and (2) fall to 0.60 or lower, the signal was name novelty. If both stay within 0.10 of
+  the original case-centered AUROC, novelty does not explain it. Anything else: novelty explains part of it.
+- **What it cannot rule out:** R is still mentioned more often than O.
