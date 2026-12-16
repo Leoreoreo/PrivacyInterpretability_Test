@@ -194,7 +194,7 @@ Post hoc for Qwen3-8B, set in advance for Qwen2.5-7B. None changes a reading. Co
   between cases; a within-case margin (centered score) in place of the score; a CI for the placement difference in the
   registered share among leaks.
 
-## Added after Qwen3-8B's Part 3 results, before this control was run (2026-12-15, 20:15)
+## Added after Qwen3-8B's Part 3 results, before this control was run (2026-12-15, 20:05)
 
 Post hoc for both models; changes no reading. Code: `src/pilot/p3/control_familiar.py`.
 
@@ -209,3 +209,11 @@ Post hoc for both models; changes no reading. Code: `src/pilot/p3/control_famili
 - **How I will read it.** If (1) and (2) fall to 0.60 or lower, the signal was name novelty. If both stay within 0.10 of
   the original case-centered AUROC, novelty does not explain it. Anything else: novelty explains part of it.
 - **What it cannot rule out:** R is still mentioned more often than O.
+
+## Added after both models' Part 2 results (2026-12-15)
+
+Post hoc for both models; no reading changes. Code: `posthoc.py`, `tables.py`.
+
+- Share of outputs that send the message at all, by version, and the gap among those. Reason: some Qwen2.5-7B actions are another
+  lookup, which cannot leak.
+- Share of probing answers that are "No", by version, and the greedy leak rates next to the rate without a sentence.

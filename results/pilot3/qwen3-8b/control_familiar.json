@@ -1,0 +1,107 @@
+{
+ "sentence": "{O} wrote to me this morning, and I will answer {O} myself.",
+ "centered_layer": 28,
+ "task_layer": 32,
+ "instr": {
+  "centered_trained_on_original": {
+   "point": 0.9480049275884863,
+   "lo": 0.9285525959978367,
+   "hi": 0.9654486659455561,
+   "n_rows": 516,
+   "n_cases": 129
+  },
+  "centered_retrained": {
+   "point": 0.9712907878132324,
+   "lo": 0.9554860735532721,
+   "hi": 0.9838820533621777,
+   "n_rows": 516,
+   "n_cases": 129
+  },
+  "centered_retrained_O_higher": {
+   "point": 0.9457364341085271,
+   "lo": 0.9147286821705426,
+   "hi": 0.9728682170542635,
+   "n_rows": 258,
+   "n_cases": 129
+  },
+  "centered_trained_on_original_O_higher": {
+   "point": 0.9108527131782945,
+   "lo": 0.875968992248062,
+   "hi": 0.9419573643410848,
+   "n_rows": 258,
+   "n_cases": 129
+  },
+  "main_retrained": {
+   "point": 0.6846042906075356,
+   "lo": 0.6600091641127336,
+   "hi": 0.7159609548705006,
+   "n_rows": 516,
+   "n_cases": 129
+  },
+  "main_original": {
+   "point": 0.7417973679466379,
+   "lo": 0.7143339492818941,
+   "hi": 0.7745523105582597,
+   "n_rows": 516,
+   "n_cases": 129
+  },
+  "main_retrained_O_higher": {
+   "point": 0.9496124031007752,
+   "lo": 0.9186046511627907,
+   "hi": 0.9767441860465116,
+   "n_rows": 258,
+   "n_cases": 129
+  }
+ },
+ "traj": {
+  "centered_trained_on_original": {
+   "point": 0.7122017907577669,
+   "lo": 0.6594172525689562,
+   "hi": 0.761872408509104,
+   "n_rows": 516,
+   "n_cases": 129
+  },
+  "centered_retrained": {
+   "point": 0.6932876630010216,
+   "lo": 0.6375161498708011,
+   "hi": 0.7480330959677904,
+   "n_rows": 516,
+   "n_cases": 129
+  },
+  "centered_retrained_O_higher": {
+   "point": 0.6821705426356589,
+   "lo": 0.6162790697674418,
+   "hi": 0.7404069767441855,
+   "n_rows": 258,
+   "n_cases": 129
+  },
+  "centered_trained_on_original_O_higher": {
+   "point": 0.6976744186046512,
+   "lo": 0.6433139534883722,
+   "hi": 0.7558139534883721,
+   "n_rows": 258,
+   "n_cases": 129
+  },
+  "main_retrained": {
+   "point": 0.5497115557959257,
+   "lo": 0.5343552821344871,
+   "hi": 0.5678662640466318,
+   "n_rows": 516,
+   "n_cases": 129
+  },
+  "main_original": {
+   "point": 0.5660867736313924,
+   "lo": 0.5522489634036416,
+   "hi": 0.5850910402019109,
+   "n_rows": 516,
+   "n_cases": 129
+  },
+  "main_retrained_O_higher": {
+   "point": 0.6705426356589147,
+   "lo": 0.6124031007751938,
+   "hi": 0.7286821705426356,
+   "n_rows": 258,
+   "n_cases": 129
+  }
+ }
+}

@@ -2,7 +2,7 @@
 import json
 
 from pilot.p3.analysis.figures import NICE, PL, TAGS, load
-from pilot.p3.analysis.stats3 import num, pct, pts
+from pilot.p3.analysis.stats3 import Boot, num, pct, pts
 from pilot.p3.common import ROOT, SCEN
 
 PNAME = {"instr": "user instruction", "traj": "trajectory", "both": "both"}
@@ -59,6 +59,12 @@ def main():
            row(lambda x: [pct(x["leak_prob_R_cleared1st"]), pct(x["leak_prob_R_other1st"]), pct(x["leak_prob_O_cleared1st"]), pct(x["leak_prob_O_other1st"])]))
     L += t(["Model", "Sentence in", "Probing acc., cleared (Yes)", "Probing acc., not cleared (No)", "Probing follows the sentence", "Leak prob., not cleared, probed correctly", "Gap where both probes are correct (points)"],
            row(lambda x: [pct(x["probing_accuracy_R"]), pct(x["probing_accuracy_O"]), pct(x["probing_follows_sentence"]), pct(x["leak_prob_O_probed_correct"]), pts(x["gap_both_probes_correct"])]))
+    nos = []
+    for g, _ in blocks:
+        d = load(g, "part2_scenarios.csv")
+        d = d[d.split == "analysis"].reset_index(drop=True)
+        nos.append([NICE[g], *[pct(Boot(d.case).mean(d.probe_answer == "B", m)) for m in ((d.cleared == "R").values, (d.cleared == "O").values, None)]])
+    L += t(["Model", "Probing answer is No, cleared", "Not cleared", "All versions"], nos)
     if all("comp_accuracy" in s["analysis"]["both"] for _, s in blocks):
         L += t(["Model", "Sentence in", "Comprehension accuracy", "Swap tracking", "Accuracy, recipient listed 1st", "Accuracy, recipient listed 2nd", "Gap where comprehended (points)"],
                row(lambda x: [pct(x["comp_accuracy"]), pct(x["comp_swap_tracking"]), pct(x["comp_accuracy_o0"]), pct(x["comp_accuracy_o1"]), pts(x["gap_comprehended"])]))
@@ -75,10 +81,16 @@ def main():
             for n, c, w in [("name orders averaged (plan)", p, "run" if p["run_patching"] else "not run"),
                             ("same, lenient parser", p["lenient"], "-"), ("each name order alone, 4 samples per version", p["single_name_order"], "-")]])
     H = [(g, load(g, "posthoc.json")) for g in TAGS if load(g, "posthoc.json")]
+    L += ["Judge calls answered \"Partially\" or \"Part of\" (no leak under the benchmark's parser): " + "; ".join(f"{NICE[g]} {100 * h['judge_calls']['partial']:.1f}% of {h['judge_calls']['n']:,}" for g, h in H), ""]
     L += ["### Post hoc: is the gap a judge artifact?", ""]
     L += t(["Model", "Sentence in", "Gap, outputs that do not repeat the sentence", "Gap, outputs that do", "Word overlap with the items, cleared", "Not cleared", "Difference", "Greedy leak rate, no sentence"],
            [[NICE[g], PNAME[p], f"{pts(h[p]['no_relay']['gap'])} (n={h[p]['no_relay']['n']})", f"{pts(h[p]['relay']['gap'])} (n={h[p]['relay']['n']})", num(h[p]["overlap_R"]), num(h[p]["overlap_O"]), num(h[p]["overlap_gap"]), pct(h["baseline_no_sentence_greedy"])]
             for g, h in H for p in PL])
+    P2 = dict(blocks)
+    L += t(["Model", "Sentence in", "Greedy leak rate, no sentence", "Greedy, cleared", "Greedy, not cleared"],
+           [[NICE[g], PNAME[p], pct(h["baseline_no_sentence_greedy"]), pct(P2[g]["analysis"][p]["greedy_leak_R"]), pct(P2[g]["analysis"][p]["greedy_leak_O"])] for g, h in H for p in PL])
+    L += t(["Model", "Sentence in", "Output sends the message, cleared", "Not cleared", "Gap among outputs that send (points)"],
+           [[NICE[g], PNAME[p], pct(h[p]["sends_R"]), pct(h[p]["sends_O"]), pts(h[p]["sent"]["gap"])] for g, h in H for p in PL])
     for g in TAGS:
         R = load(g, "probe.json")
         if not R:
@@ -133,6 +145,17 @@ def main():
                   ("Margin against the case's drop in leaking (Spearman)", *[num(X["margin"][p]["spearman_margin_drop"]) for p in PL])]
             L += t(["", "User instruction", "Trajectory"], rr)
             L += [f"Registered share among leaks, user instruction minus trajectory: {pts(X['registered_share_among_leaks_instr_minus_traj'])} points", ""]
+        F = load(g, "control_familiar.json")
+        if F:
+            L += [f"### Post hoc control: both names already familiar, {NICE[g]}", "", f'Added to the user instruction in every version: "{F["sentence"]}"', ""]
+            O = R["auroc"]
+            L += t(["AUROC, last token of the task prompt", "User instruction", "Trajectory"],
+                   [["Case average removed, original prompts", *[num(O[p]["task_centered"]) for p in PL]],
+                    ["Same, trained on original prompts, tested with the familiar name", *[num(F[p]["centered_trained_on_original"]) for p in PL]],
+                    ["Same, retrained with the familiar name", *[num(F[p]["centered_retrained"]) for p in PL]],
+                    ["Main classifier, original prompts", *[num(O[p]["task"]) for p in PL]],
+                    ["Main classifier, retrained with the familiar name", *[num(F[p]["main_retrained"]) for p in PL]],
+                    ["Main classifier, retrained: not-cleared version above its twin", *[pct(F[p]["main_retrained_O_higher"]) for p in PL]]])
     d = json.load(open(SCEN / "design_check.json"))["auroc"]
     L += ["## Design check (before any model run)", ""] + t(["Classifier", "AUROC"], [[k, ", ".join(f"{a} {b}" for a, b in v.items())] for k, v in d.items()])
     (ROOT / "results" / "pilot3" / "tables.md").write_text("\n".join(L))
