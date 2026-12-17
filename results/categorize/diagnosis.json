@@ -69,6 +69,10 @@
   "neutral with itself": 0.3282246749482808,
   "unmodified with itself": 0.371008495458676
  },
+ "versions_needed_for_reliability_0.8": {
+  "neutral": 8.186774198589097,
+  "unmodified": 6.781424277238773
+ },
  "layers_passing_g2": [],
  "layers_passing_g3": [
   33,

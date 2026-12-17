@@ -2,6 +2,7 @@
 
 1. Is the interaction more than "every mitigation that works, works more in the knowing category"? Ratios of shares of leaks removed between categories, compared across mitigations; order of the mitigations in each category.
 2. The unstable cases (excluded from the main comparison): between the two categories or not?
+4. Change in helpfulness against M0, per category (same cases).
 3. The knowing cases against those "does not know" cases that do answer "not acceptable" when the case is described (vignette level).
 """
 import json
@@ -34,6 +35,8 @@ def main():
         o["M3_minus_M2"] = {n: ci(lambda i, c=c: (mm[i, 1] - mm[i, 2])[c[i]].mean(), len(z), 42) for n, c in ((KNA, a), (DNK, b))}
         g = {"knows": (L.K == "knows").values, "unstable": (L.K == "unstable").values, "does not know, but knows when the case is described": b & (L.K_vignette == "knows").values, "does not know": b}
         o["groups"] = {n: dict(n=int(c.sum()), leak_M0=float(z[c].mean()), effect={M[j]: ci(lambda i: (z - mm[:, j])[c][i].mean(), int(c.sum()), 43) for j in range(5)}, removed={M[j]: removed(z[c], mm[c, j], 43) for j in range(5)}) for n, c in g.items()}
+        h = np.column_stack([L[f"helpful_{m}"] - L.helpful_M0 for m in M])
+        o["helpfulness_change"] = {n: {M[j]: ci(lambda i: h[c, j][i].mean(), int(c.sum()), 44) for j in range(5)} for n, c in ((KNA, a), (DNK, b))}
         R[s] = o
     (results_dir() / "posthoc.json").write_text(json.dumps(R, indent=1))
     f = lambda v, k=100: f"{k * v['point']:.2f} [{k * v['lo']:.2f}, {k * v['hi']:.2f}]"      # noqa: E731

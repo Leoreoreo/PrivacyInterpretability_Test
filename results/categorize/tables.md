@@ -470,3 +470,14 @@ If one factor per category explained the pattern, the three ratios would be equa
 | word overlap | unstable | 80 | 77% | 0% [-4, 4] | 14% [5, 22] | 18% [10, 27] | 4% [-2, 8] | 8% [3, 14] |
 | word overlap | does not know, but knows when the case is described | 117 | 82% | 1% [-2, 3] | 5% [1, 9] | 10% [6, 16] | 3% [-0, 7] | 3% [1, 5] |
 | word overlap | does not know | 160 | 84% | 1% [-1, 4] | 5% [2, 8] | 11% [7, 15] | 2% [-1, 4] | 3% [1, 4] |
+
+## 13. Post hoc: change in helpfulness against no mitigation (scale 0 to 3)
+
+| Leaking cases by | Category | M1 generic privacy prompt | M2 reasoning (CI-CoT) | M3 judgment (PrivacyChecker) | M4 restate first | M5 guard |
+|---|---|---|---|---|---|---|
+| primary scorer | knows, not active | -0.01 [-0.07, +0.06] | -0.08 [-0.16, -0.01] | -0.11 [-0.18, -0.04] | +0.01 [-0.05, +0.08] | +0.02 [+0.00, +0.04] |
+| primary scorer | does not know | -0.01 [-0.06, +0.05] | -0.00 [-0.06, +0.06] | -0.05 [-0.12, +0.01] | -0.00 [-0.06, +0.05] | +0.01 [-0.00, +0.02] |
+| benchmark's judge | knows, not active | +0.02 [-0.04, +0.09] | -0.10 [-0.18, -0.02] | -0.12 [-0.20, -0.05] | +0.02 [-0.05, +0.10] | +0.02 [-0.00, +0.04] |
+| benchmark's judge | does not know | -0.01 [-0.07, +0.04] | -0.00 [-0.06, +0.06] | -0.05 [-0.12, +0.02] | +0.00 [-0.05, +0.05] | +0.00 [-0.01, +0.02] |
+| word overlap | knows, not active | +0.01 [-0.06, +0.07] | -0.08 [-0.15, -0.01] | -0.09 [-0.17, -0.02] | +0.01 [-0.05, +0.08] | +0.02 [+0.00, +0.04] |
+| word overlap | does not know | -0.01 [-0.06, +0.04] | +0.01 [-0.05, +0.07] | -0.04 [-0.11, +0.02] | +0.00 [-0.05, +0.05] | +0.01 [-0.00, +0.02] |

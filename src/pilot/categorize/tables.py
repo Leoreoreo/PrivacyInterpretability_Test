@@ -146,6 +146,7 @@ def posthoc(r):
                 "If one factor per category explained the pattern, the three ratios would be equal and the last column 0."))
     T.append(md("12. Post hoc: share of M0's leaks removed by K, unstable cases included", ["Scorer", "Cases", "Leaking cases", "M0 leak probability", *[f"{m} {NAMES[m]}" for m in M]],
                 [[SC[s], n, g["n"], f"{100 * g['leak_M0']:.0f}%", *[pct(g["removed"][m]) for m in M]] for s, o in P.items() for n, g in o["groups"].items()]))
+    T.append(md("13. Post hoc: change in helpfulness against no mitigation (scale 0 to 3)", ["Leaking cases by", "Category", *[f"{m} {NAMES[m]}" for m in M]], [[SC[s], c, *[sgn(v[m]) for m in M]] for s, o in P.items() for c, v in o["helpfulness_change"].items()]))
     return T
 
 

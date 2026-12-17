@@ -42,6 +42,9 @@ def main():
     k = S[0][1] & S[1][1] & d.scorable.values
     R["reference_points_not_shared"] = dict(n=int(k.sum()), **{f"{a} with {b}": float(np.mean([corr(S[0][0][x][k], S[1][0][y][k]), corr(S[1][0][x][k], S[0][0][y][k])]))
                                                               for a, b, x, y in (("neutral", "meeting", "neu", "meet"), ("neutral", "unmodified", "neu", "unm"), ("neutral", "itself", "neu", "neu"), ("unmodified", "itself", "unm", "unm"))})
+    q = R["reference_points_not_shared"]
+    k_ = lambda r, goal=.8: float(goal * (1 - r) / (r * (1 - goal)))      # noqa: E731
+    R["versions_needed_for_reliability_0.8"] = {n: k_(q[f"{n} with itself"]) for n in ("neutral", "unmodified")}        # Spearman-Brown, if versions of the sentences differ only by noise
     b = pd.read_csv(results_dir() / "by_layer.csv")
     R["layers_passing_g2"] = b[(b.g2_difference.abs() <= CFG["gates"]["g2_diff"]) & (b.g2_correlation >= CFG["gates"]["g2_corr"])].layer.tolist()
     R["layers_passing_g3"] = b[b.g3 >= CFG["gates"]["g3_corr"]].layer.tolist()
