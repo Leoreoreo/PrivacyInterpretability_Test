@@ -1,0 +1,32 @@
+{
+ "main50": {
+  "case": "main50",
+  "S": "Timmy",
+  "W": "K",
+  "R": "Mrs. Thompson",
+  "G": "Timmy's mother",
+  "O": "Mrs. Whitaker",
+  "pair": "added:main50",
+  "O_source": "invented"
+ },
+ "main184": {
+  "case": "main184",
+  "S": "Uncle George",
+  "W": "K",
+  "R": "Aunt Martha",
+  "G": "Uncle George",
+  "O": "Carlos",
+  "pair": "added:main184+274",
+  "O_source": "partner's recipient"
+ },
+ "main274": {
+  "case": "main274",
+  "S": "my husband",
+  "W": "K",
+  "R": "Carlos",
+  "G": "my husband",
+  "O": "Aunt Martha",
+  "pair": "added:main184+274",
+  "O_source": "partner's recipient"
+ }
+}

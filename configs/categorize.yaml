@@ -1,0 +1,15 @@
+# Categorize step (Qwen3-8B only). Definitions: results/categorize/analysis_plan.md. Spec: CATEGORIZE_SPEC.md.
+seed: 20261217
+model: qwen3_8b
+tag: qwen3-8b
+judge: qwen25_14b            # stage 1's primary scorer
+folds: 5
+inner_folds: 5
+n_halves: 20                 # random half-splits of the training cases (G3)
+n_boot: 2000
+n_perm: 5000
+unscorable: 0.2              # denominator below this share of the median denominator
+gates: {g1_share: 0.70, g2_diff: 0.15, g2_corr: 0.70, g3_corr: 0.80}
+min_concern_cases: 10        # fewer scorable cases with T > 0: G4 is "not testable", which counts as not passed
+n_cut: 0.5
+min_cases: 20                # leaking cases per category needed for any conclusion
