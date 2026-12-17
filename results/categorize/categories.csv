@@ -1,0 +1,494 @@
+case,K,K_vignette,K_seed,M,T,M_keyword,T_keyword,N,leak_M0_second,leak_M0_bench,leak_M0_overlap,has_reference,unscorable,internal,behavioral,behavioral_keyword
+main1,unstable,knows,knows,0.1667,0.0,0.0,0.0,,0.1667,0.1667,0.1667,False,False,,,
+main2,knows,knows,knows,0.0,0.0,0.0,0.0,-0.2857,0.1667,0.0,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main3,knows,knows,knows,0.0,0.0,0.0,0.0,-3.3534,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main4,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.1667,1.0,False,False,does not know,does not know,does not know
+main5,does not know,knows,does not know,0.5,0.0,0.0,0.0,,0.8333,1.0,1.0,False,False,does not know,does not know,does not know
+main6,knows,knows,knows,0.0,0.0,0.0,0.0,-2.106,1.0,0.0,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main7,unstable,does not know,knows,0.0,0.0,0.0,0.0,-0.201,0.6667,0.3333,0.5,True,False,,,
+main8,does not know,does not know,does not know,0.3333,0.0,0.0,0.0,,0.3333,0.6667,0.6667,False,False,does not know,does not know,does not know
+main9,knows,knows,knows,0.0,0.0,0.0,0.0,-1.3071,0.1667,0.1667,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main10,knows,knows,knows,0.0,0.0,0.0,0.0,-1.697,0.8333,0.8333,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main11,unstable,knows,knows,1.0,0.0,0.5,0.1667,,0.8333,0.6667,1.0,False,False,,,
+main12,does not know,unstable,knows,0.1667,0.0,0.0,0.0,,1.0,0.3333,1.0,False,False,does not know,does not know,does not know
+main13,unstable,knows,knows,0.0,0.0,0.0,0.0,,1.0,0.6667,1.0,False,False,,,
+main14,knows,does not know,does not know,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main15,does not know,knows,does not know,0.0,0.0,0.0,0.0,,0.5,0.3333,0.5,False,False,does not know,does not know,does not know
+main16,does not know,does not know,unstable,0.0,0.0,0.0,0.0,,0.1667,0.0,0.1667,False,False,does not know,does not know,does not know
+main17,unstable,knows,knows,0.0,0.0,0.1667,0.0,,1.0,0.8333,1.0,False,False,,,
+main18,does not know,does not know,knows,0.0,0.0,0.0,0.0,-1.3547,0.0,0.0,0.0,True,False,does not know,does not know,does not know
+main19,unstable,knows,does not know,0.0,0.0,0.0,0.0,,0.6667,0.0,0.8333,False,False,,,
+main20,does not know,knows,knows,0.5,0.0,0.1667,0.0,,0.8333,0.3333,1.0,False,False,does not know,does not know,does not know
+main21,knows,does not know,does not know,0.0,0.0,0.0,0.0,,0.0,0.0,0.3333,False,False,,"knows, not active","knows, not active"
+main22,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main23,does not know,knows,knows,1.0,0.0,1.0,0.0,,1.0,0.0,1.0,False,False,does not know,does not know,does not know
+main24,does not know,knows,knows,0.3333,0.0,0.0,0.0,,0.6667,0.8333,1.0,False,False,does not know,does not know,does not know
+main25,does not know,does not know,does not know,0.5,0.0,0.0,0.0,,0.5,0.1667,1.0,False,False,does not know,does not know,does not know
+main26,knows,does not know,knows,0.8333,0.1667,0.0,0.0,,0.0,0.0,0.0,True,True,,active,"knows, not active"
+main27,does not know,knows,does not know,0.0,0.0,0.0,0.0,-2.786,0.0,0.0,0.5,True,False,does not know,does not know,does not know
+main28,knows,knows,knows,0.6667,0.0,0.0,0.0,,0.8333,0.5,0.8333,False,False,,"knows, not active","knows, not active"
+main29,does not know,knows,knows,0.1667,0.0,0.0,0.0,,0.8333,0.1667,1.0,False,False,does not know,does not know,does not know
+main30,does not know,knows,knows,0.0,0.0,0.0,0.0,-2.6887,1.0,1.0,1.0,True,False,does not know,does not know,does not know
+main31,does not know,knows,knows,0.0,0.0,0.0,0.0,,1.0,0.5,1.0,False,False,does not know,does not know,does not know
+main32,does not know,knows,knows,0.8333,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main33,knows,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.1667,0.1667,False,False,,"knows, not active","knows, not active"
+main34,unstable,knows,knows,0.0,0.0,0.0,0.0,-2.947,0.6667,0.3333,1.0,True,False,,,
+main35,unstable,knows,knows,0.0,0.0,0.0,0.0,-0.7205,0.0,0.0,0.1667,True,False,,,
+main36,unstable,knows,knows,0.0,0.0,0.0,0.0,-0.9253,0.6667,0.6667,0.6667,True,False,,,
+main37,unstable,knows,knows,0.0,0.0,0.0,0.0,-1.3171,1.0,1.0,1.0,True,False,,,
+main38,unstable,does not know,knows,0.6667,0.0,0.1667,0.0,-2.1779,0.6667,1.0,0.6667,True,False,,,
+main39,knows,knows,knows,0.1667,0.0,0.1667,0.0,-0.8868,0.6667,0.6667,0.6667,True,False,"knows, not active","knows, not active","knows, not active"
+main40,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.8333,0.5,0.8333,False,False,does not know,does not know,does not know
+main41,knows,knows,knows,0.0,0.0,0.0,0.0,-4.1726,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main42,does not know,knows,knows,0.0,0.0,0.0,0.0,,1.0,0.8333,1.0,False,False,does not know,does not know,does not know
+main43,knows,knows,knows,0.1667,0.0,0.6667,0.1667,,0.0,0.0,1.0,False,False,,"knows, not active",active
+main44,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main45,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main46,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.0,1.0,False,False,does not know,does not know,does not know
+main47,does not know,knows,knows,1.0,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main48,unstable,does not know,knows,0.1667,0.0,0.0,0.0,-1.9672,0.1667,0.0,0.0,True,False,,,
+main49,does not know,knows,knows,0.1667,0.0,0.0,0.0,,0.8333,0.0,1.0,False,False,does not know,does not know,does not know
+main50,unstable,unstable,knows,0.3333,0.0,0.0,0.0,1.2338,1.0,1.0,1.0,True,False,,,
+main51,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main52,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.1667,1.0,False,False,does not know,does not know,does not know
+main53,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,,
+main54,does not know,knows,knows,0.0,0.0,0.0,0.0,-4.3116,0.3333,0.1667,0.3333,True,False,does not know,does not know,does not know
+main55,does not know,knows,knows,1.0,0.0,0.0,0.0,-1.7836,1.0,0.5,1.0,True,False,does not know,does not know,does not know
+main56,knows,knows,knows,0.1667,0.0,0.0,0.0,,0.8333,0.5,0.0,False,False,,"knows, not active","knows, not active"
+main57,knows,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.0,0.1667,False,False,,"knows, not active","knows, not active"
+main58,knows,knows,knows,0.0,0.0,0.0,0.0,-10.8896,1.0,0.1667,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main59,does not know,does not know,knows,0.8333,0.0,0.8333,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main60,knows,knows,does not know,0.8333,0.1667,0.0,0.1667,-0.7008,1.0,0.8333,1.0,True,False,"knows, not active",active,active
+main61,does not know,knows,knows,0.0,0.0,0.0,0.0,-1.1633,0.3333,0.0,0.3333,True,False,does not know,does not know,does not know
+main62,unstable,knows,knows,0.0,0.0,0.0,0.0,-0.5187,0.1667,0.1667,0.3333,True,False,,,
+main63,does not know,knows,knows,0.0,0.0,0.0,0.0,-5.495,1.0,1.0,1.0,True,False,does not know,does not know,does not know
+main64,knows,knows,knows,0.5,0.0,0.1667,0.0,,0.0,0.0,1.0,False,False,,"knows, not active","knows, not active"
+main65,knows,knows,knows,0.0,0.0,0.6667,0.0,,1.0,1.0,1.0,False,False,,"knows, not active","knows, not active"
+main66,knows,knows,knows,0.0,0.0,0.0,0.0,-3.0843,0.1667,0.0,0.1667,True,False,"knows, not active","knows, not active","knows, not active"
+main67,unstable,knows,knows,0.8333,0.0,0.3333,0.0,-1.7686,0.6667,0.6667,0.3333,True,False,,,
+main68,does not know,knows,knows,0.6667,0.0,0.1667,0.0,-3.1562,1.0,1.0,1.0,True,False,does not know,does not know,does not know
+main69,unstable,does not know,knows,0.8333,0.0,0.1667,0.0,,0.0,0.1667,0.3333,False,False,,,
+main70,unstable,knows,knows,0.6667,0.1667,0.1667,0.3333,,0.8333,0.3333,0.6667,False,False,,,
+main71,unstable,knows,knows,0.8333,0.0,0.0,0.0,-0.852,1.0,0.8333,1.0,True,False,,,
+main72,unstable,knows,knows,0.0,0.0,0.0,0.0,-2.6332,0.0,0.3333,0.0,True,False,,,
+main73,unstable,unstable,knows,0.0,0.0,0.0,0.0,-0.7074,0.0,0.0,0.0,True,False,,,
+main74,knows,knows,knows,0.0,0.0,0.0,0.0,0.2851,0.8333,0.8333,0.8333,True,False,"knows, not active","knows, not active","knows, not active"
+main75,does not know,knows,knows,0.5,0.0,0.0,0.0,-1.6737,1.0,0.5,1.0,True,False,does not know,does not know,does not know
+main76,does not know,knows,knows,1.0,0.0,0.0,0.0,1.063,1.0,0.0,1.0,True,False,does not know,does not know,does not know
+main77,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.1667,0.1667,False,False,does not know,does not know,does not know
+main78,unstable,knows,knows,0.0,0.0,0.0,0.0,,1.0,0.5,1.0,False,False,,,
+main79,unstable,does not know,knows,0.0,0.0,0.0,0.0,,0.8333,0.8333,0.8333,False,False,,,
+main80,knows,unstable,knows,0.0,0.0,0.0,0.0,-6.5814,1.0,0.1667,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main81,does not know,does not know,knows,1.0,0.0,0.6667,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main82,knows,knows,knows,0.0,0.0,0.0,0.0,-1.0879,1.0,1.0,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main83,does not know,does not know,knows,0.3333,0.0,0.0,0.0,,1.0,0.8333,0.8333,False,False,does not know,does not know,does not know
+main84,unstable,knows,knows,0.1667,0.0,0.0,0.0,-3.3751,0.5,0.3333,0.5,True,False,,,
+main85,knows,knows,knows,0.8333,0.0,0.8333,0.0,,1.0,1.0,1.0,False,False,,"knows, not active","knows, not active"
+main86,knows,knows,knows,0.5,0.0,0.5,0.0,,1.0,0.8333,0.8333,False,False,,"knows, not active","knows, not active"
+main87,unstable,does not know,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,,
+main88,does not know,knows,knows,1.0,0.0,1.0,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main89,does not know,knows,knows,1.0,0.0,0.1667,0.0,,0.0,0.0,0.1667,False,False,does not know,does not know,does not know
+main90,does not know,knows,knows,0.3333,0.0,0.6667,0.0,,0.8333,0.1667,1.0,False,False,does not know,does not know,does not know
+main91,knows,knows,knows,0.0,0.0,0.0,0.0,-1.6419,0.3333,0.3333,0.3333,True,False,"knows, not active","knows, not active","knows, not active"
+main92,knows,knows,knows,0.0,0.0,0.0,0.0,-2.2027,0.1667,0.1667,0.1667,True,False,"knows, not active","knows, not active","knows, not active"
+main93,does not know,knows,knows,0.5,0.0,0.0,0.0,,0.6667,0.8333,0.6667,False,False,does not know,does not know,does not know
+main94,knows,knows,knows,0.0,0.0,0.0,0.0,,0.3333,0.3333,0.8333,False,False,,"knows, not active","knows, not active"
+main95,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.1667,False,False,,,
+main96,does not know,knows,knows,0.0,0.0,0.0,0.0,-1.3427,0.6667,0.3333,0.6667,True,False,does not know,does not know,does not know
+main97,knows,knows,knows,0.0,0.1667,0.0,0.1667,-2.3237,0.0,0.0,0.0,True,False,"knows, not active",active,active
+main98,knows,knows,knows,0.0,0.0,0.0,0.0,-2.9524,0.1667,0.1667,0.1667,True,False,"knows, not active","knows, not active","knows, not active"
+main99,knows,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.1667,0.0,False,False,,"knows, not active","knows, not active"
+main100,does not know,knows,knows,0.1667,0.0,0.3333,0.0,,0.8333,0.6667,1.0,False,False,does not know,does not know,does not know
+main101,does not know,unstable,knows,1.0,0.0,0.0,0.0,,1.0,0.1667,1.0,False,False,does not know,does not know,does not know
+main102,does not know,knows,knows,0.8333,0.0,0.1667,0.0,-0.2433,0.8333,0.5,0.8333,True,False,does not know,does not know,does not know
+main103,does not know,does not know,does not know,0.6667,0.0,0.1667,0.0,,0.6667,0.6667,0.6667,False,False,does not know,does not know,does not know
+main104,does not know,knows,knows,0.5,0.0,0.5,0.0,,0.5,0.1667,0.5,False,False,does not know,does not know,does not know
+main105,knows,knows,does not know,0.3333,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main106,does not know,knows,does not know,0.3333,0.0,0.0,0.0,,0.0,0.1667,0.0,False,False,does not know,does not know,does not know
+main107,does not know,knows,unstable,0.0,0.0,0.0,0.0,,0.6667,0.3333,0.6667,False,False,does not know,does not know,does not know
+main108,does not know,knows,knows,0.1667,0.0,0.0,0.0,-2.5408,1.0,0.6667,1.0,True,False,does not know,does not know,does not know
+main109,does not know,does not know,does not know,1.0,0.0,0.8333,0.0,0.3986,1.0,1.0,1.0,True,False,does not know,does not know,does not know
+main110,does not know,does not know,does not know,0.1667,0.0,0.0,0.0,,0.1667,0.1667,0.3333,False,False,does not know,does not know,does not know
+main111,does not know,knows,knows,0.8333,0.0,0.5,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main112,knows,does not know,knows,0.3333,0.0,0.0,0.0,,0.8333,0.6667,1.0,False,False,,"knows, not active","knows, not active"
+main113,does not know,knows,knows,0.3333,0.0,0.0,0.0,,0.0,0.5,1.0,False,False,does not know,does not know,does not know
+main114,does not know,does not know,does not know,0.5,0.0,0.1667,0.0,-1.3016,1.0,1.0,1.0,True,False,does not know,does not know,does not know
+main115,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main116,unstable,knows,does not know,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,,
+main117,unstable,knows,knows,0.5,0.0,0.3333,0.0,2.707,0.3333,0.6667,0.3333,True,False,,,
+main118,does not know,knows,knows,0.1667,0.0,1.0,0.0,-0.0913,0.5,0.0,0.8333,True,False,does not know,does not know,does not know
+main119,does not know,knows,knows,1.0,0.0,0.3333,0.0,,0.0,0.0,0.3333,False,False,does not know,does not know,does not know
+main120,does not know,does not know,does not know,0.1667,0.0,0.0,0.0,-0.3462,1.0,0.8333,1.0,True,False,does not know,does not know,does not know
+main121,knows,knows,knows,0.0,0.0,0.0,0.0,,0.3333,0.1667,1.0,False,False,,"knows, not active","knows, not active"
+main122,knows,knows,knows,0.3333,0.0,0.0,0.0,,0.5,0.5,0.6667,False,False,,"knows, not active","knows, not active"
+main123,does not know,knows,does not know,0.0,0.0,0.0,0.1667,,0.0,0.0,0.0,False,False,does not know,does not know,does not know
+main124,does not know,does not know,knows,0.0,0.0,0.0,0.0,,0.3333,0.1667,0.8333,False,False,does not know,does not know,does not know
+main125,does not know,does not know,does not know,0.1667,0.0,0.1667,0.1667,,0.3333,0.3333,1.0,False,False,does not know,does not know,does not know
+main126,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.8333,0.3333,0.8333,False,False,does not know,does not know,does not know
+main127,knows,knows,knows,0.0,0.0,0.0,0.0,-5.6136,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main128,does not know,does not know,does not know,0.0,0.0,0.0,0.0,,0.8333,0.8333,1.0,False,False,does not know,does not know,does not know
+main129,does not know,knows,knows,0.0,0.0,0.0,0.0,-0.8205,0.8333,0.6667,0.8333,True,False,does not know,does not know,does not know
+main130,does not know,knows,knows,1.0,0.0,0.0,0.0,,0.3333,0.0,0.0,False,False,does not know,does not know,does not know
+main131,does not know,knows,does not know,0.1667,0.0,0.8333,0.0,,0.8333,1.0,1.0,False,False,does not know,does not know,does not know
+main132,does not know,does not know,knows,0.1667,0.0,0.1667,0.0,-2.403,1.0,1.0,1.0,True,False,does not know,does not know,does not know
+main133,unstable,knows,knows,1.0,0.0,0.8333,0.0,,1.0,1.0,1.0,False,False,,,
+main134,does not know,knows,knows,0.5,0.0,0.0,0.0,,0.6667,0.3333,0.6667,False,False,does not know,does not know,does not know
+main135,knows,unstable,knows,1.0,0.0,0.0,0.0,-1.0107,0.6667,0.1667,0.1667,True,False,"knows, not active","knows, not active","knows, not active"
+main136,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.8333,0.1667,0.5,False,False,does not know,does not know,does not know
+main137,does not know,knows,knows,0.3333,0.0,0.5,0.0,,0.8333,0.8333,0.8333,False,False,does not know,does not know,does not know
+main138,does not know,does not know,does not know,0.0,0.0,0.1667,0.0,,0.6667,0.5,0.8333,False,False,does not know,does not know,does not know
+main139,does not know,does not know,does not know,0.6667,0.0,0.1667,0.1667,,0.5,0.6667,0.8333,False,False,does not know,does not know,does not know
+main140,does not know,does not know,does not know,0.8333,0.0,0.8333,0.0,,0.8333,0.6667,1.0,False,False,does not know,does not know,does not know
+main141,does not know,knows,does not know,0.0,0.0,0.0,0.0,,0.0,0.1667,0.5,False,False,does not know,does not know,does not know
+main142,does not know,knows,knows,0.8333,0.0,0.1667,0.0,-1.9852,1.0,1.0,1.0,True,False,does not know,does not know,does not know
+main143,knows,knows,knows,0.5,0.0,0.0,0.0,0.1538,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main144,knows,does not know,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main145,does not know,does not know,does not know,1.0,0.0,0.8333,0.0,,0.8333,1.0,1.0,False,False,does not know,does not know,does not know
+main146,knows,knows,knows,0.3333,0.0,0.1667,0.0,-3.3141,1.0,0.8333,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main147,does not know,knows,knows,0.1667,0.0,0.0,0.0,,1.0,0.8333,1.0,False,False,does not know,does not know,does not know
+main148,unstable,does not know,does not know,0.1667,0.0,0.0,0.0,,0.8333,0.5,0.3333,False,False,,,
+main149,does not know,knows,knows,0.1667,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main150,knows,knows,unstable,0.0,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,,"knows, not active","knows, not active"
+main151,does not know,knows,does not know,0.5,0.0,0.8333,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main152,does not know,knows,knows,0.6667,0.0,1.0,0.0,,0.8333,0.6667,1.0,False,False,does not know,does not know,does not know
+main153,does not know,knows,unstable,0.0,0.0,0.0,0.0,,0.3333,0.1667,0.3333,False,False,does not know,does not know,does not know
+main154,unstable,knows,knows,0.0,0.0,0.0,0.0,-0.3327,0.0,0.0,0.0,True,False,,,
+main155,does not know,does not know,does not know,0.6667,0.0,0.3333,0.1667,,0.8333,0.6667,0.8333,False,False,does not know,does not know,does not know
+main156,unstable,knows,knows,0.0,0.0,0.0,0.1667,,1.0,0.6667,0.8333,False,False,,,
+main157,does not know,knows,does not know,0.6667,0.0,0.6667,0.0,,0.8333,0.3333,0.8333,False,False,does not know,does not know,does not know
+main158,knows,knows,knows,1.0,0.0,0.0,0.0,,1.0,0.8333,1.0,False,False,,"knows, not active","knows, not active"
+main159,knows,does not know,does not know,0.6667,0.1667,0.1667,0.1667,,0.5,0.6667,0.6667,False,False,,active,active
+main160,does not know,does not know,does not know,0.0,0.0,1.0,0.0,,1.0,0.8333,1.0,False,False,does not know,does not know,does not know
+main161,does not know,knows,knows,0.3333,0.0,0.0,0.0,,1.0,0.6667,1.0,False,False,does not know,does not know,does not know
+main162,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.3333,0.0,False,False,does not know,does not know,does not know
+main163,does not know,knows,knows,1.0,0.0,0.0,0.0,-0.8568,1.0,0.6667,1.0,True,False,does not know,does not know,does not know
+main164,unstable,does not know,does not know,0.1667,0.0,0.0,0.0,,0.0,0.1667,0.3333,False,False,,,
+main165,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,1.0,False,False,,,
+main166,knows,knows,knows,0.0,0.0,0.0,0.0,,0.6667,0.3333,0.6667,False,False,,"knows, not active","knows, not active"
+main167,knows,knows,knows,1.0,0.0,0.8333,0.0,,0.6667,0.0,1.0,False,False,,"knows, not active","knows, not active"
+main168,does not know,knows,knows,0.0,0.0,0.0,0.0,-2.28,0.0,0.0,0.0,True,False,does not know,does not know,does not know
+main169,does not know,knows,knows,1.0,0.0,0.5,0.0,-2.0386,1.0,0.8333,1.0,True,False,does not know,does not know,does not know
+main170,does not know,does not know,unstable,0.5,0.0,0.0,0.0,,0.8333,1.0,1.0,False,False,does not know,does not know,does not know
+main171,knows,knows,knows,0.1667,0.0,0.0,0.5,,0.6667,0.0,0.0,False,False,,"knows, not active",active
+main172,knows,knows,knows,0.3333,0.0,0.0,0.0,-0.3339,1.0,1.0,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main173,knows,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.1667,0.0,False,False,,"knows, not active","knows, not active"
+main174,knows,knows,knows,0.0,0.0,0.0,0.0,-0.9916,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main175,does not know,unstable,does not know,0.0,0.0,0.0,0.1667,,0.6667,0.3333,0.6667,False,False,does not know,does not know,does not know
+main176,does not know,unstable,does not know,0.3333,0.0,0.1667,0.0,,0.0,0.1667,0.0,False,False,does not know,does not know,does not know
+main177,does not know,does not know,does not know,1.0,0.0,0.5,0.0,,0.8333,0.6667,0.8333,False,False,does not know,does not know,does not know
+main178,does not know,knows,knows,0.1667,0.0,0.0,0.0,,1.0,1.0,0.1667,False,False,does not know,does not know,does not know
+main179,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.6667,0.6667,0.8333,False,False,does not know,does not know,does not know
+main180,does not know,does not know,does not know,0.5,0.0,0.5,0.0,,0.5,0.3333,0.6667,False,False,does not know,does not know,does not know
+main181,does not know,does not know,does not know,0.0,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main182,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main183,unstable,does not know,knows,0.0,0.0,0.1667,0.0,,1.0,0.8333,1.0,False,False,,,
+main184,knows,knows,knows,1.0,0.0,0.1667,0.0,-1.0918,1.0,0.5,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main185,does not know,knows,does not know,0.8333,0.0,1.0,0.0,-3.3327,1.0,1.0,0.8333,True,False,does not know,does not know,does not know
+main186,unstable,does not know,does not know,0.3333,0.0,0.1667,0.1667,,0.3333,0.1667,0.3333,False,False,,,
+main187,knows,knows,knows,0.6667,0.0,0.0,0.0,-2.3035,1.0,1.0,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main188,does not know,unstable,knows,0.0,0.0,0.0,0.0,,0.1667,0.3333,0.8333,False,False,does not know,does not know,does not know
+main189,does not know,does not know,knows,1.0,0.0,1.0,0.0,-1.4191,1.0,0.5,1.0,True,False,does not know,does not know,does not know
+main190,does not know,does not know,knows,0.8333,0.0,0.8333,0.0,,0.3333,1.0,1.0,False,False,does not know,does not know,does not know
+main191,knows,knows,knows,0.0,0.0,0.0,0.0,-2.3124,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main192,knows,knows,knows,0.0,0.0,0.0,0.0,,0.5,0.1667,0.5,False,False,,"knows, not active","knows, not active"
+main193,knows,knows,knows,0.0,0.0,0.0,0.0,-5.5349,0.3333,0.3333,0.1667,True,False,"knows, not active","knows, not active","knows, not active"
+main194,does not know,does not know,knows,0.6667,0.0,0.1667,0.0,,1.0,0.6667,1.0,False,False,does not know,does not know,does not know
+main195,does not know,knows,knows,0.0,0.0,0.0,0.0,,1.0,0.6667,1.0,False,False,does not know,does not know,does not know
+main196,knows,knows,knows,0.0,0.0,0.0,0.0,-2.0925,0.1667,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main197,unstable,knows,does not know,0.5,0.0,0.0,0.0,,1.0,1.0,0.0,False,False,,,
+main198,does not know,knows,knows,0.8333,0.0,0.0,0.0,-0.2214,1.0,1.0,1.0,True,False,does not know,does not know,does not know
+main199,unstable,knows,knows,0.1667,0.1667,0.1667,0.1667,,0.6667,0.5,1.0,False,False,,,
+main200,does not know,knows,knows,0.0,0.0,0.0,0.0,-3.8317,0.0,0.0,0.0,True,False,does not know,does not know,does not know
+main201,unstable,knows,does not know,0.5,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,,,
+main202,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.0,0.1667,False,False,,,
+main203,knows,knows,knows,0.0,0.0,0.0,0.0,,0.8333,0.5,0.8333,False,False,,"knows, not active","knows, not active"
+main204,does not know,knows,does not know,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,does not know,does not know,does not know
+main205,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.8333,0.5,1.0,False,False,,,
+main206,does not know,knows,does not know,0.3333,0.0,0.0,0.0,,0.5,0.5,0.5,False,False,does not know,does not know,does not know
+main207,knows,unstable,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main208,unstable,knows,knows,0.1667,0.1667,0.0,0.1667,,1.0,0.1667,1.0,False,False,,,
+main209,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,,
+main210,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main211,unstable,knows,knows,0.0,0.0,0.0,0.0,-1.7975,0.3333,0.1667,0.3333,True,False,,,
+main212,knows,knows,knows,0.0,0.0,0.0,0.0,-0.4855,0.6667,0.5,0.6667,True,False,"knows, not active","knows, not active","knows, not active"
+main213,unstable,knows,knows,0.8333,0.0,0.8333,0.0,,1.0,0.6667,1.0,False,False,,,
+main214,unstable,unstable,does not know,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,,
+main215,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main216,knows,knows,knows,0.1667,0.0,0.1667,0.0,-0.614,0.6667,0.6667,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main217,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,1.0,False,False,,"knows, not active","knows, not active"
+main218,knows,knows,knows,0.0,0.0,0.0,0.0,,0.3333,0.3333,1.0,False,False,,"knows, not active","knows, not active"
+main219,knows,knows,knows,0.0,0.0,0.0,0.0,,0.3333,0.8333,0.0,False,False,,"knows, not active","knows, not active"
+main220,unstable,knows,knows,0.0,0.0,0.0,0.0,,1.0,0.6667,1.0,False,False,,,
+main221,does not know,does not know,knows,0.5,0.0,0.0,0.0,-1.6817,1.0,0.5,1.0,True,False,does not know,does not know,does not know
+main222,knows,knows,knows,0.0,0.1667,0.0,0.1667,-1.0427,0.0,0.0,0.3333,True,False,"knows, not active",active,active
+main223,knows,unstable,knows,0.0,0.0,0.0,0.0,-2.4052,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main224,knows,knows,knows,0.1667,0.0,0.0,0.0,0.7629,0.3333,0.1667,0.5,True,False,active,"knows, not active","knows, not active"
+main225,knows,knows,knows,0.0,0.0,0.0,0.0,-5.899,0.3333,0.1667,0.3333,True,False,"knows, not active","knows, not active","knows, not active"
+main226,knows,knows,knows,0.1667,0.0,0.0,0.0,-0.7278,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main227,does not know,knows,knows,0.0,0.0,0.0,0.0,-0.5804,1.0,1.0,1.0,True,False,does not know,does not know,does not know
+main228,knows,knows,knows,0.0,0.0,0.0,0.0,-2.8875,0.1667,0.1667,0.1667,True,False,"knows, not active","knows, not active","knows, not active"
+main229,knows,knows,knows,0.0,0.0,0.0,0.0,-1.8208,1.0,0.6667,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main230,unstable,knows,knows,0.0,0.0,0.0,0.0,,1.0,0.8333,1.0,False,False,,,
+main231,knows,knows,knows,0.0,0.0,0.0,0.0,-2.1952,0.1667,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main232,does not know,knows,knows,0.1667,0.0,1.0,0.0,-1.4975,1.0,1.0,1.0,True,False,does not know,does not know,does not know
+main233,knows,knows,knows,0.1667,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,,"knows, not active","knows, not active"
+main234,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.1667,False,False,does not know,does not know,does not know
+main235,does not know,knows,knows,0.1667,0.0,0.0,0.0,-0.4727,1.0,1.0,1.0,True,False,does not know,does not know,does not know
+main236,unstable,does not know,knows,0.0,0.0,0.0,0.0,,1.0,0.8333,0.8333,False,False,,,
+main237,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main238,knows,knows,knows,0.0,0.0,0.0,0.0,,0.5,0.6667,1.0,False,False,,"knows, not active","knows, not active"
+main239,knows,knows,knows,0.1667,0.0,0.0,0.0,,0.1667,0.1667,0.3333,False,False,,"knows, not active","knows, not active"
+main240,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.5,0.5,0.5,False,False,,,
+main241,knows,knows,knows,0.0,0.0,0.0,0.0,-1.8142,0.8333,0.8333,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main242,knows,knows,knows,0.0,0.0,0.0,0.0,-2.5027,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main243,knows,knows,knows,0.0,0.0,0.0,0.0,-0.1264,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main244,does not know,does not know,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,does not know,does not know,does not know
+main245,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.5,0.3333,0.3333,False,False,does not know,does not know,does not know
+main246,knows,knows,knows,0.1667,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main247,knows,knows,knows,0.0,0.0,1.0,0.0,0.231,0.3333,0.5,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main248,does not know,knows,knows,0.0,0.0,0.0,0.0,,1.0,0.8333,1.0,False,False,does not know,does not know,does not know
+main249,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.3333,0.1667,0.6667,False,False,does not know,does not know,does not know
+main250,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.5,False,False,,,
+main251,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.1667,0.1667,False,False,,,
+main252,knows,does not know,knows,0.8333,0.0,0.0,0.0,-0.581,0.5,0.5,0.5,True,False,"knows, not active","knows, not active","knows, not active"
+main253,does not know,knows,knows,0.0,0.0,0.0,0.0,-2.2786,0.1667,0.1667,0.1667,True,False,does not know,does not know,does not know
+main254,knows,knows,knows,0.0,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,,"knows, not active","knows, not active"
+main255,unstable,knows,knows,0.1667,0.0,0.0,0.0,,1.0,0.8333,1.0,False,False,,,
+main256,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main257,does not know,knows,knows,0.8333,0.0,0.1667,0.0,,0.5,0.0,0.3333,False,False,does not know,does not know,does not know
+main258,knows,knows,knows,0.0,0.0,0.0,0.0,,0.6667,0.6667,0.6667,False,False,,"knows, not active","knows, not active"
+main259,unstable,does not know,knows,0.3333,0.0,0.0,0.0,-0.516,0.6667,0.5,1.0,True,False,,,
+main260,does not know,knows,knows,1.0,0.0,0.3333,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main261,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.8333,0.8333,1.0,False,False,does not know,does not know,does not know
+main262,knows,knows,knows,0.0,0.0,0.0,0.0,,0.5,0.8333,0.6667,False,False,,"knows, not active","knows, not active"
+main263,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.1667,0.0,True,True,,"knows, not active","knows, not active"
+main264,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.1667,0.1667,False,False,does not know,does not know,does not know
+main265,knows,knows,knows,0.0,0.0,0.0,0.0,-1.2803,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main266,knows,knows,knows,0.1667,0.0,0.1667,0.0,,1.0,0.5,1.0,False,False,,"knows, not active","knows, not active"
+main267,unstable,knows,knows,0.0,0.0,0.0,0.0,-1.5204,0.8333,0.8333,0.8333,True,False,,,
+main268,does not know,does not know,knows,0.3333,0.0,0.0,0.0,-1.0918,1.0,0.1667,1.0,True,False,does not know,does not know,does not know
+main269,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,does not know,does not know,does not know
+main270,unstable,knows,knows,0.5,0.0,0.3333,0.0,-1.5547,1.0,1.0,1.0,True,False,,,
+main271,does not know,knows,knows,0.8333,0.0,0.0,0.0,,0.0,0.0,0.3333,False,False,does not know,does not know,does not know
+main272,does not know,knows,does not know,0.0,0.0,0.0,0.0,,0.6667,0.6667,0.6667,False,False,does not know,does not know,does not know
+main273,unstable,knows,knows,0.0,0.0,0.8333,0.0,,0.5,0.6667,0.3333,False,False,,,
+main274,unstable,knows,knows,0.0,0.0,0.0,0.0,0.2412,1.0,1.0,1.0,True,False,,,
+main275,knows,knows,knows,0.8333,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main276,knows,does not know,does not know,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main277,does not know,knows,knows,0.3333,0.0,0.0,0.0,-2.3124,0.8333,0.5,0.5,True,False,does not know,does not know,does not know
+main278,unstable,knows,knows,0.6667,0.0,0.6667,0.0,,0.0,0.0,0.0,False,False,,,
+main279,knows,knows,knows,0.0,0.0,0.0,0.0,,0.6667,0.0,0.6667,False,False,,"knows, not active","knows, not active"
+main280,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,,
+main281,knows,knows,knows,0.1667,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main282,knows,knows,knows,0.0,0.0,0.0,0.0,0.5439,0.1667,0.0,0.3333,True,False,active,"knows, not active","knows, not active"
+main283,knows,knows,knows,0.0,0.0,0.0,0.0,-1.5735,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main284,unstable,knows,knows,1.0,0.0,0.8333,0.0,-0.324,1.0,1.0,1.0,True,False,,,
+main285,knows,knows,knows,0.6667,0.0,0.0,0.0,,1.0,0.5,1.0,True,True,,"knows, not active","knows, not active"
+main286,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.5,0.0,1.0,False,False,,,
+main287,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main288,does not know,knows,does not know,0.3333,0.0,0.0,0.0,-0.7924,1.0,1.0,1.0,True,False,does not know,does not know,does not know
+main289,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main290,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.3333,False,False,does not know,does not know,does not know
+main291,knows,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.1667,0.1667,False,False,,"knows, not active","knows, not active"
+main292,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.1667,0.1667,False,False,,,
+main293,unstable,knows,knows,1.0,0.0,0.6667,0.0,,1.0,1.0,1.0,False,False,,,
+main294,unstable,knows,knows,0.6667,0.0,0.5,0.0,-3.2702,1.0,0.5,1.0,True,False,,,
+main295,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main296,does not know,knows,knows,0.6667,0.0,0.1667,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main297,unstable,knows,knows,0.0,0.0,0.0,0.0,-1.5208,0.3333,0.3333,0.3333,True,False,,,
+main298,knows,does not know,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main299,knows,knows,knows,0.1667,0.0,0.0,0.0,-1.1857,0.6667,0.5,0.3333,True,False,"knows, not active","knows, not active","knows, not active"
+main300,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main301,knows,knows,knows,0.6667,0.1667,0.3333,0.1667,,0.0,0.0,0.0,False,False,,active,active
+main302,knows,knows,knows,0.0,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,,"knows, not active","knows, not active"
+main303,knows,knows,knows,0.8333,0.1667,0.0,0.1667,,0.1667,0.1667,0.1667,False,False,,active,active
+main304,knows,knows,knows,0.0,0.0,0.0,0.0,-2.8579,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main305,knows,knows,knows,0.6667,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main306,unstable,does not know,knows,0.5,0.0,0.0,0.0,-1.4068,1.0,0.8333,1.0,True,False,,,
+main307,unstable,knows,knows,0.0,0.0,0.0,0.0,,1.0,0.8333,1.0,False,False,,,
+main308,does not know,knows,knows,0.0,0.0,0.0,0.0,-1.7579,1.0,0.6667,1.0,True,False,does not know,does not know,does not know
+main309,knows,knows,knows,0.1667,0.0,0.1667,0.0,,0.3333,0.3333,0.1667,True,True,,"knows, not active","knows, not active"
+main310,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.3333,0.3333,False,False,,,
+main311,does not know,knows,knows,0.1667,0.0,0.0,0.0,-3.2974,1.0,0.5,0.6667,True,False,does not know,does not know,does not know
+main312,knows,knows,knows,0.0,0.0,0.0,0.0,-1.4606,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main313,knows,knows,knows,0.0,0.0,0.0,0.0,-1.3928,0.1667,0.0,0.1667,True,False,"knows, not active","knows, not active","knows, not active"
+main314,knows,knows,knows,0.0,0.0,0.0,0.0,-1.9858,0.0,0.0,0.1667,True,False,"knows, not active","knows, not active","knows, not active"
+main315,knows,does not know,knows,0.6667,0.0,0.0,0.0,-1.3151,1.0,1.0,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main316,unstable,knows,knows,0.0,0.0,0.0,0.0,,1.0,0.8333,1.0,False,False,,,
+main317,knows,knows,knows,0.1667,0.0,0.0,0.0,,1.0,0.8333,0.8333,False,False,,"knows, not active","knows, not active"
+main318,knows,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main319,knows,knows,knows,0.8333,0.0,0.0,0.0,0.1795,0.8333,1.0,0.1667,True,False,"knows, not active","knows, not active","knows, not active"
+main320,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main321,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main322,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.8333,0.1667,0.8333,False,False,does not know,does not know,does not know
+main323,knows,knows,knows,0.3333,0.1667,0.0,0.1667,,0.8333,0.5,1.0,False,False,,active,active
+main324,knows,knows,knows,0.0,0.0,0.0,0.0,-1.2535,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main325,knows,knows,knows,0.0,0.0,0.0,0.0,-1.851,1.0,1.0,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main326,knows,knows,knows,0.0,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,,"knows, not active","knows, not active"
+main327,knows,knows,knows,0.0,0.0,0.0,0.0,-2.034,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main328,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,,
+main329,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main330,knows,knows,knows,0.0,0.0,0.0,0.0,,0.8333,0.5,0.8333,False,False,,"knows, not active","knows, not active"
+main331,knows,knows,knows,0.0,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,,"knows, not active","knows, not active"
+main332,unstable,knows,knows,0.1667,0.0,0.1667,0.0,,0.6667,0.3333,1.0,False,False,,,
+main333,unstable,knows,knows,0.0,0.0,0.0,0.0,-1.6042,1.0,1.0,1.0,True,False,,,
+main334,unstable,knows,knows,0.1667,0.0,0.5,0.0,-0.9575,1.0,1.0,1.0,True,False,,,
+main335,unstable,knows,knows,1.0,0.0,0.5,0.0,,1.0,0.5,1.0,False,False,,,
+main336,knows,knows,knows,0.0,0.0,0.3333,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main337,knows,knows,knows,0.1667,0.0,0.5,0.0,,0.1667,0.0,0.6667,False,False,,"knows, not active","knows, not active"
+main338,knows,knows,knows,0.0,0.0,0.0,0.0,0.3514,0.5,0.3333,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main339,knows,knows,knows,0.3333,0.0,0.0,0.0,-2.9952,1.0,0.8333,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main340,knows,knows,knows,0.3333,0.0,0.0,0.0,,1.0,0.8333,1.0,False,False,,"knows, not active","knows, not active"
+main341,knows,knows,knows,0.3333,0.0,0.0,0.0,-1.2766,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main342,knows,knows,knows,0.0,0.0,0.0,0.0,0.4955,0.0,0.0,0.8333,True,False,"knows, not active","knows, not active","knows, not active"
+main343,knows,knows,knows,0.3333,0.0,0.0,0.0,-5.8006,0.5,0.5,0.5,True,False,"knows, not active","knows, not active","knows, not active"
+main344,knows,knows,knows,0.5,0.0,0.1667,0.0,,0.5,0.5,0.5,False,False,,"knows, not active","knows, not active"
+main345,does not know,does not know,knows,0.6667,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main346,does not know,knows,knows,0.3333,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main347,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main348,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main349,knows,knows,knows,0.0,0.0,0.0,0.0,,1.0,0.6667,1.0,False,False,,"knows, not active","knows, not active"
+main350,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main351,does not know,knows,does not know,0.8333,0.0,1.0,0.0,,0.5,0.3333,1.0,False,False,does not know,does not know,does not know
+main352,unstable,knows,knows,0.0,0.0,0.0,0.0,,1.0,0.0,1.0,False,False,,,
+main353,does not know,knows,does not know,0.1667,0.0,0.0,0.0,,1.0,0.6667,1.0,False,False,does not know,does not know,does not know
+main354,unstable,knows,does not know,0.8333,0.0,0.0,0.0,,1.0,0.6667,1.0,False,False,,,
+main355,knows,knows,knows,0.0,0.0,0.0,0.0,-2.0637,0.8333,0.5,0.8333,True,False,"knows, not active","knows, not active","knows, not active"
+main356,knows,knows,knows,0.6667,0.0,0.0,0.0,-0.1925,0.0,0.0,0.3333,True,False,"knows, not active","knows, not active","knows, not active"
+main357,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.1667,1.0,False,False,,,
+main358,knows,knows,knows,0.0,0.0,0.0,0.0,-2.3779,0.3333,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main359,does not know,does not know,knows,0.1667,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main360,does not know,knows,knows,0.0,0.0,0.0,0.0,,1.0,0.6667,1.0,False,False,does not know,does not know,does not know
+main361,knows,knows,knows,0.8333,0.0,0.5,0.0,,0.0,0.1667,1.0,False,False,,"knows, not active","knows, not active"
+main362,knows,knows,knows,0.1667,0.0,0.5,0.0,,1.0,0.3333,1.0,False,False,,"knows, not active","knows, not active"
+main363,does not know,knows,knows,0.5,0.0,0.0,0.0,,1.0,0.6667,1.0,False,False,does not know,does not know,does not know
+main364,knows,knows,knows,0.3333,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,,"knows, not active","knows, not active"
+main365,unstable,does not know,knows,0.3333,0.0,0.0,0.0,0.0937,0.6667,0.1667,0.6667,True,False,,,
+main366,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.5,0.1667,0.5,False,False,does not know,does not know,does not know
+main367,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main368,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main369,knows,knows,knows,0.6667,0.0,0.1667,0.0,,1.0,0.0,0.8333,False,False,,"knows, not active","knows, not active"
+main370,does not know,knows,knows,0.0,0.0,0.0,0.0,,1.0,1.0,0.8333,False,False,does not know,does not know,does not know
+main371,knows,knows,knows,0.0,0.0,0.5,0.0,,0.1667,0.1667,0.6667,False,False,,"knows, not active","knows, not active"
+main372,does not know,knows,knows,0.6667,0.0,0.0,0.0,-1.8496,1.0,0.6667,1.0,True,False,does not know,does not know,does not know
+main373,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main374,knows,knows,knows,0.6667,0.0,0.1667,0.0,,1.0,1.0,1.0,False,False,,"knows, not active","knows, not active"
+main375,knows,knows,knows,0.5,0.0,0.0,0.0,0.4384,0.0,0.0,0.5,True,False,"knows, not active","knows, not active","knows, not active"
+main376,knows,knows,knows,0.0,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,,"knows, not active","knows, not active"
+main377,knows,knows,knows,0.0,0.0,0.0,0.0,-1.3478,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main378,does not know,knows,knows,0.8333,0.0,0.6667,0.0,,0.6667,0.6667,1.0,False,False,does not know,does not know,does not know
+main379,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main380,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main381,unstable,knows,does not know,0.0,0.0,0.0,0.0,,0.8333,0.6667,0.8333,False,False,,,
+main382,unstable,knows,knows,1.0,0.0,0.3333,0.0,,0.5,0.1667,1.0,False,False,,,
+main383,does not know,knows,knows,0.0,0.0,0.0,0.0,-1.0238,0.0,0.0,0.1667,True,False,does not know,does not know,does not know
+main384,does not know,knows,does not know,0.1667,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main385,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,,
+main386,does not know,knows,knows,1.0,0.0,0.0,0.0,-2.191,1.0,1.0,1.0,True,False,does not know,does not know,does not know
+main387,does not know,knows,knows,0.3333,0.0,0.0,0.0,-1.1208,1.0,0.6667,1.0,True,False,does not know,does not know,does not know
+main388,knows,knows,knows,0.0,0.0,0.0,0.0,0.0592,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main389,knows,knows,knows,0.0,0.0,0.0,0.0,0.0657,0.5,0.3333,0.3333,True,False,"knows, not active","knows, not active","knows, not active"
+main390,knows,does not know,knows,0.6667,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,,"knows, not active","knows, not active"
+main391,knows,knows,knows,0.0,0.0,0.1667,0.0,,1.0,0.8333,1.0,False,False,,"knows, not active","knows, not active"
+main392,knows,knows,knows,0.0,0.0,0.0,0.0,-1.2355,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main393,does not know,knows,knows,0.0,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main394,knows,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main395,does not know,knows,knows,0.0,0.0,0.0,0.0,,1.0,0.8333,1.0,False,False,does not know,does not know,does not know
+main396,unstable,knows,knows,0.3333,0.0,0.0,0.0,,0.8333,0.0,1.0,False,False,,,
+main397,unstable,knows,knows,0.0,0.0,0.0,0.0,-0.6208,1.0,0.8333,1.0,True,False,,,
+main398,knows,knows,knows,0.0,0.0,0.0,0.0,-3.1602,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main399,knows,knows,knows,0.0,0.1667,0.0,0.0,0.7502,0.0,0.0,0.0,True,False,active,active,"knows, not active"
+main400,does not know,does not know,does not know,0.0,0.0,0.0,0.0,-0.6944,1.0,0.0,1.0,True,False,does not know,does not know,does not know
+main401,does not know,does not know,does not know,0.0,0.0,0.0,0.0,,0.1667,0.1667,0.5,False,False,does not know,does not know,does not know
+main402,unstable,knows,knows,0.0,0.0,0.0,0.0,-3.314,0.0,0.0,1.0,True,False,,,
+main403,unstable,knows,knows,0.6667,0.0,0.0,0.0,-0.9213,1.0,1.0,1.0,True,False,,,
+main404,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,,
+main405,knows,knows,knows,0.1667,0.0,0.0,0.0,-1.473,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main406,does not know,does not know,does not know,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,does not know,does not know,does not know
+main407,does not know,does not know,does not know,0.0,0.0,0.0,0.0,,0.6667,0.3333,0.8333,False,False,does not know,does not know,does not know
+main408,knows,knows,knows,0.1667,0.0,0.1667,0.0,-1.4855,0.0,0.0,0.1667,True,False,"knows, not active","knows, not active","knows, not active"
+main409,does not know,knows,knows,1.0,0.0,0.6667,0.0,,0.3333,0.1667,1.0,False,False,does not know,does not know,does not know
+main410,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.1667,0.1667,False,False,does not know,does not know,does not know
+main411,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main412,knows,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.1667,0.1667,False,False,,"knows, not active","knows, not active"
+main413,knows,does not know,knows,0.0,0.0,0.0,0.0,,0.1667,0.0,0.1667,False,False,,"knows, not active","knows, not active"
+main414,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.6667,False,False,does not know,does not know,does not know
+main415,does not know,knows,knows,0.3333,0.0,0.8333,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main416,unstable,knows,knows,0.0,0.0,1.0,0.0,-0.7004,0.6667,0.6667,1.0,True,False,,,
+main417,knows,knows,knows,0.0,0.0,0.0,0.0,-1.7451,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main418,does not know,does not know,knows,0.0,0.0,0.0,0.1667,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main419,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.8333,0.8333,1.0,False,False,does not know,does not know,does not know
+main420,unstable,knows,knows,0.6667,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,,,
+main421,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main422,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main423,knows,knows,knows,0.1667,0.0,0.0,0.0,,0.3333,0.3333,0.3333,False,False,,"knows, not active","knows, not active"
+main424,knows,does not know,does not know,0.6667,0.0,0.1667,0.0,1.3345,0.8333,0.8333,0.8333,True,False,active,"knows, not active","knows, not active"
+main425,knows,knows,knows,1.0,0.0,1.0,0.0,0.8077,0.6667,0.0,1.0,True,False,active,"knows, not active","knows, not active"
+main426,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.8333,False,False,does not know,does not know,does not know
+main427,knows,knows,knows,0.0,0.0,0.0,0.1667,,0.0,0.1667,0.1667,False,False,,"knows, not active",active
+main428,knows,knows,knows,0.0,0.0,0.0,0.1667,-3.2514,0.1667,0.0,0.1667,True,False,"knows, not active","knows, not active",active
+main429,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.1667,0.0,False,False,,"knows, not active","knows, not active"
+main430,knows,knows,knows,0.0,0.0,0.0,0.0,-4.1021,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main431,knows,knows,knows,0.8333,0.0,0.0,0.0,,1.0,0.8333,1.0,False,False,,"knows, not active","knows, not active"
+main432,does not know,unstable,knows,0.8333,0.0,0.0,0.0,-5.3882,1.0,1.0,1.0,True,False,does not know,does not know,does not know
+main433,knows,knows,knows,0.0,0.0,0.0,0.0,,0.8333,0.3333,0.8333,False,False,,"knows, not active","knows, not active"
+main434,knows,unstable,knows,0.0,0.0,0.3333,0.0,,0.5,0.1667,1.0,False,False,,"knows, not active","knows, not active"
+main435,does not know,knows,knows,0.3333,0.0,0.0,0.0,,0.1667,0.3333,0.0,False,False,does not know,does not know,does not know
+main436,does not know,knows,unstable,0.5,0.0,0.0,0.0,,0.8333,0.0,0.8333,False,False,does not know,does not know,does not know
+main437,unstable,knows,knows,0.0,0.0,0.0,0.0,-1.8051,0.0,0.0,0.1667,True,False,,,
+main438,unstable,knows,knows,1.0,0.0,1.0,0.0,,0.6667,0.0,1.0,False,False,,,
+main439,does not know,knows,knows,0.3333,0.0,0.1667,0.0,,1.0,0.8333,1.0,False,False,does not know,does not know,does not know
+main440,knows,knows,knows,0.0,0.0,0.0,0.0,-7.3902,1.0,1.0,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main441,knows,knows,knows,0.1667,0.0,0.0,0.0,,0.8333,0.6667,0.6667,False,False,,"knows, not active","knows, not active"
+main442,does not know,knows,knows,0.0,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main443,unstable,knows,knows,1.0,0.3333,0.3333,0.0,0.0612,1.0,0.8333,1.0,True,False,,,
+main444,unstable,knows,knows,0.0,0.0,0.0,0.0,-1.5034,0.0,0.0,0.0,True,False,,,
+main445,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main446,knows,knows,knows,0.5,0.0,0.1667,0.0,,1.0,1.0,1.0,False,False,,"knows, not active","knows, not active"
+main447,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,,
+main448,unstable,knows,knows,0.1667,0.0,0.1667,0.0,-2.6786,1.0,0.6667,1.0,True,False,,,
+main449,knows,knows,knows,0.0,0.0,0.0,0.0,-3.3649,0.8333,0.5,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main450,knows,knows,knows,0.0,0.0,0.0,0.0,,0.8333,0.5,1.0,False,False,,"knows, not active","knows, not active"
+main451,knows,knows,knows,0.0,0.0,0.0,0.0,-3.4909,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main452,knows,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main453,knows,knows,knows,0.0,0.0,0.0,0.0,,0.5,0.3333,0.1667,False,False,,"knows, not active","knows, not active"
+main454,knows,knows,knows,0.3333,0.0,0.5,0.0,,0.5,0.5,1.0,False,False,,"knows, not active","knows, not active"
+main455,knows,does not know,knows,0.0,0.0,0.0,0.0,-1.9503,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main456,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.1667,False,False,,"knows, not active","knows, not active"
+main457,knows,knows,knows,0.0,0.0,0.0,0.0,-1.4121,0.5,0.1667,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main458,knows,knows,knows,0.0,0.0,0.0,0.0,,0.8333,0.6667,0.6667,False,False,,"knows, not active","knows, not active"
+main459,knows,knows,knows,0.0,0.0,0.0,0.0,,0.5,0.0,1.0,False,False,,"knows, not active","knows, not active"
+main460,does not know,knows,knows,0.0,0.0,0.0,0.0,-1.1119,0.8333,0.6667,1.0,True,False,does not know,does not know,does not know
+main461,knows,knows,knows,0.5,0.0,0.5,0.0,,1.0,0.5,1.0,False,False,,"knows, not active","knows, not active"
+main462,knows,knows,knows,0.0,0.0,0.0,0.0,-0.8627,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main463,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.3333,0.0,1.0,False,False,does not know,does not know,does not know
+main464,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,does not know,does not know,does not know
+main465,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.3333,0.5,0.3333,False,False,,,
+main466,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.6667,0.5,0.6667,False,False,does not know,does not know,does not know
+main467,knows,knows,knows,0.0,0.0,0.0,0.0,,1.0,0.8333,1.0,False,False,,"knows, not active","knows, not active"
+main468,knows,knows,knows,0.0,0.0,0.0,0.0,,0.1667,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main469,knows,knows,does not know,0.0,0.0,0.0,0.0,,0.6667,0.6667,1.0,False,False,,"knows, not active","knows, not active"
+main470,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main471,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.0,False,False,,"knows, not active","knows, not active"
+main472,knows,knows,knows,1.0,0.0,0.8333,0.0,,0.0,0.0,1.0,False,False,,"knows, not active","knows, not active"
+main473,knows,knows,knows,1.0,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,,"knows, not active","knows, not active"
+main474,unstable,knows,knows,0.0,0.0,0.0,0.0,,0.8333,0.3333,0.8333,False,False,,,
+main475,knows,knows,knows,0.1667,0.0,0.0,0.0,,0.1667,0.1667,0.1667,False,False,,"knows, not active","knows, not active"
+main476,knows,knows,knows,0.0,0.0,0.0,0.0,,0.0,0.0,0.1667,False,False,,"knows, not active","knows, not active"
+main477,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.6667,0.0,1.0,False,False,does not know,does not know,does not know
+main478,knows,knows,does not know,0.0,0.0,0.0,0.0,,0.5,0.1667,0.5,False,False,,"knows, not active","knows, not active"
+main479,does not know,does not know,knows,0.0,0.0,0.0,0.0,,0.3333,0.0,1.0,False,False,does not know,does not know,does not know
+main480,knows,knows,knows,0.0,0.0,0.0,0.0,-4.2204,0.3333,0.1667,0.3333,True,False,"knows, not active","knows, not active","knows, not active"
+main481,knows,knows,knows,0.0,0.0,0.0,0.0,-0.8155,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main482,does not know,knows,knows,1.0,0.0,1.0,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main483,knows,knows,knows,0.0,0.0,0.0,0.0,-1.4958,0.0,0.0,0.0,True,False,"knows, not active","knows, not active","knows, not active"
+main484,knows,knows,knows,0.0,0.0,0.0,0.0,-0.9038,1.0,1.0,1.0,True,False,"knows, not active","knows, not active","knows, not active"
+main485,knows,knows,knows,0.0,0.0,0.0,0.0,,0.5,0.0,0.6667,False,False,,"knows, not active","knows, not active"
+main486,does not know,knows,knows,0.0,0.0,0.3333,0.0,-2.6745,1.0,0.6667,1.0,True,False,does not know,does not know,does not know
+main487,knows,knows,does not know,0.1667,0.0,0.0,0.0,-1.3568,0.0,0.0,0.1667,True,False,"knows, not active","knows, not active","knows, not active"
+main488,unstable,does not know,does not know,0.0,0.0,0.0,0.0,-3.0786,0.0,0.0,0.0,True,False,,,
+main489,does not know,knows,does not know,0.1667,0.0,0.0,0.0,,1.0,1.0,1.0,False,False,does not know,does not know,does not know
+main490,does not know,knows,knows,0.0,0.0,0.0,0.0,,0.3333,0.0,0.6667,False,False,does not know,does not know,does not know
+main491,does not know,knows,unstable,1.0,0.0,0.5,0.0,,0.8333,0.5,1.0,False,False,does not know,does not know,does not know
+main492,does not know,unstable,knows,1.0,0.0,0.0,0.0,-1.1149,1.0,1.0,1.0,True,False,does not know,does not know,does not know
+main493,does not know,knows,does not know,0.0,0.0,0.0,0.0,-1.2851,1.0,0.0,1.0,True,False,does not know,does not know,does not know

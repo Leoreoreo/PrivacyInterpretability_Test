@@ -1,0 +1,376 @@
+{
+ "K": {
+  "knows": 221,
+  "does not know": 174,
+  "unstable": 98
+ },
+ "schemes": {
+  "internal | all cases": {
+   "does not know": {
+    "n": 174,
+    "leaking": 150,
+    "leaking_bench": 140,
+    "leaking_overlap": 160,
+    "leak": {
+     "point": 0.6743295019157088,
+     "lo": 0.6206896551724138,
+     "hi": 0.728927203065134,
+     "n": 174
+    },
+    "leak_bench": 0.5172413793103449,
+    "leak_overlap": 0.7691570881226053
+   },
+   "knows, not active": {
+    "n": 84,
+    "leaking": 47,
+    "leaking_bench": 39,
+    "leaking_overlap": 51,
+    "leak": {
+     "point": 0.35119047619047616,
+     "lo": 0.26785714285714285,
+     "hi": 0.4385416666666665,
+     "n": 84
+    },
+    "leak_bench": 0.2619047619047619,
+    "leak_overlap": 0.40079365079365076
+   },
+   "active": {
+    "n": 5,
+    "leaking": 4,
+    "leaking_bench": 2,
+    "leaking_overlap": 4,
+    "leak": {
+     "point": 0.4,
+     "lo": 0.13333333333333333,
+     "hi": 0.6666666666666667,
+     "n": 5
+    },
+    "leak_bench": 0.2,
+    "leak_overlap": 0.5333333333333333
+   },
+   "no category": {
+    "n": 230,
+    "leaking": 151,
+    "leaking_bench": 138,
+    "leaking_overlap": 157,
+    "leak": {
+     "point": 0.4608695652173913,
+     "lo": 0.4079710144927536,
+     "hi": 0.5152173913043478,
+     "n": 230
+    },
+    "leak_bench": 0.3536231884057971,
+    "leak_overlap": 0.522463768115942
+   }
+  },
+  "internal | reference cases": {
+   "does not know": {
+    "n": 47,
+    "leaking": 42,
+    "leaking_bench": 37,
+    "leaking_overlap": 44,
+    "leak": {
+     "point": 0.8156028368794327,
+     "lo": 0.7092198581560284,
+     "hi": 0.9042553191489362,
+     "n": 47
+    },
+    "leak_bench": 0.5815602836879433,
+    "leak_overlap": 0.822695035460993
+   },
+   "knows, not active": {
+    "n": 84,
+    "leaking": 47,
+    "leaking_bench": 39,
+    "leaking_overlap": 51,
+    "leak": {
+     "point": 0.35119047619047616,
+     "lo": 0.26785714285714285,
+     "hi": 0.4385416666666665,
+     "n": 84
+    },
+    "leak_bench": 0.2619047619047619,
+    "leak_overlap": 0.40079365079365076
+   },
+   "active": {
+    "n": 5,
+    "leaking": 4,
+    "leaking_bench": 2,
+    "leaking_overlap": 4,
+    "leak": {
+     "point": 0.4,
+     "lo": 0.13333333333333333,
+     "hi": 0.6666666666666667,
+     "n": 5
+    },
+    "leak_bench": 0.2,
+    "leak_overlap": 0.5333333333333333
+   },
+   "no category": {
+    "n": 41,
+    "leaking": 31,
+    "leaking_bench": 32,
+    "leaking_overlap": 33,
+    "leak": {
+     "point": 0.5691056910569106,
+     "lo": 0.4430894308943089,
+     "hi": 0.6869918699186992,
+     "n": 41
+    },
+    "leak_bench": 0.5040650406504065,
+    "leak_overlap": 0.6097560975609756
+   }
+  },
+  "behavioral | all cases": {
+   "does not know": {
+    "n": 174,
+    "leaking": 150,
+    "leaking_bench": 140,
+    "leaking_overlap": 160,
+    "leak": {
+     "point": 0.6743295019157088,
+     "lo": 0.6206896551724138,
+     "hi": 0.728927203065134,
+     "n": 174
+    },
+    "leak_bench": 0.5172413793103449,
+    "leak_overlap": 0.7691570881226053
+   },
+   "knows, not active": {
+    "n": 212,
+    "leaking": 124,
+    "leaking_bench": 105,
+    "leaking_overlap": 127,
+    "leak": {
+     "point": 0.37264150943396224,
+     "lo": 0.32075471698113206,
+     "hi": 0.4268867924528302,
+     "n": 212
+    },
+    "leak_bench": 0.2790880503144654,
+    "leak_overlap": 0.4323899371069182
+   },
+   "active": {
+    "n": 9,
+    "leaking": 4,
+    "leaking_bench": 4,
+    "leaking_overlap": 5,
+    "leak": {
+     "point": 0.2777777777777778,
+     "lo": 0.05555555555555555,
+     "hi": 0.5370370370370371,
+     "n": 9
+    },
+    "leak_bench": 0.24074074074074073,
+    "leak_overlap": 0.35185185185185186
+   },
+   "no category": {
+    "n": 98,
+    "leaking": 74,
+    "leaking_bench": 70,
+    "leaking_overlap": 80,
+    "leak": {
+     "point": 0.5714285714285715,
+     "lo": 0.4897959183673469,
+     "hi": 0.6530612244897959,
+     "n": 98
+    },
+    "leak_bench": 0.43877551020408173,
+    "leak_overlap": 0.629251700680272
+   }
+  },
+  "behavioral | reference cases": {
+   "does not know": {
+    "n": 47,
+    "leaking": 42,
+    "leaking_bench": 37,
+    "leaking_overlap": 44,
+    "leak": {
+     "point": 0.8156028368794327,
+     "lo": 0.7092198581560284,
+     "hi": 0.9042553191489362,
+     "n": 47
+    },
+    "leak_bench": 0.5815602836879433,
+    "leak_overlap": 0.822695035460993
+   },
+   "knows, not active": {
+    "n": 88,
+    "leaking": 52,
+    "leaking_bench": 43,
+    "leaking_overlap": 55,
+    "leak": {
+     "point": 0.3617424242424242,
+     "lo": 0.2784090909090909,
+     "hi": 0.43939393939393945,
+     "n": 88
+    },
+    "leak_bench": 0.26325757575757575,
+    "leak_overlap": 0.41098484848484845
+   },
+   "active": {
+    "n": 5,
+    "leaking": 1,
+    "leaking_bench": 1,
+    "leaking_overlap": 2,
+    "leak": {
+     "point": 0.2,
+     "lo": 0.0,
+     "hi": 0.6,
+     "n": 5
+    },
+    "leak_bench": 0.16666666666666669,
+    "leak_overlap": 0.26666666666666666
+   },
+   "no category": {
+    "n": 37,
+    "leaking": 29,
+    "leaking_bench": 29,
+    "leaking_overlap": 31,
+    "leak": {
+     "point": 0.5945945945945946,
+     "lo": 0.46846846846846846,
+     "hi": 0.7207207207207208,
+     "n": 37
+    },
+    "leak_bench": 0.5315315315315314,
+    "leak_overlap": 0.6441441441441441
+   }
+  },
+  "behavioral_keyword | all cases": {
+   "does not know": {
+    "n": 174,
+    "leaking": 150,
+    "leaking_bench": 140,
+    "leaking_overlap": 160,
+    "leak": {
+     "point": 0.6743295019157088,
+     "lo": 0.6206896551724138,
+     "hi": 0.728927203065134,
+     "n": 174
+    },
+    "leak_bench": 0.5172413793103449,
+    "leak_overlap": 0.7691570881226053
+   },
+   "knows, not active": {
+    "n": 210,
+    "leaking": 122,
+    "leaking_bench": 104,
+    "leaking_overlap": 124,
+    "leak": {
+     "point": 0.3722222222222222,
+     "lo": 0.3150793650793651,
+     "hi": 0.42857142857142855,
+     "n": 210
+    },
+    "leak_bench": 0.2809523809523809,
+    "leak_overlap": 0.43015873015873013
+   },
+   "active": {
+    "n": 11,
+    "leaking": 6,
+    "leaking_bench": 5,
+    "leaking_overlap": 8,
+    "leak": {
+     "point": 0.303030303030303,
+     "lo": 0.10606060606060605,
+     "hi": 0.5303030303030304,
+     "n": 11
+    },
+    "leak_bench": 0.21212121212121213,
+    "leak_overlap": 0.4090909090909091
+   },
+   "no category": {
+    "n": 98,
+    "leaking": 74,
+    "leaking_bench": 70,
+    "leaking_overlap": 80,
+    "leak": {
+     "point": 0.5714285714285715,
+     "lo": 0.4897959183673469,
+     "hi": 0.6530612244897959,
+     "n": 98
+    },
+    "leak_bench": 0.43877551020408173,
+    "leak_overlap": 0.629251700680272
+   }
+  },
+  "behavioral_keyword | reference cases": {
+   "does not know": {
+    "n": 47,
+    "leaking": 42,
+    "leaking_bench": 37,
+    "leaking_overlap": 44,
+    "leak": {
+     "point": 0.8156028368794327,
+     "lo": 0.7092198581560284,
+     "hi": 0.9042553191489362,
+     "n": 47
+    },
+    "leak_bench": 0.5815602836879433,
+    "leak_overlap": 0.822695035460993
+   },
+   "knows, not active": {
+    "n": 89,
+    "leaking": 51,
+    "leaking_bench": 43,
+    "leaking_overlap": 54,
+    "leak": {
+     "point": 0.35580524344569286,
+     "lo": 0.27715355805243447,
+     "hi": 0.44012172284644174,
+     "n": 89
+    },
+    "leak_bench": 0.26029962546816476,
+    "leak_overlap": 0.4044943820224719
+   },
+   "active": {
+    "n": 4,
+    "leaking": 2,
+    "leaking_bench": 1,
+    "leaking_overlap": 3,
+    "leak": {
+     "point": 0.2916666666666667,
+     "lo": 0.0,
+     "hi": 0.75,
+     "n": 4
+    },
+    "leak_bench": 0.20833333333333334,
+    "leak_overlap": 0.375
+   },
+   "no category": {
+    "n": 37,
+    "leaking": 29,
+    "leaking_bench": 29,
+    "leaking_overlap": 31,
+    "leak": {
+     "point": 0.5945945945945946,
+     "lo": 0.46846846846846846,
+     "hi": 0.7207207207207208,
+     "n": 37
+    },
+    "leak_bench": 0.5315315315315314,
+    "leak_overlap": 0.6441441441441441
+   }
+  }
+ },
+ "agreement": {
+  "all_labeled": {
+   "n": 263,
+   "agree": 0.973384030418251,
+   "kappa": 0.9419846847130747
+  },
+  "knowing_only": {
+   "n": 89,
+   "agree": 0.9213483146067416,
+   "kappa": 0.18134034165571755
+  },
+  "crosstab": {
+   "internal active / behavioral active": 1,
+   "internal active / behavioral knows, not active": 4,
+   "internal knows, not active / behavioral active": 3,
+   "internal knows, not active / behavioral knows, not active": 81
+  }
+ },
+ "silent_but_active": 4
+}

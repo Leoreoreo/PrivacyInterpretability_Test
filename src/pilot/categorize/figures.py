@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from pilot.categorize.common import CFG, figures_dir, results_dir
+from pilot.categorize.common import CFG, figures_dir, results_dir, schemes
 from pilot.categorize.stats5 import ACT, DNK, KNA, M
 from pilot.s1.analysis.figures import AQUA, BLUE, GRID, INK, INK2, ORANGE, dots, frame
 from pilot.s1.prompts import NAMES
@@ -136,7 +136,7 @@ def main():
     fig_layers(pd.read_csv(r / "by_layer.csv"), G)
     if (r / "step5.json").exists():
         S = json.load(open(r / "step5.json"))
-        for s in ("internal", "behavioral"):
+        for s in schemes():
             fig_effects(S, s)
 
 

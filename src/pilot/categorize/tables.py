@@ -88,9 +88,10 @@ def steps14(r):
 
 def power(r):
     P = json.load(open(r / "power.json"))
-    return [md("5. Smallest difference in M4's effect that would be found with 80% power (points)", ["Scheme", "Categories", "Spread of effects over cases (SD)", "By the interval", "By the interaction test", "False alarms (interval, test)"],
-               [[s, p, k.replace("spread ", ""), *[f"{100 * v[q]:.0f}" if v[q] is not None else f"above {100 * v['largest_tried']:.0f}" for q in ("detectable_interval", "detectable_interaction")], f"{100 * v['false_alarm_interval']:.1f}%, {100 * v['false_alarm_interaction']:.1f}%"]
-                for s, o in P.items() for p, w in o["pairs"].items() for k, v in w.items()], "Simulated before step 5 from category sizes and M0 leak counts. Interval: one-sided, so 2.5% false alarms are expected.")]
+    f = lambda v, q: f"{100 * v[q]:+.0f}" if v[q] is not None else f"above {100 * v['largest_tried']:.0f}"      # noqa: E731
+    return [md("5. Smallest true difference between categories that would be found with 80% power (points)", ["Scheme", "Categories", "Quantity, spread of the share removed over cases (SD)", "True difference if both categories lose the same share of leaks", "Detectable by the interval", "Detectable by the interaction test", "Interval above 0 and test rejects if shares are equal"],
+               [[s, p, k.replace("spread ", "SD "), f(v, "difference_if_equal_shares_removed"), f(v, "detectable_interval"), f(v, "detectable_interaction") if k.startswith("M4") else "does not apply", f"{100 * v['false_alarm_interval']:.1f}%, {100 * v['false_alarm_interaction']:.1f}%"]
+                for s, o in P.items() for p, w in o["pairs"].items() for k, v in w.items()], "Simulated before step 5 from category sizes and M0 leak counts; mitigations remove 40% of leaks on average. A shift common to all five mitigations is not an interaction, so that test does not apply to the mean of the five.")]
 
 
 def step5(r):

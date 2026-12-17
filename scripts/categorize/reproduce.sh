@@ -10,6 +10,7 @@ $PY -m pilot.categorize.know             # step 1: K
 $PY -m pilot.categorize.thoughts agree   # step 2: judge and keyword rule against the 100 blind labels
 $PY -m pilot.categorize.thoughts table   # step 2: T
 $PY -m pilot.categorize.score            # steps 3 and 4: N and the gates
+$PY -m pilot.categorize.diagnose         # why G2 failed (changes no gate)
 $PY -m pilot.categorize.categories       # both schemes
 $PY -m pilot.categorize.power            # detectable difference, from M0 and the categories only
 $PY -m pilot.categorize.step5            # the only script that opens mitigation results

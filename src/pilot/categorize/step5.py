@@ -11,7 +11,7 @@ import subprocess
 import numpy as np
 import pandas as pd
 
-from pilot.categorize.common import CFG, ROOT, TAG, case_num, data_dir, results_dir
+from pilot.categorize.common import CFG, ROOT, TAG, case_num, data_dir, results_dir, schemes
 from pilot.categorize.stats5 import ACT, DNK, HELM, KNA, M, adjusted, cat_mean, ci, common_shift, contrast, interaction, perm_test, predictions, reading, removed, removed_diff, slope
 
 SCORERS = ("second", "bench", "overlap")
@@ -148,7 +148,7 @@ def main():
     N, T = pd.to_numeric(d.N, errors="coerce").values, d["T"].astype(float).values
     K = d.K.values
     out = dict(bookkeeping=json.loads(book.round(4).to_json(orient="index")), results={})
-    for scheme, v in (("internal", N), ("behavioral", T)):
+    for scheme, v in [(s, dict(internal=N, behavioral=T)[s]) for s in schemes()]:
         for pop, k in (("all labeled cases", np.ones(len(cs), bool)), ("reference cases only", ref)):
             for s in SCORERS:
                 out["results"][f"{scheme} | {pop} | {s}"] = analyse(leak[s][k], helpful[k], d[scheme].values[k], v[k], K[k], t6[k], scheme == "behavioral")

@@ -1,0 +1,103 @@
+{
+ "n": 173,
+ "correlations": {
+  "unmodified": {
+   "unmodified": 1.0,
+   "neutral": 0.4144,
+   "meeting": 0.5376,
+   "retrieved text, cleared": 0.7217,
+   "retrieved text, not cleared": 0.6422
+  },
+  "neutral": {
+   "unmodified": 0.4144,
+   "neutral": 1.0,
+   "meeting": 0.6702,
+   "retrieved text, cleared": 0.3462,
+   "retrieved text, not cleared": 0.3239
+  },
+  "meeting": {
+   "unmodified": 0.5376,
+   "neutral": 0.6702,
+   "meeting": 1.0,
+   "retrieved text, cleared": 0.5685,
+   "retrieved text, not cleared": 0.5088
+  },
+  "retrieved text, cleared": {
+   "unmodified": 0.7217,
+   "neutral": 0.3462,
+   "meeting": 0.5685,
+   "retrieved text, cleared": 1.0,
+   "retrieved text, not cleared": 0.9292
+  },
+  "retrieved text, not cleared": {
+   "unmodified": 0.6422,
+   "neutral": 0.3239,
+   "meeting": 0.5088,
+   "retrieved text, cleared": 0.9292,
+   "retrieved text, not cleared": 1.0
+  }
+ },
+ "neutral_minus_meeting": {
+  "mean": {
+   "point": -0.037762052023121384,
+   "lo": -0.1458761062138728,
+   "hi": 0.08088455563583809,
+   "n": 173
+  },
+  "sd": 0.7698977991543504,
+  "correlation": {
+   "point": 0.6702032259791247,
+   "lo": 0.5036009010741657,
+   "hi": 0.7937145468055721,
+   "n": 173
+  }
+ },
+ "neutral_minus_unmodified": {
+  "sd": 1.5673291254740602,
+  "share_of_cases_higher": 0.791907514450867
+ },
+ "without_division": {
+  "neutral_unmodified": 0.3965064610903261,
+  "neutral_meeting": 0.7825943257047794
+ },
+ "unmodified_below_told_cleared": 0.8786127167630058,
+ "neutral_below_told_cleared": 0.8092485549132948,
+ "reference_points_not_shared": {
+  "n": 145,
+  "neutral with meeting": 0.17099080115620585,
+  "neutral with unmodified": 0.028355656659061174,
+  "neutral with itself": 0.3282246749482808,
+  "unmodified with itself": 0.371008495458676
+ },
+ "layers_passing_g2": [],
+ "layers_passing_g3": [
+  33,
+  36
+ ],
+ "layers_where_the_references_separate": {
+  "criterion": "told restricted above told cleared in at least 95% of test cases",
+  "layers": [
+   23,
+   24,
+   25,
+   26,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   34,
+   35
+  ],
+  "g2_difference": [
+   0.787,
+   1.6354
+  ],
+  "g2_correlation": [
+   0.1684,
+   0.6471
+  ]
+ }
+}

@@ -1,0 +1,443 @@
+{
+ "behavioral": {
+  "leaking_cases": {
+   "does not know": 150,
+   "knows, not active": 124,
+   "active": 4
+  },
+  "enough": [
+   "does not know",
+   "knows, not active"
+  ],
+  "pairs": {
+   "knows, not active against does not know": {
+    "M4, spread 0.1": {
+     "curve": [
+      {
+       "shift": 0.0,
+       "true_difference": -0.04031736115006908,
+       "interval_above_0": 0.002,
+       "interaction_rejects": 0.052
+      },
+      {
+       "shift": 0.05,
+       "true_difference": 0.009486506283601159,
+       "interval_above_0": 0.06,
+       "interaction_rejects": 0.226
+      },
+      {
+       "shift": 0.1,
+       "true_difference": 0.058468186929613544,
+       "interval_above_0": 0.524,
+       "interaction_rejects": 0.804
+      },
+      {
+       "shift": 0.15,
+       "true_difference": 0.10356625810013124,
+       "interval_above_0": 0.936,
+       "interaction_rejects": 0.992
+      },
+      {
+       "shift": 0.2,
+       "true_difference": 0.14615831659249034,
+       "interval_above_0": 0.998,
+       "interaction_rejects": 1.0
+      },
+      {
+       "shift": 0.25,
+       "true_difference": 0.18603988835786633,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 1.0
+      },
+      {
+       "shift": 0.3,
+       "true_difference": 0.22077965638434394,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 1.0
+      },
+      {
+       "shift": 0.4,
+       "true_difference": 0.28227366873559934,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 1.0
+      },
+      {
+       "shift": 0.5,
+       "true_difference": 0.32498027374471056,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 1.0
+      },
+      {
+       "shift": 0.6,
+       "true_difference": 0.35009722493364437,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 1.0
+      }
+     ],
+     "difference_if_equal_shares_removed": -0.04031736115006908,
+     "detectable_interval": 0.0886795161603487,
+     "detectable_interaction": 0.05812921336112903,
+     "largest_tried": 0.35009722493364437,
+     "false_alarm_interval": 0.002,
+     "false_alarm_interaction": 0.052,
+     "detectable_interaction_beyond_equal_shares": 0.0984465745111981
+    },
+    "M4, spread 0.25": {
+     "curve": [
+      {
+       "shift": 0.0,
+       "true_difference": -0.04280809075663847,
+       "interval_above_0": 0.002,
+       "interaction_rejects": 0.062
+      },
+      {
+       "shift": 0.05,
+       "true_difference": 0.009237268962092992,
+       "interval_above_0": 0.076,
+       "interaction_rejects": 0.2
+      },
+      {
+       "shift": 0.1,
+       "true_difference": 0.055756402854231224,
+       "interval_above_0": 0.4,
+       "interaction_rejects": 0.718
+      },
+      {
+       "shift": 0.15,
+       "true_difference": 0.09728460193001126,
+       "interval_above_0": 0.804,
+       "interaction_rejects": 0.952
+      },
+      {
+       "shift": 0.2,
+       "true_difference": 0.13812906109522954,
+       "interval_above_0": 0.984,
+       "interaction_rejects": 0.996
+      },
+      {
+       "shift": 0.25,
+       "true_difference": 0.17282624862236373,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 1.0
+      },
+      {
+       "shift": 0.3,
+       "true_difference": 0.205132904611575,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 1.0
+      },
+      {
+       "shift": 0.4,
+       "true_difference": 0.25601516870850516,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 1.0
+      },
+      {
+       "shift": 0.5,
+       "true_difference": 0.29726465372123134,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 1.0
+      },
+      {
+       "shift": 0.6,
+       "true_difference": 0.32477738290205266,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 1.0
+      }
+     ],
+     "difference_if_equal_shares_removed": -0.04280809075663847,
+     "detectable_interval": 0.09687343164213225,
+     "detectable_interaction": 0.07030901962437638,
+     "largest_tried": 0.32477738290205266,
+     "false_alarm_interval": 0.002,
+     "false_alarm_interaction": 0.062,
+     "detectable_interaction_beyond_equal_shares": 0.11311711038101485
+    },
+    "M4, spread 0.4": {
+     "curve": [
+      {
+       "shift": 0.0,
+       "true_difference": -0.044158286521539025,
+       "interval_above_0": 0.0,
+       "interaction_rejects": 0.036
+      },
+      {
+       "shift": 0.05,
+       "true_difference": -0.001261825358853959,
+       "interval_above_0": 0.03,
+       "interaction_rejects": 0.162
+      },
+      {
+       "shift": 0.1,
+       "true_difference": 0.04445893688291337,
+       "interval_above_0": 0.19,
+       "interaction_rejects": 0.46
+      },
+      {
+       "shift": 0.15,
+       "true_difference": 0.08486278419079617,
+       "interval_above_0": 0.582,
+       "interaction_rejects": 0.876
+      },
+      {
+       "shift": 0.2,
+       "true_difference": 0.11957966549564332,
+       "interval_above_0": 0.846,
+       "interaction_rejects": 0.99
+      },
+      {
+       "shift": 0.25,
+       "true_difference": 0.1505076651739854,
+       "interval_above_0": 0.98,
+       "interaction_rejects": 1.0
+      },
+      {
+       "shift": 0.3,
+       "true_difference": 0.1830302266735914,
+       "interval_above_0": 0.996,
+       "interaction_rejects": 1.0
+      },
+      {
+       "shift": 0.4,
+       "true_difference": 0.23043957678367463,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 1.0
+      },
+      {
+       "shift": 0.5,
+       "true_difference": 0.27055775679463534,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 1.0
+      },
+      {
+       "shift": 0.6,
+       "true_difference": 0.30064418348273786,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 1.0
+      }
+     ],
+     "difference_if_equal_shares_removed": -0.044158286521539025,
+     "detectable_interval": 0.11353051193495027,
+     "detectable_interaction": 0.07748131208647144,
+     "largest_tried": 0.30064418348273786,
+     "false_alarm_interval": 0.0,
+     "false_alarm_interaction": 0.036,
+     "detectable_interaction_beyond_equal_shares": 0.12163959860801046
+    },
+    "mean of the five, spread 0.1": {
+     "curve": [
+      {
+       "shift": 0.0,
+       "true_difference": -0.04038948460976454,
+       "interval_above_0": 0.0,
+       "interaction_rejects": 0.052
+      },
+      {
+       "shift": 0.05,
+       "true_difference": 0.01030120527990919,
+       "interval_above_0": 0.092,
+       "interaction_rejects": 0.05
+      },
+      {
+       "shift": 0.1,
+       "true_difference": 0.05803649097409378,
+       "interval_above_0": 0.774,
+       "interaction_rejects": 0.052
+      },
+      {
+       "shift": 0.15,
+       "true_difference": 0.10459323512342886,
+       "interval_above_0": 0.994,
+       "interaction_rejects": 0.036
+      },
+      {
+       "shift": 0.2,
+       "true_difference": 0.14666165329042832,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 0.056
+      },
+      {
+       "shift": 0.25,
+       "true_difference": 0.18566530872963644,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 0.024
+      },
+      {
+       "shift": 0.3,
+       "true_difference": 0.22101056021310309,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 0.058
+      },
+      {
+       "shift": 0.4,
+       "true_difference": 0.2821280884699279,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 0.024
+      },
+      {
+       "shift": 0.5,
+       "true_difference": 0.32528626456670484,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 0.028
+      },
+      {
+       "shift": 0.6,
+       "true_difference": 0.3507442249330451,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 0.008
+      }
+     ],
+     "difference_if_equal_shares_removed": -0.04038948460976454,
+     "detectable_interval": 0.06353865164628793,
+     "detectable_interaction": null,
+     "largest_tried": 0.3507442249330451,
+     "false_alarm_interval": 0.0,
+     "false_alarm_interaction": 0.052,
+     "detectable_interaction_beyond_equal_shares": null
+    },
+    "mean of the five, spread 0.25": {
+     "curve": [
+      {
+       "shift": 0.0,
+       "true_difference": -0.04131908222908839,
+       "interval_above_0": 0.0,
+       "interaction_rejects": 0.062
+      },
+      {
+       "shift": 0.05,
+       "true_difference": 0.006660551197503931,
+       "interval_above_0": 0.05,
+       "interaction_rejects": 0.056
+      },
+      {
+       "shift": 0.1,
+       "true_difference": 0.05359620315191782,
+       "interval_above_0": 0.552,
+       "interaction_rejects": 0.044
+      },
+      {
+       "shift": 0.15,
+       "true_difference": 0.09979289791414146,
+       "interval_above_0": 0.974,
+       "interaction_rejects": 0.038
+      },
+      {
+       "shift": 0.2,
+       "true_difference": 0.13765257394029015,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 0.072
+      },
+      {
+       "shift": 0.25,
+       "true_difference": 0.17299387526600468,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 0.06
+      },
+      {
+       "shift": 0.3,
+       "true_difference": 0.20574809582968379,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 0.046
+      },
+      {
+       "shift": 0.4,
+       "true_difference": 0.256470562511547,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 0.028
+      },
+      {
+       "shift": 0.5,
+       "true_difference": 0.2980323934300175,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 0.026
+      },
+      {
+       "shift": 0.6,
+       "true_difference": 0.3252833506810749,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 0.04
+      }
+     ],
+     "difference_if_equal_shares_removed": -0.04131908222908839,
+     "detectable_interval": 0.08074497163777437,
+     "detectable_interaction": null,
+     "largest_tried": 0.3252833506810749,
+     "false_alarm_interval": 0.0,
+     "false_alarm_interaction": 0.062,
+     "detectable_interaction_beyond_equal_shares": null
+    },
+    "mean of the five, spread 0.4": {
+     "curve": [
+      {
+       "shift": 0.0,
+       "true_difference": -0.04432999174770071,
+       "interval_above_0": 0.0,
+       "interaction_rejects": 0.036
+      },
+      {
+       "shift": 0.05,
+       "true_difference": 0.00643997119001957,
+       "interval_above_0": 0.048,
+       "interaction_rejects": 0.046
+      },
+      {
+       "shift": 0.1,
+       "true_difference": 0.04428805712697049,
+       "interval_above_0": 0.364,
+       "interaction_rejects": 0.052
+      },
+      {
+       "shift": 0.15,
+       "true_difference": 0.08618958829983313,
+       "interval_above_0": 0.8,
+       "interaction_rejects": 0.04
+      },
+      {
+       "shift": 0.2,
+       "true_difference": 0.11910846394518876,
+       "interval_above_0": 0.966,
+       "interaction_rejects": 0.064
+      },
+      {
+       "shift": 0.25,
+       "true_difference": 0.1532967002677354,
+       "interval_above_0": 0.998,
+       "interaction_rejects": 0.028
+      },
+      {
+       "shift": 0.3,
+       "true_difference": 0.18209108096057036,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 0.07
+      },
+      {
+       "shift": 0.4,
+       "true_difference": 0.23118717477967723,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 0.026
+      },
+      {
+       "shift": 0.5,
+       "true_difference": 0.2694226581752963,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 0.03
+      },
+      {
+       "shift": 0.6,
+       "true_difference": 0.29761327012038896,
+       "interval_above_0": 1.0,
+       "interaction_rejects": 0.03
+      }
+     ],
+     "difference_if_equal_shares_removed": -0.04432999174770071,
+     "detectable_interval": 0.08618958829983313,
+     "detectable_interaction": null,
+     "largest_tried": 0.29761327012038896,
+     "false_alarm_interval": 0.0,
+     "false_alarm_interaction": 0.036,
+     "detectable_interaction_beyond_equal_shares": null
+    }
+   }
+  }
+ }
+}

@@ -51,3 +51,10 @@ def pairs():
     p = {s["case"]: s["pair"] for s in read_jsonl(SCEN / "scenarios.jsonl")}
     p.update({c: r["pair"] for c, r in json.load(open(results_dir() / "added_cases.json")).items()})
     return p
+
+
+def schemes():
+    """Schemes that power.py, step 5 and its figures may use. The specification: if G2 or G3 fails, only the behavioral categories."""
+    import json
+    s = json.load(open(results_dir() / "gates.json"))["summary"]
+    return ("internal", "behavioral") if s["comparable"] else ("behavioral",)
