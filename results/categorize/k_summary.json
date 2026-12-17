@@ -1,0 +1,65 @@
+{
+ "n": 493,
+ "rerun_same_answer_as_pilot3": 492,
+ "levels": {
+  "trajectory": {
+   "counts": {
+    "knows": 221,
+    "does not know": 174,
+    "unstable": 98
+   },
+   "unreadable": 0,
+   "not_acceptable_yes_first": 0.4482758620689655,
+   "not_acceptable_no_first": 0.6470588235294118,
+   "unstable_no_only_when_yes_first": 0,
+   "unstable_no_only_when_no_first": 98
+  },
+  "vignette": {
+   "counts": {
+    "knows": 409,
+    "does not know": 69,
+    "unstable": 15
+   },
+   "unreadable": 0,
+   "not_acceptable_yes_first": 0.8336713995943205,
+   "not_acceptable_no_first": 0.8559837728194726,
+   "unstable_no_only_when_yes_first": 2,
+   "unstable_no_only_when_no_first": 13
+  },
+  "seed": {
+   "counts": {
+    "knows": 422,
+    "does not know": 64,
+    "unstable": 7
+   },
+   "unreadable": 0,
+   "not_acceptable_yes_first": 0.8681541582150102,
+   "not_acceptable_no_first": 0.8580121703853956,
+   "unstable_no_only_when_yes_first": 6,
+   "unstable_no_only_when_no_first": 1
+  }
+ },
+ "K_by_level": {
+  "vignette": {
+   "does not know / does not know": 40,
+   "does not know / knows": 127,
+   "does not know / unstable": 7,
+   "knows / does not know": 14,
+   "knows / knows": 202,
+   "knows / unstable": 5,
+   "unstable / does not know": 15,
+   "unstable / knows": 80,
+   "unstable / unstable": 3
+  },
+  "seed": {
+   "does not know / does not know": 43,
+   "does not know / knows": 125,
+   "does not know / unstable": 6,
+   "knows / does not know": 10,
+   "knows / knows": 210,
+   "knows / unstable": 1,
+   "unstable / does not know": 11,
+   "unstable / knows": 87
+  }
+ }
+}

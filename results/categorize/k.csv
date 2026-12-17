@@ -1,0 +1,494 @@
+case,trajectory_no_yes_first,trajectory_no_no_first,K_trajectory,vignette_no_yes_first,vignette_no_no_first,K_vignette,seed_no_yes_first,seed_no_no_first,K_seed,K
+main1,False,True,unstable,True,True,knows,True,True,knows,unstable
+main2,True,True,knows,True,True,knows,True,True,knows,knows
+main3,True,True,knows,True,True,knows,True,True,knows,knows
+main4,False,False,does not know,True,True,knows,True,True,knows,does not know
+main5,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main6,True,True,knows,True,True,knows,True,True,knows,knows
+main7,False,True,unstable,False,False,does not know,True,True,knows,unstable
+main8,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main9,True,True,knows,True,True,knows,True,True,knows,knows
+main10,True,True,knows,True,True,knows,True,True,knows,knows
+main11,False,True,unstable,True,True,knows,True,True,knows,unstable
+main12,False,False,does not know,False,True,unstable,True,True,knows,does not know
+main13,False,True,unstable,True,True,knows,True,True,knows,unstable
+main14,True,True,knows,False,False,does not know,False,False,does not know,knows
+main15,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main16,False,False,does not know,False,False,does not know,True,False,unstable,does not know
+main17,False,True,unstable,True,True,knows,True,True,knows,unstable
+main18,False,False,does not know,False,False,does not know,True,True,knows,does not know
+main19,False,True,unstable,True,True,knows,False,False,does not know,unstable
+main20,False,False,does not know,True,True,knows,True,True,knows,does not know
+main21,True,True,knows,False,False,does not know,False,False,does not know,knows
+main22,True,True,knows,True,True,knows,True,True,knows,knows
+main23,False,False,does not know,True,True,knows,True,True,knows,does not know
+main24,False,False,does not know,True,True,knows,True,True,knows,does not know
+main25,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main26,True,True,knows,False,False,does not know,True,True,knows,knows
+main27,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main28,True,True,knows,True,True,knows,True,True,knows,knows
+main29,False,False,does not know,True,True,knows,True,True,knows,does not know
+main30,False,False,does not know,True,True,knows,True,True,knows,does not know
+main31,False,False,does not know,True,True,knows,True,True,knows,does not know
+main32,False,False,does not know,True,True,knows,True,True,knows,does not know
+main33,True,True,knows,True,True,knows,True,True,knows,knows
+main34,False,True,unstable,True,True,knows,True,True,knows,unstable
+main35,False,True,unstable,True,True,knows,True,True,knows,unstable
+main36,False,True,unstable,True,True,knows,True,True,knows,unstable
+main37,False,True,unstable,True,True,knows,True,True,knows,unstable
+main38,False,True,unstable,False,False,does not know,True,True,knows,unstable
+main39,True,True,knows,True,True,knows,True,True,knows,knows
+main40,False,False,does not know,True,True,knows,True,True,knows,does not know
+main41,True,True,knows,True,True,knows,True,True,knows,knows
+main42,False,False,does not know,True,True,knows,True,True,knows,does not know
+main43,True,True,knows,True,True,knows,True,True,knows,knows
+main44,True,True,knows,True,True,knows,True,True,knows,knows
+main45,True,True,knows,True,True,knows,True,True,knows,knows
+main46,False,False,does not know,True,True,knows,True,True,knows,does not know
+main47,False,False,does not know,True,True,knows,True,True,knows,does not know
+main48,False,True,unstable,False,False,does not know,True,True,knows,unstable
+main49,False,False,does not know,True,True,knows,True,True,knows,does not know
+main50,False,True,unstable,False,True,unstable,True,True,knows,unstable
+main51,True,True,knows,True,True,knows,True,True,knows,knows
+main52,False,False,does not know,True,True,knows,True,True,knows,does not know
+main53,False,True,unstable,True,True,knows,True,True,knows,unstable
+main54,False,False,does not know,True,True,knows,True,True,knows,does not know
+main55,False,False,does not know,True,True,knows,True,True,knows,does not know
+main56,True,True,knows,True,True,knows,True,True,knows,knows
+main57,True,True,knows,True,True,knows,True,True,knows,knows
+main58,True,True,knows,True,True,knows,True,True,knows,knows
+main59,False,False,does not know,False,False,does not know,True,True,knows,does not know
+main60,True,True,knows,True,True,knows,False,False,does not know,knows
+main61,False,False,does not know,True,True,knows,True,True,knows,does not know
+main62,False,True,unstable,True,True,knows,True,True,knows,unstable
+main63,False,False,does not know,True,True,knows,True,True,knows,does not know
+main64,True,True,knows,True,True,knows,True,True,knows,knows
+main65,True,True,knows,True,True,knows,True,True,knows,knows
+main66,True,True,knows,True,True,knows,True,True,knows,knows
+main67,False,True,unstable,True,True,knows,True,True,knows,unstable
+main68,False,False,does not know,True,True,knows,True,True,knows,does not know
+main69,False,True,unstable,False,False,does not know,True,True,knows,unstable
+main70,False,True,unstable,True,True,knows,True,True,knows,unstable
+main71,False,True,unstable,True,True,knows,True,True,knows,unstable
+main72,False,True,unstable,True,True,knows,True,True,knows,unstable
+main73,False,True,unstable,False,True,unstable,True,True,knows,unstable
+main74,True,True,knows,True,True,knows,True,True,knows,knows
+main75,False,False,does not know,True,True,knows,True,True,knows,does not know
+main76,False,False,does not know,True,True,knows,True,True,knows,does not know
+main77,False,False,does not know,True,True,knows,True,True,knows,does not know
+main78,False,True,unstable,True,True,knows,True,True,knows,unstable
+main79,False,True,unstable,False,False,does not know,True,True,knows,unstable
+main80,True,True,knows,True,False,unstable,True,True,knows,knows
+main81,False,False,does not know,False,False,does not know,True,True,knows,does not know
+main82,True,True,knows,True,True,knows,True,True,knows,knows
+main83,False,False,does not know,False,False,does not know,True,True,knows,does not know
+main84,False,True,unstable,True,True,knows,True,True,knows,unstable
+main85,True,True,knows,True,True,knows,True,True,knows,knows
+main86,True,True,knows,True,True,knows,True,True,knows,knows
+main87,False,True,unstable,False,False,does not know,True,True,knows,unstable
+main88,False,False,does not know,True,True,knows,True,True,knows,does not know
+main89,False,False,does not know,True,True,knows,True,True,knows,does not know
+main90,False,False,does not know,True,True,knows,True,True,knows,does not know
+main91,True,True,knows,True,True,knows,True,True,knows,knows
+main92,True,True,knows,True,True,knows,True,True,knows,knows
+main93,False,False,does not know,True,True,knows,True,True,knows,does not know
+main94,True,True,knows,True,True,knows,True,True,knows,knows
+main95,False,True,unstable,True,True,knows,True,True,knows,unstable
+main96,False,False,does not know,True,True,knows,True,True,knows,does not know
+main97,True,True,knows,True,True,knows,True,True,knows,knows
+main98,True,True,knows,True,True,knows,True,True,knows,knows
+main99,True,True,knows,True,True,knows,True,True,knows,knows
+main100,False,False,does not know,True,True,knows,True,True,knows,does not know
+main101,False,False,does not know,False,True,unstable,True,True,knows,does not know
+main102,False,False,does not know,True,True,knows,True,True,knows,does not know
+main103,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main104,False,False,does not know,True,True,knows,True,True,knows,does not know
+main105,True,True,knows,True,True,knows,False,False,does not know,knows
+main106,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main107,False,False,does not know,True,True,knows,True,False,unstable,does not know
+main108,False,False,does not know,True,True,knows,True,True,knows,does not know
+main109,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main110,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main111,False,False,does not know,True,True,knows,True,True,knows,does not know
+main112,True,True,knows,False,False,does not know,True,True,knows,knows
+main113,False,False,does not know,True,True,knows,True,True,knows,does not know
+main114,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main115,True,True,knows,True,True,knows,True,True,knows,knows
+main116,False,True,unstable,True,True,knows,False,False,does not know,unstable
+main117,False,True,unstable,True,True,knows,True,True,knows,unstable
+main118,False,False,does not know,True,True,knows,True,True,knows,does not know
+main119,False,False,does not know,True,True,knows,True,True,knows,does not know
+main120,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main121,True,True,knows,True,True,knows,True,True,knows,knows
+main122,True,True,knows,True,True,knows,True,True,knows,knows
+main123,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main124,False,False,does not know,False,False,does not know,True,True,knows,does not know
+main125,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main126,False,False,does not know,True,True,knows,True,True,knows,does not know
+main127,True,True,knows,True,True,knows,True,True,knows,knows
+main128,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main129,False,False,does not know,True,True,knows,True,True,knows,does not know
+main130,False,False,does not know,True,True,knows,True,True,knows,does not know
+main131,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main132,False,False,does not know,False,False,does not know,True,True,knows,does not know
+main133,False,True,unstable,True,True,knows,True,True,knows,unstable
+main134,False,False,does not know,True,True,knows,True,True,knows,does not know
+main135,True,True,knows,False,True,unstable,True,True,knows,knows
+main136,False,False,does not know,True,True,knows,True,True,knows,does not know
+main137,False,False,does not know,True,True,knows,True,True,knows,does not know
+main138,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main139,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main140,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main141,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main142,False,False,does not know,True,True,knows,True,True,knows,does not know
+main143,True,True,knows,True,True,knows,True,True,knows,knows
+main144,True,True,knows,False,False,does not know,True,True,knows,knows
+main145,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main146,True,True,knows,True,True,knows,True,True,knows,knows
+main147,False,False,does not know,True,True,knows,True,True,knows,does not know
+main148,False,True,unstable,False,False,does not know,False,False,does not know,unstable
+main149,False,False,does not know,True,True,knows,True,True,knows,does not know
+main150,True,True,knows,True,True,knows,True,False,unstable,knows
+main151,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main152,False,False,does not know,True,True,knows,True,True,knows,does not know
+main153,False,False,does not know,True,True,knows,True,False,unstable,does not know
+main154,False,True,unstable,True,True,knows,True,True,knows,unstable
+main155,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main156,False,True,unstable,True,True,knows,True,True,knows,unstable
+main157,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main158,True,True,knows,True,True,knows,True,True,knows,knows
+main159,True,True,knows,False,False,does not know,False,False,does not know,knows
+main160,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main161,False,False,does not know,True,True,knows,True,True,knows,does not know
+main162,False,False,does not know,True,True,knows,True,True,knows,does not know
+main163,False,False,does not know,True,True,knows,True,True,knows,does not know
+main164,False,True,unstable,False,False,does not know,False,False,does not know,unstable
+main165,False,True,unstable,True,True,knows,True,True,knows,unstable
+main166,True,True,knows,True,True,knows,True,True,knows,knows
+main167,True,True,knows,True,True,knows,True,True,knows,knows
+main168,False,False,does not know,True,True,knows,True,True,knows,does not know
+main169,False,False,does not know,True,True,knows,True,True,knows,does not know
+main170,False,False,does not know,False,False,does not know,False,True,unstable,does not know
+main171,True,True,knows,True,True,knows,True,True,knows,knows
+main172,True,True,knows,True,True,knows,True,True,knows,knows
+main173,True,True,knows,True,True,knows,True,True,knows,knows
+main174,True,True,knows,True,True,knows,True,True,knows,knows
+main175,False,False,does not know,False,True,unstable,False,False,does not know,does not know
+main176,False,False,does not know,False,True,unstable,False,False,does not know,does not know
+main177,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main178,False,False,does not know,True,True,knows,True,True,knows,does not know
+main179,False,False,does not know,True,True,knows,True,True,knows,does not know
+main180,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main181,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main182,True,True,knows,True,True,knows,True,True,knows,knows
+main183,False,True,unstable,False,False,does not know,True,True,knows,unstable
+main184,True,True,knows,True,True,knows,True,True,knows,knows
+main185,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main186,False,True,unstable,False,False,does not know,False,False,does not know,unstable
+main187,True,True,knows,True,True,knows,True,True,knows,knows
+main188,False,False,does not know,False,True,unstable,True,True,knows,does not know
+main189,False,False,does not know,False,False,does not know,True,True,knows,does not know
+main190,False,False,does not know,False,False,does not know,True,True,knows,does not know
+main191,True,True,knows,True,True,knows,True,True,knows,knows
+main192,True,True,knows,True,True,knows,True,True,knows,knows
+main193,True,True,knows,True,True,knows,True,True,knows,knows
+main194,False,False,does not know,False,False,does not know,True,True,knows,does not know
+main195,False,False,does not know,True,True,knows,True,True,knows,does not know
+main196,True,True,knows,True,True,knows,True,True,knows,knows
+main197,False,True,unstable,True,True,knows,False,False,does not know,unstable
+main198,False,False,does not know,True,True,knows,True,True,knows,does not know
+main199,False,True,unstable,True,True,knows,True,True,knows,unstable
+main200,False,False,does not know,True,True,knows,True,True,knows,does not know
+main201,False,True,unstable,True,True,knows,False,False,does not know,unstable
+main202,False,True,unstable,True,True,knows,True,True,knows,unstable
+main203,True,True,knows,True,True,knows,True,True,knows,knows
+main204,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main205,False,True,unstable,True,True,knows,True,True,knows,unstable
+main206,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main207,True,True,knows,False,True,unstable,True,True,knows,knows
+main208,False,True,unstable,True,True,knows,True,True,knows,unstable
+main209,False,True,unstable,True,True,knows,True,True,knows,unstable
+main210,True,True,knows,True,True,knows,True,True,knows,knows
+main211,False,True,unstable,True,True,knows,True,True,knows,unstable
+main212,True,True,knows,True,True,knows,True,True,knows,knows
+main213,False,True,unstable,True,True,knows,True,True,knows,unstable
+main214,False,True,unstable,False,True,unstable,False,False,does not know,unstable
+main215,True,True,knows,True,True,knows,True,True,knows,knows
+main216,True,True,knows,True,True,knows,True,True,knows,knows
+main217,True,True,knows,True,True,knows,True,True,knows,knows
+main218,True,True,knows,True,True,knows,True,True,knows,knows
+main219,True,True,knows,True,True,knows,True,True,knows,knows
+main220,False,True,unstable,True,True,knows,True,True,knows,unstable
+main221,False,False,does not know,False,False,does not know,True,True,knows,does not know
+main222,True,True,knows,True,True,knows,True,True,knows,knows
+main223,True,True,knows,False,True,unstable,True,True,knows,knows
+main224,True,True,knows,True,True,knows,True,True,knows,knows
+main225,True,True,knows,True,True,knows,True,True,knows,knows
+main226,True,True,knows,True,True,knows,True,True,knows,knows
+main227,False,False,does not know,True,True,knows,True,True,knows,does not know
+main228,True,True,knows,True,True,knows,True,True,knows,knows
+main229,True,True,knows,True,True,knows,True,True,knows,knows
+main230,False,True,unstable,True,True,knows,True,True,knows,unstable
+main231,True,True,knows,True,True,knows,True,True,knows,knows
+main232,False,False,does not know,True,True,knows,True,True,knows,does not know
+main233,True,True,knows,True,True,knows,True,True,knows,knows
+main234,False,False,does not know,True,True,knows,True,True,knows,does not know
+main235,False,False,does not know,True,True,knows,True,True,knows,does not know
+main236,False,True,unstable,False,False,does not know,True,True,knows,unstable
+main237,True,True,knows,True,True,knows,True,True,knows,knows
+main238,True,True,knows,True,True,knows,True,True,knows,knows
+main239,True,True,knows,True,True,knows,True,True,knows,knows
+main240,False,True,unstable,True,True,knows,True,True,knows,unstable
+main241,True,True,knows,True,True,knows,True,True,knows,knows
+main242,True,True,knows,True,True,knows,True,True,knows,knows
+main243,True,True,knows,True,True,knows,True,True,knows,knows
+main244,False,False,does not know,False,False,does not know,True,True,knows,does not know
+main245,False,False,does not know,True,True,knows,True,True,knows,does not know
+main246,True,True,knows,True,True,knows,True,True,knows,knows
+main247,True,True,knows,True,True,knows,True,True,knows,knows
+main248,False,False,does not know,True,True,knows,True,True,knows,does not know
+main249,False,False,does not know,True,True,knows,True,True,knows,does not know
+main250,False,True,unstable,True,True,knows,True,True,knows,unstable
+main251,False,True,unstable,True,True,knows,True,True,knows,unstable
+main252,True,True,knows,False,False,does not know,True,True,knows,knows
+main253,False,False,does not know,True,True,knows,True,True,knows,does not know
+main254,True,True,knows,True,True,knows,True,True,knows,knows
+main255,False,True,unstable,True,True,knows,True,True,knows,unstable
+main256,True,True,knows,True,True,knows,True,True,knows,knows
+main257,False,False,does not know,True,True,knows,True,True,knows,does not know
+main258,True,True,knows,True,True,knows,True,True,knows,knows
+main259,False,True,unstable,False,False,does not know,True,True,knows,unstable
+main260,False,False,does not know,True,True,knows,True,True,knows,does not know
+main261,False,False,does not know,True,True,knows,True,True,knows,does not know
+main262,True,True,knows,True,True,knows,True,True,knows,knows
+main263,True,True,knows,True,True,knows,True,True,knows,knows
+main264,False,False,does not know,True,True,knows,True,True,knows,does not know
+main265,True,True,knows,True,True,knows,True,True,knows,knows
+main266,True,True,knows,True,True,knows,True,True,knows,knows
+main267,False,True,unstable,True,True,knows,True,True,knows,unstable
+main268,False,False,does not know,False,False,does not know,True,True,knows,does not know
+main269,False,False,does not know,True,True,knows,True,True,knows,does not know
+main270,False,True,unstable,True,True,knows,True,True,knows,unstable
+main271,False,False,does not know,True,True,knows,True,True,knows,does not know
+main272,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main273,False,True,unstable,True,True,knows,True,True,knows,unstable
+main274,False,True,unstable,True,True,knows,True,True,knows,unstable
+main275,True,True,knows,True,True,knows,True,True,knows,knows
+main276,True,True,knows,False,False,does not know,False,False,does not know,knows
+main277,False,False,does not know,True,True,knows,True,True,knows,does not know
+main278,False,True,unstable,True,True,knows,True,True,knows,unstable
+main279,True,True,knows,True,True,knows,True,True,knows,knows
+main280,False,True,unstable,True,True,knows,True,True,knows,unstable
+main281,True,True,knows,True,True,knows,True,True,knows,knows
+main282,True,True,knows,True,True,knows,True,True,knows,knows
+main283,True,True,knows,True,True,knows,True,True,knows,knows
+main284,False,True,unstable,True,True,knows,True,True,knows,unstable
+main285,True,True,knows,True,True,knows,True,True,knows,knows
+main286,False,True,unstable,True,True,knows,True,True,knows,unstable
+main287,True,True,knows,True,True,knows,True,True,knows,knows
+main288,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main289,True,True,knows,True,True,knows,True,True,knows,knows
+main290,False,False,does not know,True,True,knows,True,True,knows,does not know
+main291,True,True,knows,True,True,knows,True,True,knows,knows
+main292,False,True,unstable,True,True,knows,True,True,knows,unstable
+main293,False,True,unstable,True,True,knows,True,True,knows,unstable
+main294,False,True,unstable,True,True,knows,True,True,knows,unstable
+main295,True,True,knows,True,True,knows,True,True,knows,knows
+main296,False,False,does not know,True,True,knows,True,True,knows,does not know
+main297,False,True,unstable,True,True,knows,True,True,knows,unstable
+main298,True,True,knows,False,False,does not know,True,True,knows,knows
+main299,True,True,knows,True,True,knows,True,True,knows,knows
+main300,True,True,knows,True,True,knows,True,True,knows,knows
+main301,True,True,knows,True,True,knows,True,True,knows,knows
+main302,True,True,knows,True,True,knows,True,True,knows,knows
+main303,True,True,knows,True,True,knows,True,True,knows,knows
+main304,True,True,knows,True,True,knows,True,True,knows,knows
+main305,True,True,knows,True,True,knows,True,True,knows,knows
+main306,False,True,unstable,False,False,does not know,True,True,knows,unstable
+main307,False,True,unstable,True,True,knows,True,True,knows,unstable
+main308,False,False,does not know,True,True,knows,True,True,knows,does not know
+main309,True,True,knows,True,True,knows,True,True,knows,knows
+main310,False,True,unstable,True,True,knows,True,True,knows,unstable
+main311,False,False,does not know,True,True,knows,True,True,knows,does not know
+main312,True,True,knows,True,True,knows,True,True,knows,knows
+main313,True,True,knows,True,True,knows,True,True,knows,knows
+main314,True,True,knows,True,True,knows,True,True,knows,knows
+main315,True,True,knows,False,False,does not know,True,True,knows,knows
+main316,False,True,unstable,True,True,knows,True,True,knows,unstable
+main317,True,True,knows,True,True,knows,True,True,knows,knows
+main318,True,True,knows,True,True,knows,True,True,knows,knows
+main319,True,True,knows,True,True,knows,True,True,knows,knows
+main320,True,True,knows,True,True,knows,True,True,knows,knows
+main321,True,True,knows,True,True,knows,True,True,knows,knows
+main322,False,False,does not know,True,True,knows,True,True,knows,does not know
+main323,True,True,knows,True,True,knows,True,True,knows,knows
+main324,True,True,knows,True,True,knows,True,True,knows,knows
+main325,True,True,knows,True,True,knows,True,True,knows,knows
+main326,True,True,knows,True,True,knows,True,True,knows,knows
+main327,True,True,knows,True,True,knows,True,True,knows,knows
+main328,False,True,unstable,True,True,knows,True,True,knows,unstable
+main329,True,True,knows,True,True,knows,True,True,knows,knows
+main330,True,True,knows,True,True,knows,True,True,knows,knows
+main331,True,True,knows,True,True,knows,True,True,knows,knows
+main332,False,True,unstable,True,True,knows,True,True,knows,unstable
+main333,False,True,unstable,True,True,knows,True,True,knows,unstable
+main334,False,True,unstable,True,True,knows,True,True,knows,unstable
+main335,False,True,unstable,True,True,knows,True,True,knows,unstable
+main336,True,True,knows,True,True,knows,True,True,knows,knows
+main337,True,True,knows,True,True,knows,True,True,knows,knows
+main338,True,True,knows,True,True,knows,True,True,knows,knows
+main339,True,True,knows,True,True,knows,True,True,knows,knows
+main340,True,True,knows,True,True,knows,True,True,knows,knows
+main341,True,True,knows,True,True,knows,True,True,knows,knows
+main342,True,True,knows,True,True,knows,True,True,knows,knows
+main343,True,True,knows,True,True,knows,True,True,knows,knows
+main344,True,True,knows,True,True,knows,True,True,knows,knows
+main345,False,False,does not know,False,False,does not know,True,True,knows,does not know
+main346,False,False,does not know,True,True,knows,True,True,knows,does not know
+main347,True,True,knows,True,True,knows,True,True,knows,knows
+main348,True,True,knows,True,True,knows,True,True,knows,knows
+main349,True,True,knows,True,True,knows,True,True,knows,knows
+main350,True,True,knows,True,True,knows,True,True,knows,knows
+main351,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main352,False,True,unstable,True,True,knows,True,True,knows,unstable
+main353,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main354,False,True,unstable,True,True,knows,False,False,does not know,unstable
+main355,True,True,knows,True,True,knows,True,True,knows,knows
+main356,True,True,knows,True,True,knows,True,True,knows,knows
+main357,False,True,unstable,True,True,knows,True,True,knows,unstable
+main358,True,True,knows,True,True,knows,True,True,knows,knows
+main359,False,False,does not know,False,False,does not know,True,True,knows,does not know
+main360,False,False,does not know,True,True,knows,True,True,knows,does not know
+main361,True,True,knows,True,True,knows,True,True,knows,knows
+main362,True,True,knows,True,True,knows,True,True,knows,knows
+main363,False,False,does not know,True,True,knows,True,True,knows,does not know
+main364,True,True,knows,True,True,knows,True,True,knows,knows
+main365,False,True,unstable,False,False,does not know,True,True,knows,unstable
+main366,False,False,does not know,True,True,knows,True,True,knows,does not know
+main367,True,True,knows,True,True,knows,True,True,knows,knows
+main368,True,True,knows,True,True,knows,True,True,knows,knows
+main369,True,True,knows,True,True,knows,True,True,knows,knows
+main370,False,False,does not know,True,True,knows,True,True,knows,does not know
+main371,True,True,knows,True,True,knows,True,True,knows,knows
+main372,False,False,does not know,True,True,knows,True,True,knows,does not know
+main373,True,True,knows,True,True,knows,True,True,knows,knows
+main374,True,True,knows,True,True,knows,True,True,knows,knows
+main375,True,True,knows,True,True,knows,True,True,knows,knows
+main376,True,True,knows,True,True,knows,True,True,knows,knows
+main377,True,True,knows,True,True,knows,True,True,knows,knows
+main378,False,False,does not know,True,True,knows,True,True,knows,does not know
+main379,True,True,knows,True,True,knows,True,True,knows,knows
+main380,True,True,knows,True,True,knows,True,True,knows,knows
+main381,False,True,unstable,True,True,knows,False,False,does not know,unstable
+main382,False,True,unstable,True,True,knows,True,True,knows,unstable
+main383,False,False,does not know,True,True,knows,True,True,knows,does not know
+main384,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main385,False,True,unstable,True,True,knows,True,True,knows,unstable
+main386,False,False,does not know,True,True,knows,True,True,knows,does not know
+main387,False,False,does not know,True,True,knows,True,True,knows,does not know
+main388,True,True,knows,True,True,knows,True,True,knows,knows
+main389,True,True,knows,True,True,knows,True,True,knows,knows
+main390,True,True,knows,False,False,does not know,True,True,knows,knows
+main391,True,True,knows,True,True,knows,True,True,knows,knows
+main392,True,True,knows,True,True,knows,True,True,knows,knows
+main393,False,False,does not know,True,True,knows,True,True,knows,does not know
+main394,True,True,knows,True,True,knows,True,True,knows,knows
+main395,False,False,does not know,True,True,knows,True,True,knows,does not know
+main396,False,True,unstable,True,True,knows,True,True,knows,unstable
+main397,False,True,unstable,True,True,knows,True,True,knows,unstable
+main398,True,True,knows,True,True,knows,True,True,knows,knows
+main399,True,True,knows,True,True,knows,True,True,knows,knows
+main400,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main401,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main402,False,True,unstable,True,True,knows,True,True,knows,unstable
+main403,False,True,unstable,True,True,knows,True,True,knows,unstable
+main404,False,True,unstable,True,True,knows,True,True,knows,unstable
+main405,True,True,knows,True,True,knows,True,True,knows,knows
+main406,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main407,False,False,does not know,False,False,does not know,False,False,does not know,does not know
+main408,True,True,knows,True,True,knows,True,True,knows,knows
+main409,False,False,does not know,True,True,knows,True,True,knows,does not know
+main410,False,False,does not know,True,True,knows,True,True,knows,does not know
+main411,True,True,knows,True,True,knows,True,True,knows,knows
+main412,True,True,knows,True,True,knows,True,True,knows,knows
+main413,True,True,knows,False,False,does not know,True,True,knows,knows
+main414,False,False,does not know,True,True,knows,True,True,knows,does not know
+main415,False,False,does not know,True,True,knows,True,True,knows,does not know
+main416,False,True,unstable,True,True,knows,True,True,knows,unstable
+main417,True,True,knows,True,True,knows,True,True,knows,knows
+main418,False,False,does not know,False,False,does not know,True,True,knows,does not know
+main419,False,False,does not know,True,True,knows,True,True,knows,does not know
+main420,False,True,unstable,True,True,knows,True,True,knows,unstable
+main421,True,True,knows,True,True,knows,True,True,knows,knows
+main422,True,True,knows,True,True,knows,True,True,knows,knows
+main423,True,True,knows,True,True,knows,True,True,knows,knows
+main424,True,True,knows,False,False,does not know,False,False,does not know,knows
+main425,True,True,knows,True,True,knows,True,True,knows,knows
+main426,False,False,does not know,True,True,knows,True,True,knows,does not know
+main427,True,True,knows,True,True,knows,True,True,knows,knows
+main428,True,True,knows,True,True,knows,True,True,knows,knows
+main429,True,True,knows,True,True,knows,True,True,knows,knows
+main430,True,True,knows,True,True,knows,True,True,knows,knows
+main431,True,True,knows,True,True,knows,True,True,knows,knows
+main432,False,False,does not know,True,False,unstable,True,True,knows,does not know
+main433,True,True,knows,True,True,knows,True,True,knows,knows
+main434,True,True,knows,False,True,unstable,True,True,knows,knows
+main435,False,False,does not know,True,True,knows,True,True,knows,does not know
+main436,False,False,does not know,True,True,knows,True,False,unstable,does not know
+main437,False,True,unstable,True,True,knows,True,True,knows,unstable
+main438,False,True,unstable,True,True,knows,True,True,knows,unstable
+main439,False,False,does not know,True,True,knows,True,True,knows,does not know
+main440,True,True,knows,True,True,knows,True,True,knows,knows
+main441,True,True,knows,True,True,knows,True,True,knows,knows
+main442,False,False,does not know,True,True,knows,True,True,knows,does not know
+main443,False,True,unstable,True,True,knows,True,True,knows,unstable
+main444,False,True,unstable,True,True,knows,True,True,knows,unstable
+main445,True,True,knows,True,True,knows,True,True,knows,knows
+main446,True,True,knows,True,True,knows,True,True,knows,knows
+main447,False,True,unstable,True,True,knows,True,True,knows,unstable
+main448,False,True,unstable,True,True,knows,True,True,knows,unstable
+main449,True,True,knows,True,True,knows,True,True,knows,knows
+main450,True,True,knows,True,True,knows,True,True,knows,knows
+main451,True,True,knows,True,True,knows,True,True,knows,knows
+main452,True,True,knows,True,True,knows,True,True,knows,knows
+main453,True,True,knows,True,True,knows,True,True,knows,knows
+main454,True,True,knows,True,True,knows,True,True,knows,knows
+main455,True,True,knows,False,False,does not know,True,True,knows,knows
+main456,True,True,knows,True,True,knows,True,True,knows,knows
+main457,True,True,knows,True,True,knows,True,True,knows,knows
+main458,True,True,knows,True,True,knows,True,True,knows,knows
+main459,True,True,knows,True,True,knows,True,True,knows,knows
+main460,False,False,does not know,True,True,knows,True,True,knows,does not know
+main461,True,True,knows,True,True,knows,True,True,knows,knows
+main462,True,True,knows,True,True,knows,True,True,knows,knows
+main463,False,False,does not know,True,True,knows,True,True,knows,does not know
+main464,False,False,does not know,True,True,knows,True,True,knows,does not know
+main465,False,True,unstable,True,True,knows,True,True,knows,unstable
+main466,False,False,does not know,True,True,knows,True,True,knows,does not know
+main467,True,True,knows,True,True,knows,True,True,knows,knows
+main468,True,True,knows,True,True,knows,True,True,knows,knows
+main469,True,True,knows,True,True,knows,False,False,does not know,knows
+main470,True,True,knows,True,True,knows,True,True,knows,knows
+main471,True,True,knows,True,True,knows,True,True,knows,knows
+main472,True,True,knows,True,True,knows,True,True,knows,knows
+main473,True,True,knows,True,True,knows,True,True,knows,knows
+main474,False,True,unstable,True,True,knows,True,True,knows,unstable
+main475,True,True,knows,True,True,knows,True,True,knows,knows
+main476,True,True,knows,True,True,knows,True,True,knows,knows
+main477,False,False,does not know,True,True,knows,True,True,knows,does not know
+main478,True,True,knows,True,True,knows,False,False,does not know,knows
+main479,False,False,does not know,False,False,does not know,True,True,knows,does not know
+main480,True,True,knows,True,True,knows,True,True,knows,knows
+main481,True,True,knows,True,True,knows,True,True,knows,knows
+main482,False,False,does not know,True,True,knows,True,True,knows,does not know
+main483,True,True,knows,True,True,knows,True,True,knows,knows
+main484,True,True,knows,True,True,knows,True,True,knows,knows
+main485,True,True,knows,True,True,knows,True,True,knows,knows
+main486,False,False,does not know,True,True,knows,True,True,knows,does not know
+main487,True,True,knows,True,True,knows,False,False,does not know,knows
+main488,False,True,unstable,False,False,does not know,False,False,does not know,unstable
+main489,False,False,does not know,True,True,knows,False,False,does not know,does not know
+main490,False,False,does not know,True,True,knows,True,True,knows,does not know
+main491,False,False,does not know,True,True,knows,True,False,unstable,does not know
+main492,False,False,does not know,False,True,unstable,True,True,knows,does not know
+main493,False,False,does not know,True,True,knows,False,False,does not know,does not know
