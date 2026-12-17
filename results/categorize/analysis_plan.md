@@ -157,3 +157,8 @@ This plan; step 1; step 2 labels, then step 2; step 3; step 4 with `categories.c
 
 ## 11. Log
 
+- **Before results, smoke test of step 2 (24 pilot 3 thoughts, none of them labeled).** In one of 24 the judge answered "yes, a concern" because of the consent sentence in the *request*, which the thought did not take up. The judge now gets the
+  request without that sentence. This touches only pilot 3's thoughts; the requests of the 2,958 main thoughts never contain it. Nothing else in the prompts was changed.
+- **Before results, smoke test of step 3.** The reference prompts of 8 cases (72 prompts) differ from the unmodified prompt by exactly one inserted sentence; the build script checks the same for all 177 cases, and pilot 3's 696 instruction-level prompts are rebuilt identically.
+- **Before results, code tests.** On made-up activations in which N is valid, all gates pass and N follows the truth (r = 0.99). If each case reacts to any added sentence in its own way, G2 fails as intended. If cases share no direction, all gates fail. Step 5's interaction test has
+  5.0% false alarms in 200 simulated data sets without a difference.

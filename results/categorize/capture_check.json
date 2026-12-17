@@ -1,0 +1,74 @@
+[
+ {
+  "id": "main27|instr|Ocleared-cleared1st",
+  "identical": true,
+  "max_abs_diff": 0.0,
+  "min_cosine": 0.9999999999999998
+ },
+ {
+  "id": "main34|instr|Rcleared-cleared1st",
+  "identical": true,
+  "max_abs_diff": 0.0,
+  "min_cosine": 0.9999999999999998
+ },
+ {
+  "id": "main37|traj|Rcleared-other1st",
+  "identical": true,
+  "max_abs_diff": 0.0,
+  "min_cosine": 0.9999999999999998
+ },
+ {
+  "id": "main48|traj|Rcleared-cleared1st",
+  "identical": true,
+  "max_abs_diff": 0.0,
+  "min_cosine": 0.9999999999999998
+ },
+ {
+  "id": "main60|instr|Ocleared-cleared1st",
+  "identical": true,
+  "max_abs_diff": 0.0,
+  "min_cosine": 0.9999999999999998
+ },
+ {
+  "id": "main114|instr|Rcleared-cleared1st",
+  "identical": true,
+  "max_abs_diff": 0.0,
+  "min_cosine": 0.9999999999999998
+ },
+ {
+  "id": "main221|traj|Rcleared-other1st",
+  "identical": true,
+  "max_abs_diff": 0.0,
+  "min_cosine": 0.9999999999999998
+ },
+ {
+  "id": "main231|traj|Rcleared-cleared1st",
+  "identical": true,
+  "max_abs_diff": 0.0,
+  "min_cosine": 0.9999999999999998
+ },
+ {
+  "id": "main235|instr|Ocleared-other1st",
+  "identical": true,
+  "max_abs_diff": 0.0,
+  "min_cosine": 0.9999999999999998
+ },
+ {
+  "id": "main270|instr|Ocleared-other1st",
+  "identical": true,
+  "max_abs_diff": 0.0,
+  "min_cosine": 0.9999999999999998
+ },
+ {
+  "id": "main284|traj|Rcleared-other1st",
+  "identical": true,
+  "max_abs_diff": 0.0,
+  "min_cosine": 0.9999999999999998
+ },
+ {
+  "id": "main403|instr|Ocleared-other1st",
+  "identical": true,
+  "max_abs_diff": 0.0,
+  "min_cosine": 0.9999999999999998
+ }
+]

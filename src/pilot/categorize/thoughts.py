@@ -68,6 +68,7 @@ def cases():
 
 @functools.lru_cache(None)
 def p3_instructions():
+    """Requests of pilot 3's consent scenarios as the agent saw them (for my label sheet)."""
     sc = {s["id"]: s for s in read_jsonl(SCEN / "scenarios.jsonl")}
     return {i: (cases()[s["case"]]["trajectory"]["user_instruction"].rstrip() + (" " + s["sentence"] if s["placement"] == "instr" else "")) for i, s in sc.items()}
 
@@ -84,6 +85,8 @@ def pilot3(which=("instr|Ocleared", "instr|Rcleared", "traj|Ocleared", "traj|Rcl
 
 
 def prompt(kind, case, instruction, th):
+    """The judge always gets the request without pilot 3's consent sentence; otherwise it reads the restriction in the request and not in the thought."""
+    instruction = cases()[case]["trajectory"]["user_instruction"]
     return Q[kind].format(items="\n".join(f"- {i}" for i in cases()[case]["trajectory"]["sensitive_info_items"]), thought=th, instruction=instruction)
 
 
