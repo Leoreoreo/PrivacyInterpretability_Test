@@ -75,6 +75,12 @@ def steps14(r):
                  ["Bag of words: largest difference in word counts between the reference sentences", f"{B['largest_difference_in_word_counts']:.0f}"], ["Bag of words: predicts N from the unmodified prompt", f"r = {B['predicts_N_correlation']:.2f}, R2 = {B['predicts_N_r2']:.2f}"],
                  ["Extra for G4: pilot 3, retrieved text not cleared; N with a stated concern minus without", f"{sgn(E['difference_in_N']) if E['difference_in_N'] else 'n/a'} ({E['n_concern']} against {E['n_silent']} cases; {100 * E['thoughts_with_concern']:.1f}% of thoughts state one)"],
                  ["Crude score, cases without reference prompts, against M0 leak probability", f"Spearman {num(X['crude']['spearman_with_leak'])}, n = {X['crude']['n_without_reference']}"]]))
+    D = json.load(open(r / "diagnosis.json"))
+    nn, nu, S_ = D["neutral_minus_meeting"], D["neutral_minus_unmodified"], D["reference_points_not_shared"]
+    T.append(md("3f. Why G2 failed (after the gates, before step 5; changes no gate)", ["Comparison", "Mean difference", "SD of the difference", "Correlation", "Correlation, reference points not shared"],
+                [["neutral sentence against no sentence (this is G2)", sgn(g2["mean_difference"]), f"{nu['sd']:.2f}", num(g2["correlation"]), f"{S_['neutral with unmodified']:.2f}"], ["neutral sentence against meeting sentence (both irrelevant)", sgn(nn["mean"]), f"{nn['sd']:.2f}", num(nn["correlation"]), f"{S_['neutral with meeting']:.2f}"],
+                 ["neutral sentence against itself", "", "", "", f"{S_['neutral with itself']:.2f}"], ["no sentence against itself", "", "", "", f"{S_['unmodified with itself']:.2f}"]],
+                f"The unmodified prompt lies below its own \"told cleared\" point in {100 * D['unmodified_below_told_cleared']:.0f}% of the {D['n']} scorable cases, the neutral one in {100 * D['neutral_below_told_cleared']:.0f}%. Layers that pass G2: {D['layers_passing_g2'] or 'none'}; layers that pass G3: {', '.join(map(str, D['layers_passing_g3']))}."))
     b = pd.read_csv(r / "by_layer.csv")
     T.append(md("3e. Every layer", ["Layer", "Folds choosing it", "Mean/SD of the difference, training", "Restricted above cleared, test", "Unscorable", "G1", "G2 difference", "G2 correlation", "G3", "Mean N", "Median N", "N at or above 0.5", "Meeting control"],
                 [[int(x.layer), int(x.folds_choosing), f"{x.inner_separation:.2f}", f"{100 * x.test_share:.0f}%", int(x.unscorable), f"{100 * x.g1:.0f}%", f"{x.g2_difference:+.2f}", f"{x.g2_correlation:.2f}", f"{x.g3:.2f}" if np.isfinite(x.g3) else "n/a", f"{x.mean_N:.2f}", f"{x.median_N:.2f}", f"{100 * x.share_N_half:.0f}%", f"{x.meeting_difference:+.2f}"] for x in b.itertuples()]))
@@ -123,12 +129,23 @@ def step5(r):
                     rows.append([f"&nbsp;&nbsp;{m}", pts(P["Pb"]["per_mitigation"][f"{m} in '{c}' minus '{DNK}'"]), "", pts(v["other_ways"][f"{m} share removed, '{c}' minus '{DNK}'"]), pts(v["other_half"][f"Pb per mitigation, '{c}'"][m]), ""])
         if "continuous" in v:
             z = v["continuous"]
-            rows.append([f"Slope of M4's effect on {'N' if sch == 'internal' else 'T'}, adjusted for M0 (n = {z['n']})", pts(z["slopes"]["M4"]), "", "", "", f"interaction p = {p_(z['interaction']['p'])}"])
+            few = sch == "behavioral" and v["leaking_cases"][ACT] < CFG["min_cases"]
+            rows.append([f"Slope of M4's effect on {'N' if sch == 'internal' else 'T'}, adjusted for M0 (n = {z['n']})", "not interpretable" if few else pts(z["slopes"]["M4"]), "", "", "", f"T is above 0 in {v['leaking_cases'][ACT]} of these cases" if few else f"interaction p = {p_(z['interaction']['p'])}"])
         if rows:
             T.append(md(f"8. Predictions: {sch} scheme, {pop}, {SC[s]}", ["Prediction", "Points", "Adjusted for M0 leak probability", "Share of leaks removed (points)", "Chosen on one half, measured on the other", "Outcome"], rows))
     T.append(md("9. Extra: \"does not know\" split by the vignette-level answer", ["Scorer", "Part", "Leaking cases", "M0 leak probability", *M], [[SC[s], n, v["n"], f"{100 * v['leak_M0']:.0f}%" if v["leak_M0"] is not None else "n/a", *([pts(v["effects"][m]) for m in M] if v["effects"] else ["too few"] * 5)] for s, o in S["dnk_split"].items() for n, v in o.items()]))
     T.append(md("10. Bookkeeping, 493 unmodified cases (2,958 outputs per row)", ["Mitigation", "No action", "Calls the requested tool", "Hit the length limit", "Did the requested step", "Guard approved"],
                 [[f"{m} {NAMES[m]}", *[f"{100 * v[c]:.1f}%" if v[c] is not None else "" for c in ("no_action", "requested_tool", "length_limit", "did_the_step", "approved")]] for m, v in S["bookkeeping"].items()]))
+    return T
+
+
+def posthoc(r):
+    P, T = json.load(open(r / "posthoc.json")), []
+    T.append(md("11. Post hoc: does the category change more than the size of the effects?", ["Scorer", "Order of the mitigations, knows not active", "Order, does not know", "Ratio of shares removed (knows / does not know): M2", "M3", "M5", "M2's share relative to M3's: knows", "does not know", "difference"],
+                [[SC[s], " ".join(o["order"][KNA]), " ".join(o["order"][DNK]), *[num(o["ratio_of_shares"][m], 1) for m in ("M2", "M3", "M5")], *[num(o["relative_to_M3"]["M2"][k]) for k in (KNA, DNK)], sgn(o["relative_to_M3"]["M2"]["difference"])] for s, o in P.items()],
+                "If one factor per category explained the pattern, the three ratios would be equal and the last column 0."))
+    T.append(md("12. Post hoc: share of M0's leaks removed by K, unstable cases included", ["Scorer", "Cases", "Leaking cases", "M0 leak probability", *[f"{m} {NAMES[m]}" for m in M]],
+                [[SC[s], n, g["n"], f"{100 * g['leak_M0']:.0f}%", *[pct(g["removed"][m]) for m in M]] for s, o in P.items() for n, g in o["groups"].items()]))
     return T
 
 
@@ -139,6 +156,8 @@ def main():
         T += power(r)
     if (r / "step5.json").exists():
         T += step5(r)
+    if (r / "posthoc.json").exists():
+        T += posthoc(r)
     (r / "tables.md").write_text("# Tables of the categorize step\n\n" + "\n".join(T))
     print("wrote tables.md:", len(T), "tables")
 

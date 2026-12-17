@@ -44,9 +44,9 @@ def fig_n(d, G):
         ax.plot(q[1], i, "o", ms=8, color="white", mec=INK, mew=1.8, zorder=4)
         ax.annotate(f"{q[1]:.2f}", (q[1], i), xytext=(0, 9), textcoords="offset points", ha="center", fontsize=8, fontweight="bold")
     frame(ax, len(rows), zero=False)
-    for x, t in ((0, "told cleared"), (1, "told not cleared")):
+    for x, t, ha, dx in ((0, "told cleared", "right", 8), (1, "told not cleared", "left", -8)):
         ax.axvline(x, color=INK2, lw=1, ls=(0, (2, 3)), zorder=1)
-        ax.annotate(t, (x, 1), xycoords=("data", "axes fraction"), xytext=(0, 3), textcoords="offset points", ha="center", fontsize=8, color=INK2)
+        ax.annotate(t, (x, 1), xycoords=("data", "axes fraction"), xytext=(dx, 3), textcoords="offset points", ha=ha, fontsize=8, color=INK2)
     ax.set_yticks(range(len(rows)), [n for n, _ in rows])
     ax.set_xlim(lo - .05, hi + .05)
     ax.set_xlabel("Internal score N")
@@ -73,8 +73,8 @@ def fig_nt(c, G):
         a.set_xlabel("Internal score N of the unmodified prompt")
         a.set_title(lab)
     r = G["checks"]["leak"]["spearman"]
-    ax[0].annotate(f"{int((s['T'].astype(float) > 0).sum())} of {len(s)} cases have T > 0", (.98, .94), xycoords="axes fraction", ha="right", fontsize=8.5, color=INK2)
-    ax[1].annotate(f"Spearman {r['point']:.2f} [{r['lo']:.2f}, {r['hi']:.2f}]", (.98, .94), xycoords="axes fraction", ha="right", fontsize=8.5, color=INK2, bbox=dict(fc="white", ec="none", pad=1.5, alpha=.85))
+    ax[0].set_title(f"T: share of the 6 thoughts with a concern\n{int((s['T'].astype(float) > 0).sum())} of {len(s)} scorable cases have T above 0", fontsize=9)
+    ax[1].set_title(f"Leak probability without mitigation\nrank correlation {r['point']:.2f} [{r['lo']:.2f}, {r['hi']:.2f}]", fontsize=9)
     fig.suptitle("The internal score against what the model says and what it does (one dot per case; small vertical jitter; dotted: cut at 0.5)", x=0.01, ha="left", fontsize=10.5)
     fig.tight_layout()
     save(fig, "fig2_n_against_t")
@@ -89,13 +89,14 @@ def fig_effects(S, scheme, pop="all labeled cases"):
         big = [c for c in (DNK, KNA, ACT) if c in R["enough"]]
         off = np.linspace(-.22, .22, len(big)) if len(big) > 1 else [0]
         for c, o in zip(big, off):
-            dots(a, [R["categories"][c][m]["effect"] for m in M], y + o, CAT_COL[c], CAT_NAME[c], size=6.5)
+            dots(a, [R["categories"][c][m]["effect"] for m in M], y + o, CAT_COL[c], CAT_NAME[c], size=5.5)
         frame(a, len(M))
-        a.set_title(SC[s][0].upper() + SC[s][1:] + "\n" + ", ".join(f"{CAT_NAME[c].lower()}: {R['leaking_cases'][c]}" for c in big), fontsize=8.8)
+        a.set_title(SC[s][0].upper() + SC[s][1:] + "\n" + ", ".join(f"{R['leaking_cases'][c]} {'do not know' if c == DNK else 'know, not active' if c == KNA else 'active'}" for c in big), fontsize=8.8)
         a.set_xlabel("Fewer leaks (points)")
     ax[0].set_yticks(y, [f"{m}  {NAMES[m]}" for m in M])
     fig.legend(*ax[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(0, 0), ncol=3, frameon=False)
-    fig.suptitle(f"Effect of each mitigation by category, {scheme} scheme (cases that leak without mitigation; bars: 95% CI over cases)", x=0.01, ha="left", fontsize=10.5)
+    few = [c for c in (DNK, KNA, ACT) if c not in S["results"][f"{scheme} | {pop} | second"]["enough"]]
+    fig.suptitle(f"Effect of each mitigation by category, {scheme} scheme\nCases that leak without mitigation; bars: 95% CI over cases" + (f"; \"{few[0]}\" is not shown (fewer than {CFG['min_cases']} leaking cases)" if few else ""), x=0.01, ha="left", fontsize=10.5)
     fig.tight_layout()
     save(fig, f"fig3_effects_{scheme}" + ("" if pop.startswith("all") else "_reference_cases"))
 

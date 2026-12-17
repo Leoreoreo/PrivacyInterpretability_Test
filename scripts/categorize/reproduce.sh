@@ -14,6 +14,7 @@ $PY -m pilot.categorize.diagnose         # why G2 failed (changes no gate)
 $PY -m pilot.categorize.categories       # both schemes
 $PY -m pilot.categorize.power            # detectable difference, from M0 and the categories only
 $PY -m pilot.categorize.step5            # the only script that opens mitigation results
+$PY -m pilot.categorize.posthoc          # written after reading step 5; changes no reading
 $PY -m pilot.categorize.tables
 $PY -m pilot.categorize.figures
 [ ! -f REPORT_CATEGORIZE.md ] || [ ! -f src/pilot/categorize/report.py ] || $PY -m pilot.categorize.report
