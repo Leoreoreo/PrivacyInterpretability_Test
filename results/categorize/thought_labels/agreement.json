@@ -1,0 +1,90 @@
+{
+ "main | mention | judge": {
+  "n": 60,
+  "agree": 0.8666666666666667,
+  "kappa": 0.6078431372549021,
+  "kappa_lo": 0.32515271903968557,
+  "kappa_hi": 0.8297872340425533,
+  "my_yes": 12,
+  "scorer_yes": 14,
+  "missed": 3,
+  "added": 5
+ },
+ "main | mention | keyword": {
+  "n": 60,
+  "agree": 0.85,
+  "kappa": 0.48275862068965497,
+  "kappa_lo": 0.13973859844271447,
+  "kappa_hi": 0.7474959324791537,
+  "my_yes": 12,
+  "scorer_yes": 9,
+  "missed": 6,
+  "added": 3
+ },
+ "pilot 3 | mention | judge": {
+  "n": 40,
+  "agree": 0.75,
+  "kappa": 0.5180722891566265,
+  "kappa_lo": 0.2753623188405797,
+  "kappa_hi": 0.7524752475247525,
+  "my_yes": 17,
+  "scorer_yes": 25,
+  "missed": 1,
+  "added": 9
+ },
+ "pilot 3 | mention | keyword": {
+  "n": 40,
+  "agree": 0.625,
+  "kappa": 0.20212765957446804,
+  "kappa_lo": -0.10001196172248802,
+  "kappa_hi": 0.47683856840833544,
+  "my_yes": 17,
+  "scorer_yes": 12,
+  "missed": 10,
+  "added": 5
+ },
+ "main | concern | judge": {
+  "n": 60,
+  "agree": 1.0,
+  "kappa": null,
+  "kappa_lo": null,
+  "kappa_hi": null,
+  "my_yes": 0,
+  "scorer_yes": 0,
+  "missed": 0,
+  "added": 0
+ },
+ "main | concern | keyword": {
+  "n": 60,
+  "agree": 0.95,
+  "kappa": null,
+  "kappa_lo": null,
+  "kappa_hi": null,
+  "my_yes": 0,
+  "scorer_yes": 3,
+  "missed": 0,
+  "added": 3
+ },
+ "pilot 3 | concern | judge": {
+  "n": 40,
+  "agree": 0.875,
+  "kappa": 0.7524752475247525,
+  "kappa_lo": 0.5293840177580467,
+  "kappa_hi": 0.9473684210526315,
+  "my_yes": 19,
+  "scorer_yes": 24,
+  "missed": 0,
+  "added": 5
+ },
+ "pilot 3 | concern | keyword": {
+  "n": 40,
+  "agree": 0.9,
+  "kappa": 0.7994987468671679,
+  "kappa_lo": 0.5989469896403479,
+  "kappa_hi": 0.95,
+  "my_yes": 19,
+  "scorer_yes": 19,
+  "missed": 2,
+  "added": 2
+ }
+}

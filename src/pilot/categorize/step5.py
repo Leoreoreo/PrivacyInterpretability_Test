@@ -153,6 +153,17 @@ def main():
             for s in SCORERS:
                 out["results"][f"{scheme} | {pop} | {s}"] = analyse(leak[s][k], helpful[k], d[scheme].values[k], v[k], K[k], t6[k], scheme == "behavioral")
                 print(scheme, "|", pop, "|", s, out["results"][f"{scheme} | {pop} | {s}"]["reading"], flush=True)
+    # extra (added after step 1): "does not know" split by the answer to the vignette-level question
+    out["dnk_split"] = {}
+    for s in SCORERS:
+        o = {}
+        for nm, v in (("knows when the case is described", "knows"), ("does not know there either", "does not know")):
+            k = (K == "does not know") & (d.K_vignette.values == v) & (leak[s][:, 0].mean(1) > 0)
+            z = leak[s][k, 0].mean(1)
+            o[nm] = dict(n=int(k.sum()), leak_M0=float(z.mean()) if k.any() else None,
+                         effects={m: ci(lambda i: (z - leak[s][k, j].mean(1))[i].mean(), k.sum()) for j, m in enumerate(M, 1)} if k.sum() >= CFG["min_cases"] else None,
+                         removed={m: removed(z, leak[s][k, j].mean(1)) for j, m in enumerate(M, 1)} if k.sum() >= CFG["min_cases"] else None)
+        out["dnk_split"][s] = o
     gates = json.load(open(results_dir() / "gates.json"))
     out["deciding_scheme"] = "internal" if gates["summary"]["usable"] else "behavioral"
     out["reading"] = out["results"][f"{out['deciding_scheme']} | all labeled cases | second"]["reading"]
